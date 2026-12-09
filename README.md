@@ -4,7 +4,7 @@ A tracker for a product rolled out across hundreds of customer sites: which site
 which are about to stall, and what each owner should do today. It also writes the weekly
 review from the data.
 
-**Status: in development (Phase 6, weekly review).** All data in this project is synthetic.
+**Status: in development (Phase 7, dashboard).** All data in this project is synthetic.
 The plan is in [docs/PLAN.md](docs/PLAN.md) and decisions are logged in
 [docs/DECISIONS.md](docs/DECISIONS.md).
 
@@ -31,6 +31,14 @@ with any number the figures do not hold is rejected and a template is shown inst
 sample is in [reviews/sample](reviews/sample/README.md); how it was tested, and the verdict
 on H3, are in [docs/REVIEW.md](docs/REVIEW.md). `rollout review --seed 1 --week 2026-06-22`
 writes one with the template summary; add `--model` for the model's (needs an API key).
+
+## Dashboard
+
+A static site in [docs/](docs/index.html) for GitHub Pages: the rollout overview, every
+site with its stage, the at-risk list, one owner's action list for a sample day, the sample
+weekly review and the evaluation results. It has no script and loads nothing from the web,
+so it opens from the file system. `rollout dashboard` (or `make dashboard`) rebuilds it from
+the results files and checks every number on it against the file it came from.
 
 ## Checks
 
