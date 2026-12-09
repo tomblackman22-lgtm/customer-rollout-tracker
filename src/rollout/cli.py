@@ -288,15 +288,23 @@ def cmd_evaluate_review(args: argparse.Namespace) -> int:
     from rollout import llm
     from rollout.evaluation.review import BudgetReached, run_stage
 
-    if not llm.api_key():
-        print(f"FAIL: no API key. Set one of: {', '.join(llm.KEY_VARIABLES)}.")
-        return 1
-    try:
-        out = run_stage(args.stage)
-    except BudgetReached as e:
-        print(f"STOPPED: {e}. Ask before spending more.")
-        return 1
-    print(f"{args.stage}: {len(out['weeks'])} weeks, seed {out['seed']}")
+    # Replies already in runs/review_<stage>.jsonl are re-checked without a key; a key is
+    # needed only for replies not yet made.
+    for stage in args.stages or ["trial", "full"]:
+        try:
+            out = run_stage(stage)
+        except llm.MissingApiKey:
+            print(f"FAIL: {stage} needs new model replies and there is no API key.")
+            return 1
+        except BudgetReached as e:
+            print(f"STOPPED: {e}. Ask before spending more.")
+            return 1
+        _print_review(stage, out)
+    return 0
+
+
+def _print_review(stage: str, out: dict) -> None:
+    print(f"{stage}: {len(out['weeks'])} weeks, seed {out['seed']}")
     print(f"  figures per review {out['figures_per_review']}")
     print(f"  template unsupported numbers {out['template']['unsupported_numbers']}")
     for r in out["model_runs"]:
@@ -307,8 +315,7 @@ def cmd_evaluate_review(args: argparse.Namespace) -> int:
         for f in r["failures"]:
             print(f"    {f['week']}: {f['unsupported']}")
     print(f"  cost per review £{out['cost_per_review_gbp']['mean']:.4f}")
-    print(f"Wrote results/review_{args.stage}.json")
-    return 0
+    print(f"Wrote results/review_{stage}.json")
 
 
 def summarise_seeds(summaries: list[dict]) -> dict:
@@ -356,8 +363,11 @@ def main(argv: list[str] | None = None) -> int:
     rv.add_argument("--seed", type=int, required=True)
     rv.add_argument("--week", required=True, help="the Monday, YYYY-MM-DD")
     rv.add_argument("--model", action="store_true", help="paid: ask the model for the summary")
-    er = sub.add_parser("evaluate-review", help="paid: trial or full run of the weekly summary")
-    er.add_argument("stage", choices=["trial", "full"])
+    er = sub.add_parser(
+        "evaluate-review",
+        help="weekly summary trial and full run (paid only for replies not yet stored)",
+    )
+    er.add_argument("stages", nargs="*", choices=["trial", "full"], help="default: both")
     args = ap.parse_args(argv)
     commands = {
         "preflight": cmd_preflight,
