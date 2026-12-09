@@ -41,6 +41,13 @@ paths_tracker:
   warehouse: data/warehouse   # data/warehouse/seed_<n>.duckdb, rebuilt by `rollout models`
   summary: results/metrics_summary.json
 
+detector:
+  # The development run frozen as detector-v1 (runs/detector_runs.yaml). Phase 4 runs this
+  # one, unchanged, on the held-out seeds. The git tag `detector-v1` marks the code.
+  version: v1
+  frozen_run: r21
+  baseline_run: r00
+
 baseline:
   no_orders_days: 14
 

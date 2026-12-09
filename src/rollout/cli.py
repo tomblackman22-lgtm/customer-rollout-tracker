@@ -118,6 +118,54 @@ def cmd_models(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_evaluate_dev(args: argparse.Namespace) -> int:
+    from rollout.evaluation.devruns import (
+        evaluate_run,
+        load_runs,
+        write_comparison,
+        write_result,
+    )
+
+    cfg = load_config()
+    seeds = cfg["generator"]["dev_seeds"]
+    runs = load_runs()
+    wanted = [r["id"] for r in runs] if args.all else (args.run or [runs[-1]["id"]])
+    unknown = set(wanted) - {r["id"] for r in runs}
+    if unknown:
+        print(f"Unknown run(s): {', '.join(sorted(unknown))}")
+        return 1
+    cons: dict = {}
+    for run in runs:
+        if run["id"] not in wanted:
+            continue
+        result = evaluate_run(run, seeds, cons)
+        write_result(result)
+        a = result["across_seeds"]
+
+        def fmt(m, pct=True):
+            if m["mean"] is None:
+                return "n/a"
+            f = (lambda x: f"{x:.0%}") if pct else (lambda x: f"{x:g}")
+            return f"{f(m['mean'])} ({f(m['min'])}-{f(m['max'])})"
+
+        print(
+            f"{run['id']} {run['change']}\n"
+            f"  caught {fmt(a['recall'])} · correct {fmt(a['precision'])} · "
+            f"median warning {fmt(a['median_warning_days'], pct=False)} days\n"
+            f"  missed {a['missed_by_scenario']}\n"
+            f"  false alarms {a['false_alarms_by_scenario']}"
+        )
+    comparison = write_comparison()
+    if comparison:
+        c = comparison["across_seeds"]
+        print(
+            f"Baseline {comparison['baseline_run']} vs detector {comparison['detector_run']} "
+            f"(dev seeds): {c['extra_warning_days']['mean']:+.1f} days more warning; "
+            f"met on dev: {comparison['met_on_dev']}"
+        )
+    return 0
+
+
 def summarise_seeds(summaries: list[dict]) -> dict:
     keys = ["sites", "groups", "live_at_end", "stalled", "stalled_onboarding", "stalled_live"]
     keys += ["undecided", "stall_scenarios", "stall_scenarios_meeting_definition"]
@@ -143,12 +191,16 @@ def main(argv: list[str] | None = None) -> int:
     gen.add_argument("--seeds", type=int, nargs="*", help="seeds to generate")
     mod = sub.add_parser("models", help="build the SQL models (default: the dev seeds)")
     mod.add_argument("--seeds", type=int, nargs="*", help="seeds to build")
+    ev = sub.add_parser("evaluate-dev", help="score detector runs on the dev seeds (default: last)")
+    ev.add_argument("--run", nargs="*", help="run ids from runs/detector_runs.yaml")
+    ev.add_argument("--all", action="store_true", help="rerun every logged run")
     args = ap.parse_args(argv)
     commands = {
         "preflight": cmd_preflight,
         "costs": cmd_costs,
         "generate": cmd_generate,
         "models": cmd_models,
+        "evaluate-dev": cmd_evaluate_dev,
     }
     return commands[args.command](args)
 

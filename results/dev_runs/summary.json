@@ -1,0 +1,532 @@
+{
+ "runs": [
+  {
+   "id": "r00",
+   "change": "Baseline: flag a live site with no orders for 14 days",
+   "recall": {
+    "mean": 0.1945,
+    "min": 0.1042,
+    "max": 0.2727
+   },
+   "precision": {
+    "mean": 0.1726,
+    "min": 0.0943,
+    "max": 0.25
+   },
+   "median_warning_days": {
+    "mean": -21.4,
+    "min": -22,
+    "max": -20
+   },
+   "flagged_sites": {
+    "mean": 58.4,
+    "min": 53,
+    "max": 61
+   }
+  },
+  {
+   "id": "r01",
+   "change": "Add a low-rate rule: orders over 28 days below 50% of the site's expected rate",
+   "recall": {
+    "mean": 0.326,
+    "min": 0.2353,
+    "max": 0.3878
+   },
+   "precision": {
+    "mean": 0.0587,
+    "min": 0.0393,
+    "max": 0.0789
+   },
+   "median_warning_days": {
+    "mean": -0.3,
+    "min": -12,
+    "max": 22
+   },
+   "flagged_sites": {
+    "mean": 290.8,
+    "min": 266,
+    "max": 315
+   }
+  },
+  {
+   "id": "r02",
+   "change": "Low-rate rule compares the site with all live sites on the same dates (seasonal adjustment)",
+   "recall": {
+    "mean": 0.4625,
+    "min": 0.3922,
+    "max": 0.5455
+   },
+   "precision": {
+    "mean": 0.1109,
+    "min": 0.0901,
+    "max": 0.1422
+   },
+   "median_warning_days": {
+    "mean": -17.2,
+    "min": -20.0,
+    "max": -14
+   },
+   "flagged_sites": {
+    "mean": 218.2,
+    "min": 192,
+    "max": 242
+   }
+  },
+  {
+   "id": "r03",
+   "change": "Low-rate rule waits until the site has been live 56 days (ramp-up is not a stall)",
+   "recall": {
+    "mean": 0.6557,
+    "min": 0.6275,
+    "max": 0.6909
+   },
+   "precision": {
+    "mean": 0.3681,
+    "min": 0.3131,
+    "max": 0.413
+   },
+   "median_warning_days": {
+    "mean": -18.3,
+    "min": -20.0,
+    "max": -17
+   },
+   "flagged_sites": {
+    "mean": 92.6,
+    "min": 85,
+    "max": 99
+   }
+  },
+  {
+   "id": "r04",
+   "change": "Add an onboarding rule: not live, no new milestone for 21 days, and past planned go-live",
+   "recall": {
+    "mean": 0.9203,
+    "min": 0.8627,
+    "max": 1.0
+   },
+   "precision": {
+    "mean": 0.4018,
+    "min": 0.36,
+    "max": 0.4364
+   },
+   "median_warning_days": {
+    "mean": -19.7,
+    "min": -20.0,
+    "max": -19.0
+   },
+   "flagged_sites": {
+    "mean": 118.8,
+    "min": 110,
+    "max": 125
+   }
+  },
+  {
+   "id": "r05",
+   "change": "Add a login-drop rule: user logins in the last 14 days below 50% of the 28 days before",
+   "recall": {
+    "mean": 0.9203,
+    "min": 0.8627,
+    "max": 1.0
+   },
+   "precision": {
+    "mean": 0.3614,
+    "min": 0.3308,
+    "max": 0.3906
+   },
+   "median_warning_days": {
+    "mean": -14.2,
+    "min": -17.0,
+    "max": -12.5
+   },
+   "flagged_sites": {
+    "mean": 132.0,
+    "min": 123,
+    "max": 140
+   }
+  },
+  {
+   "id": "r06",
+   "change": "Add a champion rule: the most active user (8+ login days in the 28 days before) has not logged in for 14 days",
+   "recall": {
+    "mean": 0.9203,
+    "min": 0.8627,
+    "max": 1.0
+   },
+   "precision": {
+    "mean": 0.3574,
+    "min": 0.3237,
+    "max": 0.3906
+   },
+   "median_warning_days": {
+    "mean": -9.4,
+    "min": -12.0,
+    "max": -7
+   },
+   "flagged_sites": {
+    "mean": 133.6,
+    "min": 123,
+    "max": 143
+   }
+  },
+  {
+   "id": "r07",
+   "change": "Add a ticket rule: 3 or more high-severity tickets opened in 14 days",
+   "recall": {
+    "mean": 0.9203,
+    "min": 0.8627,
+    "max": 1.0
+   },
+   "precision": {
+    "mean": 0.3563,
+    "min": 0.3237,
+    "max": 0.3906
+   },
+   "median_warning_days": {
+    "mean": -3.6,
+    "min": -7,
+    "max": 0.0
+   },
+   "flagged_sites": {
+    "mean": 134.0,
+    "min": 124,
+    "max": 144
+   }
+  },
+  {
+   "id": "r08",
+   "change": "A notice ticket in the last 28 days (a planned closure) switches off the order and login rules",
+   "recall": {
+    "mean": 0.9203,
+    "min": 0.8627,
+    "max": 1.0
+   },
+   "precision": {
+    "mean": 0.3563,
+    "min": 0.3237,
+    "max": 0.3906
+   },
+   "median_warning_days": {
+    "mean": -3.6,
+    "min": -7,
+    "max": 0.0
+   },
+   "flagged_sites": {
+    "mean": 134.0,
+    "min": 124,
+    "max": 144
+   }
+  },
+  {
+   "id": "r09",
+   "change": "A notice ticket also switches off the champion rule",
+   "recall": {
+    "mean": 0.9203,
+    "min": 0.8627,
+    "max": 1.0
+   },
+   "precision": {
+    "mean": 0.3593,
+    "min": 0.3259,
+    "max": 0.3967
+   },
+   "median_warning_days": {
+    "mean": -3.6,
+    "min": -7,
+    "max": 0.0
+   },
+   "flagged_sites": {
+    "mean": 133.0,
+    "min": 121,
+    "max": 144
+   }
+  },
+  {
+   "id": "r10",
+   "change": "A rule must hold for 7 days in a row before the site is flagged",
+   "recall": {
+    "mean": 0.8872,
+    "min": 0.8431,
+    "max": 0.9286
+   },
+   "precision": {
+    "mean": 0.4916,
+    "min": 0.4388,
+    "max": 0.5213
+   },
+   "median_warning_days": {
+    "mean": -17.2,
+    "min": -20,
+    "max": -13
+   },
+   "flagged_sites": {
+    "mean": 93.6,
+    "min": 86,
+    "max": 100
+   }
+  },
+  {
+   "id": "r11",
+   "change": "The 7-day persistence applies only to the ordering-rate and login rules; the others flag on the first day",
+   "recall": {
+    "mean": 0.924,
+    "min": 0.8431,
+    "max": 1.0
+   },
+   "precision": {
+    "mean": 0.4392,
+    "min": 0.4019,
+    "max": 0.48
+   },
+   "median_warning_days": {
+    "mean": -13.3,
+    "min": -16,
+    "max": -8.5
+   },
+   "flagged_sites": {
+    "mean": 109.0,
+    "min": 100,
+    "max": 114
+   }
+  },
+  {
+   "id": "r12",
+   "change": "The low-rate rule also needs orders to have fallen below 60% of the site's own recent rate",
+   "recall": {
+    "mean": 0.9276,
+    "min": 0.8431,
+    "max": 1.0
+   },
+   "precision": {
+    "mean": 0.4743,
+    "min": 0.4388,
+    "max": 0.5053
+   },
+   "median_warning_days": {
+    "mean": -13.4,
+    "min": -15.5,
+    "max": -8.5
+   },
+   "flagged_sites": {
+    "mean": 101.2,
+    "min": 95,
+    "max": 105
+   }
+  },
+  {
+   "id": "r13",
+   "change": "Remove the 'no orders for 14 days' rule from the detector",
+   "recall": {
+    "mean": 0.9506,
+    "min": 0.902,
+    "max": 1.0
+   },
+   "precision": {
+    "mean": 0.5166,
+    "min": 0.4747,
+    "max": 0.5581
+   },
+   "median_warning_days": {
+    "mean": -12.4,
+    "min": -16,
+    "max": -8
+   },
+   "flagged_sites": {
+    "mean": 95.4,
+    "min": 86,
+    "max": 101
+   }
+  },
+  {
+   "id": "r14",
+   "change": "The low-rate rule applies only to sites expecting 5 or more orders a week",
+   "recall": {
+    "mean": 0.9506,
+    "min": 0.902,
+    "max": 1.0
+   },
+   "precision": {
+    "mean": 0.5697,
+    "min": 0.5281,
+    "max": 0.6316
+   },
+   "median_warning_days": {
+    "mean": -12.9,
+    "min": -16.5,
+    "max": -9
+   },
+   "flagged_sites": {
+    "mean": 86.6,
+    "min": 76,
+    "max": 91
+   }
+  },
+  {
+   "id": "r15",
+   "change": "The onboarding rule waits 28 days without a new milestone instead of 21",
+   "recall": {
+    "mean": 0.9506,
+    "min": 0.902,
+    "max": 1.0
+   },
+   "precision": {
+    "mean": 0.6387,
+    "min": 0.5949,
+    "max": 0.6957
+   },
+   "median_warning_days": {
+    "mean": -14.2,
+    "min": -18.0,
+    "max": -9
+   },
+   "flagged_sites": {
+    "mean": 77.2,
+    "min": 69,
+    "max": 84
+   }
+  },
+  {
+   "id": "r16",
+   "change": "The onboarding rule no longer waits for the planned go-live date to pass",
+   "recall": {
+    "mean": 0.9961,
+    "min": 0.9804,
+    "max": 1.0
+   },
+   "precision": {
+    "mean": 0.6691,
+    "min": 0.6203,
+    "max": 0.7051
+   },
+   "median_warning_days": {
+    "mean": -14.6,
+    "min": -18,
+    "max": -9
+   },
+   "flagged_sites": {
+    "mean": 77.2,
+    "min": 69,
+    "max": 84
+   }
+  },
+  {
+   "id": "r17",
+   "change": "A complete silence (no logins and no orders) of 7+ days in the last 28 switches off the login and champion rules",
+   "recall": {
+    "mean": 0.9849,
+    "min": 0.9608,
+    "max": 1.0
+   },
+   "precision": {
+    "mean": 0.7834,
+    "min": 0.7313,
+    "max": 0.8167
+   },
+   "median_warning_days": {
+    "mean": -14.4,
+    "min": -18,
+    "max": -9
+   },
+   "flagged_sites": {
+    "mean": 65.2,
+    "min": 60,
+    "max": 72
+   }
+  },
+  {
+   "id": "r18",
+   "change": "Add a billing rule: a billing ticket opened in the last 14 days",
+   "recall": {
+    "mean": 0.7945,
+    "min": 0.7091,
+    "max": 0.875
+   },
+   "precision": {
+    "mean": 0.1353,
+    "min": 0.1241,
+    "max": 0.1463
+   },
+   "median_warning_days": {
+    "mean": -3.1,
+    "min": -14,
+    "max": 4
+   },
+   "flagged_sites": {
+    "mean": 304.2,
+    "min": 269,
+    "max": 335
+   }
+  },
+  {
+   "id": "r19",
+   "change": "Remove the billing rule again (r18 flagged most healthy sites)",
+   "recall": {
+    "mean": 0.9849,
+    "min": 0.9608,
+    "max": 1.0
+   },
+   "precision": {
+    "mean": 0.7834,
+    "min": 0.7313,
+    "max": 0.8167
+   },
+   "median_warning_days": {
+    "mean": -14.4,
+    "min": -18,
+    "max": -9
+   },
+   "flagged_sites": {
+    "mean": 65.2,
+    "min": 60,
+    "max": 72
+   }
+  },
+  {
+   "id": "r20",
+   "change": "Add a group billing rule: billing tickets at 3 or more sites of the same group within 14 days",
+   "recall": {
+    "mean": 0.6415,
+    "min": 0.5636,
+    "max": 0.6964
+   },
+   "precision": {
+    "mean": 0.0949,
+    "min": 0.0844,
+    "max": 0.1068
+   },
+   "median_warning_days": {
+    "mean": -12.1,
+    "min": -27.0,
+    "max": 6
+   },
+   "flagged_sites": {
+    "mean": 349.8,
+    "min": 328,
+    "max": 379
+   }
+  },
+  {
+   "id": "r21",
+   "change": "The group billing rule also needs billing tickets at half or more of the group's live sites",
+   "recall": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "precision": {
+    "mean": 0.7885,
+    "min": 0.7313,
+    "max": 0.8361
+   },
+   "median_warning_days": {
+    "mean": -0.6,
+    "min": -7.0,
+    "max": 4.0
+   },
+   "flagged_sites": {
+    "mean": 65.8,
+    "min": 60,
+    "max": 72
+   }
+  }
+ ]
+}
