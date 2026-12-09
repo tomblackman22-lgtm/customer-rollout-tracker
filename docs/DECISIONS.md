@@ -287,3 +287,33 @@ ten summaries against the figures found no wrong numbers.
 **Trial and full run use different seeds.** The trial is seed 1, ten weeks spread from
 March 2025 to the end of the data; the full run is seed 2, twelve weeks spread the same
 way, three runs, so the full run is not tuned to weeks already read.
+
+## Phase 7: Dashboard
+
+**Static pages, no script.** Six HTML pages and one stylesheet in `docs/`, served by GitHub
+Pages from that folder. With no JavaScript there is nothing to fail in the console, and the
+pages open from the file system with the network off. `.nojekyll` makes Pages serve the
+files as they are.
+
+**Every page is built from committed results files.** The tracker's view of one sample
+week is saved first to `results/dashboard.json` (site list, at-risk list, every owner's
+action list, the weekly review). The evaluation page reads the held-out, marking, action
+list and review results. The pages never read the data or the models directly, so the
+dashboard always shows what the results files say.
+
+**Every number carries its source.** Each value is written inside a tag naming the file
+and field it came from and how it was formatted. The build re-reads every tag and fails if
+the text differs from the source, or if any other digit appears in a page, apart from the
+hypothesis names. The weekly summary, which is prose, is held to the same number check as
+the weekly review instead.
+
+**The sample week is the sample review's week.** Seed 2, the week from 29 June 2026, the
+last week of the full review run, so the dashboard and `reviews/sample` agree. The action
+list shown is the owner with the longest list that day.
+
+**Nothing relies on colour.** At-risk sites say "At risk" in words with a warning sign;
+verdicts are words in a box; the chart's two lines differ by solid and dashed stroke and
+are labelled in text, with a table of every point beneath.
+
+**The chart's scale starts at zero.** It makes the weekly changes look small, which is
+honest: they are small against the number of live sites. The table gives the exact values.
