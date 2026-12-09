@@ -158,3 +158,45 @@ retention are all above nine in ten on the development data, because the bar is 
 most stalls come months after go-live. They stay as definitions (the brief asks for them
 and the weekly review will use them), but the detector will need order rate, logins and
 milestones instead.
+
+## Phase 3: at-risk detection on development data
+
+**Features are built once, as of the last day, but each row only looks backwards.** Rebuilding
+the models for every one of 546 days would take minutes per seed. Instead one SQL pass
+computes each site-day from the rows before it, with milestones counted from the day they
+were recorded. A test rebuilds as of three sample days and checks the rows match. Its
+first failure was not a leak: a site whose contract was recorded late got extra pre-contract
+rows counted as "silent". Silence now only counts once a site is known to be live.
+
+**The detector is rules, not a model.** Each rule is a readable condition with a
+plain-English reason, so the daily action list in Phase 5 can say why a site is on it, and
+each development run can change exactly one thing. A trained model would have needed the
+truth labels at run time and could not be tuned one logged step at a time.
+
+**Every run is planned and logged before it runs.** `runs/detector_runs.yaml` holds each
+run's change and expected effect; settings carry forward, so a run's settings are the
+previous run's plus one change. When later code changed a rule's internals, every earlier
+run was rerun and checked to give identical figures. CI now does this on every push.
+
+**The scoring rule was kept as approved, though it is strict.** Only a site's first flag
+counts. A site flagged by noise months before it stalls is a miss. Changing this after
+seeing results would have flattered the detector, so the rule stayed and the detector
+was made quieter instead (persistence, settling period, seasonal comparison).
+
+**H2 is reported two ways.** The approved measure compares the detector's median warning
+with the baseline's, but the baseline never catches onboarding stalls, so the two medians
+cover different sites. `results/dev_evaluation.json` also gives the median gain on the
+sites both catch. The approved measure stays the headline.
+
+**Rules that mirror the planted scenarios are kept, and flagged as a risk.** The
+notice-ticket, silence and group-billing rules each answer a pattern built into the
+generator. They are reasonable in practice (a closure notice, a dead data feed, a
+group-wide billing dispute), but the development data cannot show whether they
+generalise. The held-out stories in Phase 4 are the test of that.
+
+**Two failed runs are kept in the log.** r18 (any billing ticket) and r20 (three billing
+tickets in a group) flagged hundreds of healthy sites. They stay in the log with their
+results; r19 reverts r18, and r21 reshapes r20.
+
+**`detector-v1` is run r21.** `config.yaml` names it as the frozen run. The git tag
+`detector-v1` goes on the merge commit in `main`, before any held-out data exists.
