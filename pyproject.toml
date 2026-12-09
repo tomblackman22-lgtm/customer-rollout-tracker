@@ -1,0 +1,37 @@
+[project]
+name = "customer-rollout-tracker"
+version = "0.1.0"
+description = "Tracks a multi-site customer rollout on synthetic data: live sites, at-risk sites, daily actions and a generated weekly review."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic==2.13.0",
+    "pyyaml>=6.0,<7",
+]
+
+[project.scripts]
+rollout = "rollout.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2,<10",
+    "ruff>=0.17,<0.18",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "rollout"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
