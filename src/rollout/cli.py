@@ -204,6 +204,20 @@ def cmd_marking_pack(_: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_score_marks(args: argparse.Namespace) -> int:
+    from rollout.evaluation.marking import score_marks
+
+    out = score_marks(args.pack)
+    for who in ("owner", "detector", "baseline"):
+        r = out[who]
+        print(
+            f"{who}: {r['correct_at_risk']} of {out['truly_at_risk']} at-risk sites caught, "
+            f"{r['marked_at_risk']} marked at risk, accuracy {r['accuracy']:.0%}"
+        )
+    print(f"Wrote results/marking_{args.pack}.json")
+    return 0
+
+
 def summarise_seeds(summaries: list[dict]) -> dict:
     keys = ["sites", "groups", "live_at_end", "stalled", "stalled_onboarding", "stalled_live"]
     keys += ["undecided", "stall_scenarios", "stall_scenarios_meeting_definition"]
@@ -236,6 +250,8 @@ def main(argv: list[str] | None = None) -> int:
         "evaluate-heldout", help="the held-out test: frozen detector and baseline, once each"
     )
     sub.add_parser("marking-pack", help="build the blind-marking pages from the held-out seeds")
+    sm = sub.add_parser("score-marks", help="score the owner's blind marks for a pack")
+    sm.add_argument("pack", choices=["trial", "main"])
     args = ap.parse_args(argv)
     commands = {
         "preflight": cmd_preflight,
@@ -245,6 +261,7 @@ def main(argv: list[str] | None = None) -> int:
         "evaluate-dev": cmd_evaluate_dev,
         "evaluate-heldout": cmd_evaluate_heldout,
         "marking-pack": cmd_marking_pack,
+        "score-marks": cmd_score_marks,
     }
     return commands[args.command](args)
 

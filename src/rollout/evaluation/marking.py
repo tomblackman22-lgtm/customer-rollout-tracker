@@ -266,3 +266,89 @@ def build_packs() -> dict:
     text = json.dumps(key, indent=1, sort_keys=True) + "\n"
     (out / "key.json").write_text(text, encoding="utf-8", newline="\n")
     return {name: len(items) for name, items in packs.items()}
+
+
+# --- Scoring the owner's marks (rules in heldout/MARKING.md) ------------------------------------
+
+
+def truly_at_risk(site: dict, cutoff: dt.date) -> bool:
+    sc = load_config()["scoring"]
+    if not site["stalls"]:
+        return False
+    stall = _d(site["stall_date"])
+    lo = cutoff - dt.timedelta(days=sc["latest_useful_days"])
+    hi = cutoff + dt.timedelta(days=sc["earliest_useful_days"])
+    return lo <= stall <= hi
+
+
+def _rates(says: list[bool], truth: list[bool]) -> dict:
+    hit = sum(s and t for s, t in zip(says, truth, strict=True))
+    marked, risky = sum(says), sum(truth)
+    return {
+        "marked_at_risk": marked,
+        "correct_at_risk": hit,
+        "recall": round(hit / risky, 4) if risky else None,
+        "precision": round(hit / marked, 4) if marked else None,
+        "accuracy": round(sum(s == t for s, t in zip(says, truth, strict=True)) / len(truth), 4),
+    }
+
+
+def score_marks(pack: str) -> dict:
+    """Score `heldout/marking/marks_<pack>.json` and write `results/marking_<pack>.json`."""
+    from rollout.evaluation.devruns import features_con, frozen_params
+    from rollout.tracker.detect import run_detector
+
+    cfg = load_config()
+    folder = repo_path(OUT_DIR)
+    marks = json.loads((folder / f"marks_{pack}.json").read_text(encoding="utf-8"))
+    key = json.loads((folder / "key.json").read_text(encoding="utf-8"))
+    runs = {"baseline": cfg["detector"]["baseline_run"], "detector": cfg["detector"]["frozen_run"]}
+    truths: dict[int, dict] = {}
+    flags: dict[tuple[str, int], set] = {}
+    rows = []
+    for m in marks["marks"]:
+        k = key[m["label"]]
+        if k["pack"] != pack:
+            raise ValueError(f"{m['label']} belongs to the {k['pack']} pack")
+        seed, sid, cutoff = k["seed"], k["site_id"], _d(k["cutoff"])
+        if seed not in truths:
+            truths[seed] = {s["site_id"]: s for s in read_truth(seed)["sites"]}
+            for who, run_id in runs.items():
+                con = features_con(seed)
+                run_detector(con, frozen_params(run_id))
+                flags[(who, seed)] = {
+                    (r[0], _d(r[1]))
+                    for r in con.execute("SELECT site_id, day FROM site_day_flags").fetchall()
+                }
+                con.close()
+        site = truths[seed][sid]
+        window = [cutoff - dt.timedelta(days=i) for i in range(DETECTOR_LOOKBACK_DAYS)]
+        row = {
+            "label": m["label"],
+            "cutoff": cutoff.isoformat(),
+            "truly_at_risk": truly_at_risk(site, cutoff),
+            "scenario": site["scenario"],
+            "owner_at_risk": m.get("at_risk"),
+            "owner_confidence": m.get("confidence"),
+        }
+        for who in runs:
+            row[f"{who}_at_risk"] = any((sid, d) in flags[(who, seed)] for d in window)
+        rows.append(row)
+    marked = [r for r in rows if r["owner_at_risk"] is not None]
+    truth = [r["truly_at_risk"] for r in marked]
+    out = {
+        "pack": pack,
+        "timelines": len(rows),
+        "marked": len(marked),
+        "truly_at_risk": sum(truth),
+        "owner": _rates([r["owner_at_risk"] for r in marked], truth),
+        "detector": _rates([r["detector_at_risk"] for r in marked], truth),
+        "baseline": _rates([r["baseline_at_risk"] for r in marked], truth),
+        "owner_agrees_with_detector": sum(
+            r["owner_at_risk"] == r["detector_at_risk"] for r in marked
+        ),
+        "rows": rows,
+    }
+    path = repo_path(f"results/marking_{pack}.json")
+    path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return out
