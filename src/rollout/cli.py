@@ -258,6 +258,59 @@ def cmd_evaluate_actions(_: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_review(args: argparse.Namespace) -> int:
+    import datetime as dt
+
+    from rollout.config import repo_path
+    from rollout.evaluation.devruns import frozen_params
+    from rollout.review.figures import week_con, weekly_figures
+    from rollout.review.render import chart_svg, page
+    from rollout.review.summary import choose, model_summary
+
+    week = dt.date.fromisoformat(args.week)
+    con = week_con(args.seed, week + dt.timedelta(days=6), frozen_params())
+    review = weekly_figures(con, week)
+    model = model_summary(review, "review-adhoc") if args.model else None
+    if model and not model["check"]["passed"]:
+        print(f"Model summary rejected; unsupported: {model['check']['unsupported']}")
+    summary, source = choose(review, model)
+    folder = repo_path(f"reviews/seed_{args.seed}/{week.isoformat()}")
+    folder.mkdir(parents=True, exist_ok=True)
+    text = page(review, summary, source)
+    (folder / "README.md").write_text(text, encoding="utf-8", newline="\n")
+    (folder / "chart.svg").write_text(chart_svg(review), encoding="utf-8", newline="\n")
+    print(summary)
+    print(f"Wrote {folder}")
+    return 0
+
+
+def cmd_evaluate_review(args: argparse.Namespace) -> int:
+    from rollout import llm
+    from rollout.evaluation.review import BudgetReached, run_stage
+
+    if not llm.api_key():
+        print(f"FAIL: no API key. Set one of: {', '.join(llm.KEY_VARIABLES)}.")
+        return 1
+    try:
+        out = run_stage(args.stage)
+    except BudgetReached as e:
+        print(f"STOPPED: {e}. Ask before spending more.")
+        return 1
+    print(f"{args.stage}: {len(out['weeks'])} weeks, seed {out['seed']}")
+    print(f"  figures per review {out['figures_per_review']}")
+    print(f"  template unsupported numbers {out['template']['unsupported_numbers']}")
+    for r in out["model_runs"]:
+        print(
+            f"  run {r['run']}: {r['unsupported_numbers']} unsupported numbers, "
+            f"{r['summaries_rejected']} of {r['summaries']} rejected, £{r['gbp']:.4f}"
+        )
+        for f in r["failures"]:
+            print(f"    {f['week']}: {f['unsupported']}")
+    print(f"  cost per review £{out['cost_per_review_gbp']['mean']:.4f}")
+    print(f"Wrote results/review_{args.stage}.json")
+    return 0
+
+
 def summarise_seeds(summaries: list[dict]) -> dict:
     keys = ["sites", "groups", "live_at_end", "stalled", "stalled_onboarding", "stalled_live"]
     keys += ["undecided", "stall_scenarios", "stall_scenarios_meeting_definition"]
@@ -299,6 +352,12 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser(
         "evaluate-actions", help="measure the action lists on the held-out and dev seeds"
     )
+    rv = sub.add_parser("review", help="write the weekly review for one week")
+    rv.add_argument("--seed", type=int, required=True)
+    rv.add_argument("--week", required=True, help="the Monday, YYYY-MM-DD")
+    rv.add_argument("--model", action="store_true", help="paid: ask the model for the summary")
+    er = sub.add_parser("evaluate-review", help="paid: trial or full run of the weekly summary")
+    er.add_argument("stage", choices=["trial", "full"])
     args = ap.parse_args(argv)
     commands = {
         "preflight": cmd_preflight,
@@ -311,6 +370,8 @@ def main(argv: list[str] | None = None) -> int:
         "score-marks": cmd_score_marks,
         "actions": cmd_actions,
         "evaluate-actions": cmd_evaluate_actions,
+        "review": cmd_review,
+        "evaluate-review": cmd_evaluate_review,
     }
     return commands[args.command](args)
 

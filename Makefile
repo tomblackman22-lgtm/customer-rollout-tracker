@@ -1,4 +1,4 @@
-.PHONY: check lint test scan emails numbers data models evaluate heldout actions reproduce preflight costs
+.PHONY: check lint test scan emails numbers data models evaluate heldout actions reproduce preflight costs review-trial review-full
 
 # Everything CI runs that needs no API key.
 check: lint test scan emails numbers
@@ -41,6 +41,14 @@ actions:
 # Rebuild everything from the seeds and fail if a committed results file changes.
 reproduce: data models evaluate heldout actions
 	git diff --exit-code -- results/
+
+# Paid: the weekly summary, trial (10 weeks) and full run (12 weeks, three runs).
+# Resumable; replies are kept in runs/review_<stage>.jsonl. Needs an API key.
+review-trial:
+	uv run --locked rollout evaluate-review trial
+
+review-full:
+	uv run --locked rollout evaluate-review full
 
 # Paid: one minimal model call. Needs an API key.
 preflight:
