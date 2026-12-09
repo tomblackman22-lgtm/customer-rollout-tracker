@@ -202,3 +202,7 @@ powershell -File make.ps1 check # the same on Windows
 CI runs these on every push, plus the secret scan and `make reproduce`. Every percentage
 and money figure in this README and in `docs/` carries a hidden tag naming its source, and
 the figure check fails the build if one does not match.
+
+## Licence
+
+MIT; see [LICENSE](LICENSE).
