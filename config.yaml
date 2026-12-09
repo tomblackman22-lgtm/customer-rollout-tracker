@@ -14,7 +14,8 @@ generator:
   start_date: 2025-01-06     # a Monday; day 0 of the data
   days: 546                  # about 18 months, to 2026-07-05
   dev_seeds: [1, 2, 3, 4, 5]
-  # Held-out seeds are chosen in Phase 4, after the detector is tagged.
+  # Held-out seeds, chosen in Phase 4 after the detector was tagged (heldout/READING.md).
+  heldout_seeds: [101, 102, 103, 104, 105]
   # Design settings quoted in docs/DATA.md. Changing any of them changes the data.
   params:
     true_rate_range: [0.75, 1.20]   # true ordering rate as a share of the contracted rate

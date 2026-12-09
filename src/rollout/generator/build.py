@@ -395,6 +395,10 @@ def health(s: Site, d: int) -> tuple[float, float]:
     p, sc = s.params, s.scenario
     if d in s.closed:
         return 0.0, 0.0
+    if sc.startswith("ho_"):
+        from rollout.generator import heldout
+
+        return heldout.health(s, d)
     if sc == "champion_leaves":
         return ramp_down(d, p["start"] + 7, 28, params()["champion_order_floor"]), ramp_down(
             d, p["start"] + 14, 26, 0.3
@@ -422,6 +426,11 @@ def simulate(seed: int, s: Site, cal: Calendar) -> None:
     days, go_live = cal.days, s.go_live
     training = s.milestones.get("training_completed")
     stop_day = max(s.milestones.values()) if s.scenario in ("onboarding_drift",) else None
+    if s.scenario == "ho_integration_stuck":
+        stop_day = s.milestones["users_invited"]  # invited users try it, then fade
+    heldout = None
+    if s.scenario.startswith("ho_"):
+        from rollout.generator import heldout
     first_order = go_live + s.first_order_delay if go_live is not None else None
     start = s.users[0].invited_on if s.users else days
     for d in range(min(start, days), days):
@@ -436,6 +445,8 @@ def simulate(seed: int, s: Site, cal: Calendar) -> None:
                 prob = u.propensity * WEEKDAY_LOGINS[wd] * math.sqrt(cal.season[d]) * login_h
                 if s.scenario == "champion_leaves" and u.role == "admin" and d >= s.params["start"]:
                     prob = 0.0
+                if heldout is not None:
+                    prob = heldout.login_prob(s, u, d, prob)
             elif training is not None and d >= training - 3:
                 # Trained users try the platform; without go-live, interest fades.
                 prob = u.propensity * (0.3 if d <= training + 21 else 0.05) * WEEKDAY_LOGINS[wd]
@@ -457,13 +468,17 @@ def simulate(seed: int, s: Site, cal: Calendar) -> None:
         for _ in range(n):
             if not today:
                 active = [u for u in s.users if u.invited_on <= d and not u.never_logs_in]
-                champion_gone = s.scenario == "champion_leaves" and d >= s.params["start"]
+                champion_gone = (
+                    s.scenario in ("champion_leaves", "ho_champion_leaves")
+                    and d >= s.params["start"]
+                )
                 active = [u for u in active if not (champion_gone and u.role == "admin")] or active
                 if not active:
                     break
                 today.append(rng.choice(active).uid)
             sec = rng.randint(7 * 3600, 19 * 3600)
-            s.orders.append((d, sec, rng.choice(today), 1 + poisson(rng, 4)))
+            uid = rng.choice(today) if heldout is None else heldout.order_user(rng, s, d, today)
+            s.orders.append((d, sec, uid, 1 + poisson(rng, 4)))
         s.logins.update((d, uid) for uid in today)
         simulate_tickets(rng, s, d, live, wd)
     scenario_tickets(rng, s, days)
@@ -489,6 +504,11 @@ def add_ticket(rng, s: Site, day: int, category: str, severity: str, resolve: in
 def simulate_tickets(rng, s: Site, d: int, live: bool, wd: int) -> None:
     if wd >= 5 or d in s.closed:
         return
+    if s.scenario.startswith("ho_"):
+        from rollout.generator import heldout
+
+        if heldout.quiet_tickets(s, d):
+            return
     if live:
         rate = 0.035 * TICKET_SIZE_FACTOR[s.band]
     elif d >= s.contract and s.scenario != "onboarding_drift":
@@ -503,7 +523,11 @@ def simulate_tickets(rng, s: Site, d: int, live: bool, wd: int) -> None:
 
 def scenario_tickets(rng, s: Site, days: int) -> None:
     p, sc = s.params, s.scenario
-    if sc == "integration_never":
+    if sc.startswith("ho_"):
+        from rollout.generator import heldout
+
+        heldout.tickets(rng, s, days)
+    elif sc == "integration_never":
         d = s.milestones["training_completed"] + 5
         while d < min(days, s.milestones["training_completed"] + 70):
             sev = rng.choice(["medium", "high"])
@@ -693,8 +717,19 @@ COLUMNS = {
 }
 
 
-def generate(seed: int, raw_root: Path | None = None, truth_root: Path | None = None) -> dict:
-    """Write one seed's raw tables and ground truth. Returns a summary for docs/DATA.md."""
+def generate(
+    seed: int,
+    raw_root: Path | None = None,
+    truth_root: Path | None = None,
+    scenario_set: str = "dev",
+) -> dict:
+    """Write one seed's raw tables and ground truth. Returns a summary for docs/DATA.md.
+
+    scenario_set "dev" plants the development scenarios; "heldout" plants only the owner's
+    held-out stories (rollout.generator.heldout).
+    """
+    if scenario_set not in ("dev", "heldout"):
+        raise ValueError(f"unknown scenario set {scenario_set!r}")
     cfg = load_config()
     gen = cfg["generator"]
     start = gen["start_date"]
@@ -703,7 +738,12 @@ def generate(seed: int, raw_root: Path | None = None, truth_root: Path | None = 
     raw_root = raw_root if raw_root is not None else repo_path(cfg["paths_data"]["raw"])
 
     groups, sites = build_world(seed, cal)
-    assign_scenarios(seed, sites, cal.days)
+    if scenario_set == "heldout":
+        from rollout.generator import heldout
+
+        heldout.assign(seed, sites, cal.days)
+    else:
+        assign_scenarios(seed, sites, cal.days)
     for s in sites:
         simulate(seed, s, cal)
         apply_label(s, cal.days)
@@ -740,6 +780,7 @@ def generate(seed: int, raw_root: Path | None = None, truth_root: Path | None = 
 
     truth = {
         "seed": seed,
+        **({"scenario_set": "heldout"} if scenario_set == "heldout" else {}),
         "as_of": cal.date(cal.days - 1).isoformat(),
         "sites": [truth_record(s, cal) for s in sites],
     }
@@ -750,17 +791,36 @@ def generate(seed: int, raw_root: Path | None = None, truth_root: Path | None = 
 def truth_record(s: Site, cal: Calendar) -> dict:
     lab = s.label
     reasons = STALL_SCENARIOS | FALSE_ALARM_SCENARIOS
-    params = {k: (cal.date(v).isoformat() if k == "start" else v) for k, v in s.params.items()}
+    params = {
+        k: (cal.date(v).isoformat() if k in ("start", "retrained_day") else v)
+        for k, v in s.params.items()
+    }
     return {
         "site_id": f"S{s.idx:04d}",
         "scenario": s.scenario,
-        "scenario_is_stall": s.scenario in STALL_SCENARIOS,
-        "scenario_reason": reasons.get(s.scenario, "Healthy rollout."),
+        "scenario_is_stall": planned_stall(s),
+        "scenario_reason": _heldout_reason(s) or reasons.get(s.scenario, "Healthy rollout."),
         "params": params,
         "stalls": lab.stalls,
         "stall_kind": lab.kind,
         "stall_date": cal.date(lab.stall_day).isoformat() if lab.stall_day is not None else None,
     }
+
+
+def planned_stall(s: Site) -> bool:
+    if s.scenario.startswith("ho_"):
+        from rollout.generator import heldout
+
+        return heldout.is_planned_stall(s)
+    return s.scenario in STALL_SCENARIOS
+
+
+def _heldout_reason(s: Site) -> str | None:
+    if not s.scenario.startswith("ho_"):
+        return None
+    from rollout.generator import heldout
+
+    return heldout.reason(s)
 
 
 def summarise(seed: int, sites: list[Site], manifest: dict, mess: Counter) -> dict:
@@ -770,7 +830,7 @@ def summarise(seed: int, sites: list[Site], manifest: dict, mess: Counter) -> di
         key = {True: "stalled", False: "not_stalled", None: "undecided"}[s.label.stalls]
         by_scenario.setdefault(s.scenario, Counter())[key] += 1
     stalled = [s for s in sites if s.label.stalls]
-    intended = [s for s in sites if s.scenario in STALL_SCENARIOS]
+    intended = [s for s in sites if planned_stall(s)]
     return {
         "seed": seed,
         "groups": len({s.group_id for s in sites}),
@@ -782,7 +842,7 @@ def summarise(seed: int, sites: list[Site], manifest: dict, mess: Counter) -> di
         "undecided": sum(s.label.stalls is None for s in sites),
         "stall_scenarios": len(intended),
         "stall_scenarios_meeting_definition": sum(bool(s.label.stalls) for s in intended),
-        "unplanned_stalls": sum(s.scenario not in STALL_SCENARIOS for s in stalled),
+        "unplanned_stalls": sum(not planned_stall(s) for s in stalled),
         # Sites live at the end of every 3rd month (day 0 is month 0): the "one site to
         # hundreds" growth curve.
         "live_by_quarter": [
