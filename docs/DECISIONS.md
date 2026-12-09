@@ -236,3 +236,22 @@ main result, and chose to keep the marks and report them as an assistant marker 
 than re-mark. The marks file is kept byte-for-byte; the score is filed under `assistant`,
 and the write-ups say the main result is not the owner's own judgement. The trial stays
 the owner's.
+
+## Phase 5: Daily action list
+
+**The action list counts a flag as right if the site has stalled or stalls within 60
+days.** The detector's scoring window also requires the stall to be at most 28 days old,
+because it measures early warning. On the development seeds that window marked most
+`low_rate` and `onboarding_stuck` flag days wrong, because they fall on sites that stalled
+long before and are still flagged. Those sites still need action, so for the action list
+they count as right. Decided on development data, before the held-out run.
+
+**Rules are not weighted in the ranking.** Measured on development data, every rule's
+flag days were 97% to 100% right, so weights would not change the order, and they would
+carry the group billing rule's development score into the list. Ranking is by newness,
+then expected weekly orders.
+
+**New flags rank first.** Chosen before the held-out run so that an owner sees a new
+problem on its first day rather than under long-running flags. On held-out data it costs a
+few points of right flags in the top three on busy days, which `docs/ACTIONS.md` reports.
+
