@@ -37,6 +37,10 @@ paths_data:
   truth: data/truth          # data/truth/seed_<n>/truth.json, read only by the evaluation
   summary: results/data_summary.json
 
+paths_tracker:
+  warehouse: data/warehouse   # data/warehouse/seed_<n>.duckdb, rebuilt by `rollout models`
+  summary: results/metrics_summary.json
+
 baseline:
   no_orders_days: 14
 

@@ -1,4 +1,4 @@
-.PHONY: check lint test scan emails numbers preflight costs
+.PHONY: check lint test scan emails numbers data models preflight costs
 
 # Everything CI runs that needs no API key.
 check: lint test scan emails numbers
@@ -18,6 +18,13 @@ emails:
 
 numbers:
 	uv run --locked python scripts/check_numbers.py
+
+# Generate the development data, then build the SQL models on it.
+data:
+	uv run --locked rollout generate
+
+models:
+	uv run --locked rollout models
 
 # Paid: one minimal model call. Needs an API key.
 preflight:
