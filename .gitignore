@@ -26,3 +26,6 @@ Thumbs.db
 
 # Generated data (deterministic from the seed; regenerate with `rollout generate`)
 data/
+
+# Ad hoc weekly reviews (`rollout review`); reviews/sample is committed
+reviews/seed_*/

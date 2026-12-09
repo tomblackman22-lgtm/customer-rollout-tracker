@@ -1,6 +1,6 @@
 # Windows equivalent of the Makefile. Usage: powershell -File make.ps1 <target>
 # Targets: check (default), lint, test, scan, emails, numbers, data, models, evaluate, heldout,
-#          actions, reproduce, preflight, costs
+#          actions, review, reproduce, preflight, costs
 param([string]$Target = "check")
 $ErrorActionPreference = "Stop"
 
@@ -21,7 +21,8 @@ $targets = @{
     evaluate  = { Invoke-Step uv, run, --locked, rollout, evaluate-dev, --all }
     heldout   = { Invoke-Step uv, run, --locked, rollout, evaluate-heldout }
     actions   = { Invoke-Step uv, run, --locked, rollout, evaluate-actions }
-    reproduce = { foreach ($t in "data", "models", "evaluate", "heldout", "actions") { & $targets[$t] }
+    review    = { Invoke-Step uv, run, --locked, rollout, evaluate-review }
+    reproduce = { foreach ($t in "data", "models", "evaluate", "heldout", "actions", "review") { & $targets[$t] }
                   Invoke-Step git, diff, --exit-code, '--', results/ }
     preflight = { Invoke-Step uv, run, --locked, rollout, preflight }
     costs     = { Invoke-Step uv, run, --locked, rollout, costs }

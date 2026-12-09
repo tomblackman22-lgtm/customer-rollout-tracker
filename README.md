@@ -4,7 +4,7 @@ A tracker for a product rolled out across hundreds of customer sites: which site
 which are about to stall, and what each owner should do today. It also writes the weekly
 review from the data.
 
-**Status: in development (Phase 5, daily action list).** All data in this project is synthetic.
+**Status: in development (Phase 6, weekly review).** All data in this project is synthetic.
 The plan is in [docs/PLAN.md](docs/PLAN.md) and decisions are logged in
 [docs/DECISIONS.md](docs/DECISIONS.md).
 
@@ -22,6 +22,15 @@ data and ran the test. Results, including what was missed and why, are in
 For each owner and day, the flagged sites ranked, with a one-line reason and a next step:
 `rollout actions --seed 101 --day 2026-03-02`. How it ranks and how it was measured:
 [docs/ACTIONS.md](docs/ACTIONS.md).
+
+## Weekly review
+
+Headline figures, a row per owner, the flagged sites and a 12-week chart, all from the SQL
+models, with a short summary written by a model and checked number by number. A summary
+with any number the figures do not hold is rejected and a template is shown instead. A
+sample is in [reviews/sample](reviews/sample/README.md); how it was tested, and the verdict
+on H3, are in [docs/REVIEW.md](docs/REVIEW.md). `rollout review --seed 1 --week 2026-06-22`
+writes one with the template summary; add `--model` for the model's (needs an API key).
 
 ## Checks
 

@@ -17,3 +17,7 @@ Good ideas that are out of scope for this build. Recorded here, not built.
 - **Score flag episodes, not only the first flag.** In practice a flag is reviewed and
   cleared, and a later one is a new warning. A second scoring view by episode would show
   how the detector behaves for a team that clears flags.
+- **Make the summary cite its figures.** The number check cannot tell which figure a
+  number belongs to. If the model tagged each number with the field it came from, the
+  check could compare the number with that field alone, and the hand read would no longer
+  be needed.

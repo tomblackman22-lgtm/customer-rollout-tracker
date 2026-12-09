@@ -7,6 +7,8 @@ Spending cap: £10.00. Prices and the exchange rate are in `config.yaml`.
 
 | Date | Run | Calls | Cost | Running total |
 |---|---|---|---|---|
-| 2026-12-09 | preflight | 1 | £0.0002 | £0.0002 |
+| 2026-12-09 | preflight | 2 | £0.0003 | £0.0003 |
+| 2026-12-09 | review-full | 36 | £0.5497 | £0.5500 |
+| 2026-12-09 | review-trial | 10 | £0.1471 | £0.6970 |
 
-Total: £0.0002 of £10.00.
+Total: £0.6970 of £10.00.
