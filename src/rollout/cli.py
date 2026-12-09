@@ -196,6 +196,14 @@ def cmd_evaluate_heldout(_: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_marking_pack(_: argparse.Namespace) -> int:
+    from rollout.evaluation.marking import OUT_DIR, build_packs
+
+    for name, n in build_packs().items():
+        print(f"{name}: {n} timelines -> {OUT_DIR}/{name}.html")
+    return 0
+
+
 def summarise_seeds(summaries: list[dict]) -> dict:
     keys = ["sites", "groups", "live_at_end", "stalled", "stalled_onboarding", "stalled_live"]
     keys += ["undecided", "stall_scenarios", "stall_scenarios_meeting_definition"]
@@ -227,6 +235,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser(
         "evaluate-heldout", help="the held-out test: frozen detector and baseline, once each"
     )
+    sub.add_parser("marking-pack", help="build the blind-marking pages from the held-out seeds")
     args = ap.parse_args(argv)
     commands = {
         "preflight": cmd_preflight,
@@ -235,6 +244,7 @@ def main(argv: list[str] | None = None) -> int:
         "models": cmd_models,
         "evaluate-dev": cmd_evaluate_dev,
         "evaluate-heldout": cmd_evaluate_heldout,
+        "marking-pack": cmd_marking_pack,
     }
     return commands[args.command](args)
 
