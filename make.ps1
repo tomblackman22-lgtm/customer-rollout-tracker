@@ -1,5 +1,5 @@
 # Windows equivalent of the Makefile. Usage: powershell -File make.ps1 <target>
-# Targets: check (default), lint, test, scan, emails, numbers, preflight, costs
+# Targets: check (default), lint, test, scan, emails, numbers, data, models, preflight, costs
 param([string]$Target = "check")
 $ErrorActionPreference = "Stop"
 
@@ -15,6 +15,8 @@ $targets = @{
     scan      = { Invoke-Step uv, run, --locked, python, scripts/scan_personal.py, --history }
     emails    = { Invoke-Step uv, run, --locked, python, scripts/check_commit_emails.py }
     numbers   = { Invoke-Step uv, run, --locked, python, scripts/check_numbers.py }
+    data      = { Invoke-Step uv, run, --locked, rollout, generate }
+    models    = { Invoke-Step uv, run, --locked, rollout, models }
     preflight = { Invoke-Step uv, run, --locked, rollout, preflight }
     costs     = { Invoke-Step uv, run, --locked, rollout, costs }
 }

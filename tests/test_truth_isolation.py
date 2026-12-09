@@ -13,6 +13,7 @@ from pathlib import Path
 import rollout.tracker
 from rollout.generator import generate
 from rollout.tracker.load import load_raw
+from rollout.tracker.models import build_models, sql_files
 
 TRACKER = Path(rollout.tracker.__file__).parent
 FORBIDDEN_MODULES = ("rollout.groundtruth", "rollout.generator", "rollout.evaluation")
@@ -64,3 +65,11 @@ def test_tracker_loads_with_the_truth_folder_absent(tmp_path):
     shutil.rmtree(truth)
     con = load_raw(raw / "seed_3")
     assert con.execute("select count(*) from raw_orders").fetchone()[0] > 0
+    build_models(con)
+    assert con.execute("select count(*) from site_metrics").fetchone()[0] > 0
+
+
+def test_no_sql_model_mentions_truth():
+    assert sql_files()
+    problems = [p.name for p in sql_files() if "truth" in p.read_text(encoding="utf-8").lower()]
+    assert problems == []

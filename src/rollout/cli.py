@@ -74,6 +74,50 @@ def cmd_generate(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_models(args: argparse.Namespace) -> int:
+    import json
+
+    import duckdb
+
+    from rollout.config import repo_path
+    from rollout.tracker.load import load_raw, raw_dir
+    from rollout.tracker.models import build_models, data_end_date
+    from rollout.tracker.summary import summarise_across, summarise_models
+
+    cfg = load_config()
+    seeds = args.seeds or cfg["generator"]["dev_seeds"]
+    warehouse = repo_path(cfg["paths_tracker"]["warehouse"])
+    warehouse.mkdir(parents=True, exist_ok=True)
+    per_seed = []
+    for seed in seeds:
+        if not raw_dir(seed).exists():
+            print(f"seed {seed}: no raw data; run `rollout generate --seeds {seed}` first")
+            return 1
+        db = warehouse / f"seed_{seed}.duckdb"
+        db.unlink(missing_ok=True)
+        con = duckdb.connect(str(db))
+        build_models(load_raw(raw_dir(seed), con))
+        summary = {"seed": seed} | summarise_models(con)
+        con.close()
+        per_seed.append(summary)
+        print(
+            f"seed {seed}: {summary['live_sites']} of {summary['sites']} sites live, "
+            f"median {summary['median_days_to_go_live']} days to go-live, "
+            f"{summary['activated_share_of_live']:.0%} of live sites activated"
+        )
+    if not args.seeds:  # the development set: refresh the committed summary
+        out = {
+            "as_of": data_end_date().isoformat(),
+            "seeds": seeds,
+            "across_seeds": summarise_across(per_seed),
+            "per_seed": per_seed,
+        }
+        path = repo_path(cfg["paths_tracker"]["summary"])
+        path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+        print(f"Wrote {path.relative_to(repo_path('.')).as_posix()}")
+    return 0
+
+
 def summarise_seeds(summaries: list[dict]) -> dict:
     keys = ["sites", "groups", "live_at_end", "stalled", "stalled_onboarding", "stalled_live"]
     keys += ["undecided", "stall_scenarios", "stall_scenarios_meeting_definition"]
@@ -97,8 +141,15 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("costs", help="regenerate docs/COSTS.md from the cost ledger")
     gen = sub.add_parser("generate", help="generate synthetic data (default: the dev seeds)")
     gen.add_argument("--seeds", type=int, nargs="*", help="seeds to generate")
+    mod = sub.add_parser("models", help="build the SQL models (default: the dev seeds)")
+    mod.add_argument("--seeds", type=int, nargs="*", help="seeds to build")
     args = ap.parse_args(argv)
-    commands = {"preflight": cmd_preflight, "costs": cmd_costs, "generate": cmd_generate}
+    commands = {
+        "preflight": cmd_preflight,
+        "costs": cmd_costs,
+        "generate": cmd_generate,
+        "models": cmd_models,
+    }
     return commands[args.command](args)
 
 

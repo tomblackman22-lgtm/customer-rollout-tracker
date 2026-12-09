@@ -1,0 +1,253 @@
+{
+ "as_of": "2026-07-05",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "across_seeds": {
+  "sites": {
+   "mean": 398.6,
+   "min": 366,
+   "max": 426
+  },
+  "live_sites": {
+   "mean": 382.2,
+   "min": 348,
+   "max": 410
+  },
+  "not_live_sites": {
+   "mean": 16.4,
+   "min": 16,
+   "max": 18
+  },
+  "go_live_inferred": {
+   "mean": 7.2,
+   "min": 3,
+   "max": 12
+  },
+  "median_days_to_go_live": {
+   "mean": 31.6,
+   "min": 31.0,
+   "max": 32.0
+  },
+  "median_days_to_first_order": {
+   "mean": 5.0,
+   "min": 5.0,
+   "max": 5.0
+  },
+  "live_not_yet_ordered": {
+   "mean": 0.2,
+   "min": 0,
+   "max": 1
+  },
+  "activated_share_of_live": {
+   "mean": 0.989,
+   "min": 0.984,
+   "max": 0.993
+  },
+  "median_days_go_live_to_activation": {
+   "mean": 5.0,
+   "min": 5.0,
+   "max": 5.0
+  },
+  "weekly_active_share_last_week": {
+   "mean": 0.943,
+   "min": 0.917,
+   "max": 0.965
+  },
+  "retention": {
+   "week_4": {
+    "mean": 0.984,
+    "min": 0.98,
+    "max": 0.988
+   },
+   "week_8": {
+    "mean": 0.982,
+    "min": 0.973,
+    "max": 0.992
+   },
+   "week_12": {
+    "mean": 0.976,
+    "min": 0.959,
+    "max": 0.99
+   }
+  },
+  "median_order_rate_vs_expected_by_band": {
+   "L": {
+    "mean": 0.941,
+    "min": 0.91,
+    "max": 0.969
+   },
+   "M": {
+    "mean": 0.936,
+    "min": 0.9,
+    "max": 0.975
+   },
+   "S": {
+    "mean": 0.669,
+    "min": 0.563,
+    "max": 0.75
+   }
+  },
+  "sites_below_quarter_of_expected": {
+   "mean": 35.6,
+   "min": 32,
+   "max": 40
+  },
+  "duplicate_orders_removed": {
+   "mean": 794.2,
+   "min": 619,
+   "max": 951
+  },
+  "duplicate_milestones_removed": {
+   "mean": 72.2,
+   "min": 62,
+   "max": 83
+  },
+  "site_days": {
+   "mean": 114799.0,
+   "min": 99587,
+   "max": 130684
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "sites": 387,
+   "live_sites": 371,
+   "not_live_sites": 16,
+   "go_live_inferred": 7,
+   "median_days_to_go_live": 32.0,
+   "median_days_to_first_order": 5.0,
+   "live_not_yet_ordered": 0,
+   "activated_share_of_live": 0.992,
+   "median_days_go_live_to_activation": 5.0,
+   "weekly_active_share_last_week": 0.965,
+   "retention": {
+    "week_4": 0.984,
+    "week_8": 0.973,
+    "week_12": 0.978
+   },
+   "median_order_rate_vs_expected_by_band": {
+    "L": 0.91,
+    "M": 0.975,
+    "S": 0.75
+   },
+   "sites_below_quarter_of_expected": 32,
+   "duplicate_orders_removed": 659,
+   "duplicate_milestones_removed": 63,
+   "site_days": 104996
+  },
+  {
+   "seed": 2,
+   "sites": 420,
+   "live_sites": 404,
+   "not_live_sites": 16,
+   "go_live_inferred": 10,
+   "median_days_to_go_live": 31.0,
+   "median_days_to_first_order": 5.0,
+   "live_not_yet_ordered": 0,
+   "activated_share_of_live": 0.988,
+   "median_days_go_live_to_activation": 5.0,
+   "weekly_active_share_last_week": 0.953,
+   "retention": {
+    "week_4": 0.988,
+    "week_8": 0.983,
+    "week_12": 0.99
+   },
+   "median_order_rate_vs_expected_by_band": {
+    "L": 0.925,
+    "M": 0.95,
+    "S": 0.75
+   },
+   "sites_below_quarter_of_expected": 35,
+   "duplicate_orders_removed": 951,
+   "duplicate_milestones_removed": 62,
+   "site_days": 130684
+  },
+  {
+   "seed": 3,
+   "sites": 394,
+   "live_sites": 378,
+   "not_live_sites": 16,
+   "go_live_inferred": 3,
+   "median_days_to_go_live": 32.0,
+   "median_days_to_first_order": 5.0,
+   "live_not_yet_ordered": 1,
+   "activated_share_of_live": 0.984,
+   "median_days_go_live_to_activation": 5.0,
+   "weekly_active_share_last_week": 0.95,
+   "retention": {
+    "week_4": 0.981,
+    "week_8": 0.992,
+    "week_12": 0.966
+   },
+   "median_order_rate_vs_expected_by_band": {
+    "L": 0.969,
+    "M": 0.938,
+    "S": 0.656
+   },
+   "sites_below_quarter_of_expected": 32,
+   "duplicate_orders_removed": 827,
+   "duplicate_milestones_removed": 82,
+   "site_days": 116785
+  },
+  {
+   "seed": 4,
+   "sites": 366,
+   "live_sites": 348,
+   "not_live_sites": 18,
+   "go_live_inferred": 12,
+   "median_days_to_go_live": 32.0,
+   "median_days_to_first_order": 5.0,
+   "live_not_yet_ordered": 0,
+   "activated_share_of_live": 0.986,
+   "median_days_go_live_to_activation": 5.0,
+   "weekly_active_share_last_week": 0.928,
+   "retention": {
+    "week_4": 0.98,
+    "week_8": 0.979,
+    "week_12": 0.959
+   },
+   "median_order_rate_vs_expected_by_band": {
+    "L": 0.935,
+    "M": 0.9,
+    "S": 0.625
+   },
+   "sites_below_quarter_of_expected": 39,
+   "duplicate_orders_removed": 619,
+   "duplicate_milestones_removed": 71,
+   "site_days": 99587
+  },
+  {
+   "seed": 5,
+   "sites": 426,
+   "live_sites": 410,
+   "not_live_sites": 16,
+   "go_live_inferred": 4,
+   "median_days_to_go_live": 31.0,
+   "median_days_to_first_order": 5.0,
+   "live_not_yet_ordered": 0,
+   "activated_share_of_live": 0.993,
+   "median_days_go_live_to_activation": 5.0,
+   "weekly_active_share_last_week": 0.917,
+   "retention": {
+    "week_4": 0.985,
+    "week_8": 0.983,
+    "week_12": 0.985
+   },
+   "median_order_rate_vs_expected_by_band": {
+    "L": 0.964,
+    "M": 0.917,
+    "S": 0.563
+   },
+   "sites_below_quarter_of_expected": 40,
+   "duplicate_orders_removed": 915,
+   "duplicate_milestones_removed": 83,
+   "site_days": 121943
+  }
+ ]
+}
