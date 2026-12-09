@@ -23,9 +23,14 @@ owner's false-alarm stories (including the Story 1 takeover), and healthy sites.
 2, 2, 1. Main: 12, 12, 6. The two packs share no sites. The owner is not told the mix.
 
 **Cut-off date.** Each timeline stops at a cut-off date, placed near the moment that
-matters so its position gives nothing away: within 3 weeks either side of the stall date
-for stalls, around the event for false-alarm stories, and anywhere after the first month
-for healthy sites.
+matters so its position gives nothing away. Healthy sites get a cut-off anywhere after
+their first month.
+
+- *Trial (version 1):* within 3 weeks either side of the stall date for stalls, and around
+  the event for false-alarm stories.
+- *Main pack (version 2, changed after the trial):* always after the moment that matters:
+  7 to 28 days after the stall date for stalls, and during or just after the event for
+  false-alarm stories.
 
 **What the page shows** is what the tracker could see by the cut-off: milestones as
 recorded by then, orders per week against the expected rate, how the whole market ordered
@@ -44,6 +49,21 @@ signals all come from these.
   share of "at risk" marks that were right, and agreement with each other. Confidence is
   reported alongside, not used to weight the score.
 - The trial is reported separately and does not count towards the 30.
+
+## Changed after the trial
+
+The trial (5 timelines, `marks_trial.json`, scored in `results/marking_trial.json`) showed
+that a version-1 cut-off could fall before anything had happened. One site was scored at
+risk although at its cut-off it was trading normally: its owner change came about two
+weeks later, and the stall definition dates the stall from the start of the 28-day window
+in which ordering collapses. No marker could judge that site, so it measured luck. The
+owner approved moving the main pack's cut-offs to after the moment that matters (version
+2). The scoring rules did not change.
+
+The main pack was rebuilt with a fresh random sample that leaves out the trial sites and
+the first main sample (`first_main_sample.json`), which nobody had marked. The trial pack
+and its key are unchanged. The mix within each group is whatever the draw gave; no story
+was picked or excluded by hand.
 
 ## What the owner did
 

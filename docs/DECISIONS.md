@@ -223,3 +223,9 @@ settings did not change between runs. Nothing was tuned on the held-out results.
 **The held-out result is a fail on H1 and H2, and stays reported as such.** Fixes for the
 gaps it found (the 56-day wait on the ordering rule, small sites that stop dead, the group
 billing rule) belong to a later detector version, judged on fresh held-out seeds.
+
+**Blind-marking cut-offs moved after the trial.** The trial showed that a cut-off placed
+before a stall could leave nothing to see, so such sites measured luck rather than
+judgement. With the owner's approval the main pack's cut-offs now fall after the stall
+date (7 to 28 days) or during the false-alarm event, and the main pack was redrawn from
+sites nobody had seen. The scoring rules are unchanged. Details in `heldout/MARKING.md`.
