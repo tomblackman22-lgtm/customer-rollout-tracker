@@ -1,0 +1,212 @@
+{
+ "3D4": {
+  "cutoff": "2026-02-23",
+  "pack": "trial",
+  "seed": 103,
+  "site_id": "S0053"
+ },
+ "3MC": {
+  "cutoff": "2025-12-14",
+  "pack": "main",
+  "seed": 103,
+  "site_id": "S0054"
+ },
+ "3PA": {
+  "cutoff": "2025-08-05",
+  "pack": "main",
+  "seed": 101,
+  "site_id": "S0044"
+ },
+ "3VM": {
+  "cutoff": "2025-09-16",
+  "pack": "trial",
+  "seed": 105,
+  "site_id": "S0200"
+ },
+ "9XT": {
+  "cutoff": "2025-09-03",
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0159"
+ },
+ "AFH": {
+  "cutoff": "2026-04-22",
+  "pack": "trial",
+  "seed": 105,
+  "site_id": "S0096"
+ },
+ "AV9": {
+  "cutoff": "2026-04-18",
+  "pack": "main",
+  "seed": 101,
+  "site_id": "S0109"
+ },
+ "CW9": {
+  "cutoff": "2025-11-08",
+  "pack": "main",
+  "seed": 102,
+  "site_id": "S0170"
+ },
+ "CWN": {
+  "cutoff": "2026-03-24",
+  "pack": "main",
+  "seed": 104,
+  "site_id": "S0305"
+ },
+ "DHC": {
+  "cutoff": "2025-07-11",
+  "pack": "main",
+  "seed": 101,
+  "site_id": "S0028"
+ },
+ "DTK": {
+  "cutoff": "2026-05-13",
+  "pack": "main",
+  "seed": 104,
+  "site_id": "S0222"
+ },
+ "F33": {
+  "cutoff": "2026-02-20",
+  "pack": "main",
+  "seed": 102,
+  "site_id": "S0246"
+ },
+ "FRW": {
+  "cutoff": "2026-01-22",
+  "pack": "main",
+  "seed": 103,
+  "site_id": "S0210"
+ },
+ "HH3": {
+  "cutoff": "2025-08-30",
+  "pack": "main",
+  "seed": 102,
+  "site_id": "S0096"
+ },
+ "HKH": {
+  "cutoff": "2026-04-11",
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0393"
+ },
+ "J3X": {
+  "cutoff": "2025-08-05",
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0047"
+ },
+ "JH7": {
+  "cutoff": "2025-12-10",
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0285"
+ },
+ "KAN": {
+  "cutoff": "2026-03-29",
+  "pack": "main",
+  "seed": 103,
+  "site_id": "S0263"
+ },
+ "KLJ": {
+  "cutoff": "2025-08-24",
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0029"
+ },
+ "LU7": {
+  "cutoff": "2025-09-01",
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0130"
+ },
+ "MWV": {
+  "cutoff": "2025-09-28",
+  "pack": "trial",
+  "seed": 101,
+  "site_id": "S0132"
+ },
+ "N7J": {
+  "cutoff": "2025-11-28",
+  "pack": "main",
+  "seed": 103,
+  "site_id": "S0100"
+ },
+ "NAF": {
+  "cutoff": "2026-01-12",
+  "pack": "main",
+  "seed": 102,
+  "site_id": "S0238"
+ },
+ "NM9": {
+  "cutoff": "2026-04-06",
+  "pack": "main",
+  "seed": 104,
+  "site_id": "S0270"
+ },
+ "NRH": {
+  "cutoff": "2025-04-03",
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0017"
+ },
+ "PTA": {
+  "cutoff": "2026-02-26",
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0384"
+ },
+ "TNE": {
+  "cutoff": "2026-02-21",
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0234"
+ },
+ "UJH": {
+  "cutoff": "2026-04-14",
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0389"
+ },
+ "URL": {
+  "cutoff": "2026-06-03",
+  "pack": "main",
+  "seed": 101,
+  "site_id": "S0223"
+ },
+ "UXA": {
+  "cutoff": "2025-10-16",
+  "pack": "main",
+  "seed": 103,
+  "site_id": "S0006"
+ },
+ "VKX": {
+  "cutoff": "2026-05-11",
+  "pack": "main",
+  "seed": 103,
+  "site_id": "S0043"
+ },
+ "W7R": {
+  "cutoff": "2025-09-15",
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0201"
+ },
+ "WA7": {
+  "cutoff": "2025-11-06",
+  "pack": "main",
+  "seed": 101,
+  "site_id": "S0135"
+ },
+ "WVK": {
+  "cutoff": "2025-12-27",
+  "pack": "trial",
+  "seed": 102,
+  "site_id": "S0243"
+ },
+ "WXX": {
+  "cutoff": "2026-05-27",
+  "pack": "main",
+  "seed": 102,
+  "site_id": "S0342"
+ }
+}
