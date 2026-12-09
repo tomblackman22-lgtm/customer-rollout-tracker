@@ -1,0 +1,58 @@
+{
+ "stage": "trial",
+ "seed": 1,
+ "weeks": [
+  "2025-03-03",
+  "2025-04-28",
+  "2025-06-16",
+  "2025-08-11",
+  "2025-10-06",
+  "2025-11-24",
+  "2026-01-19",
+  "2026-03-16",
+  "2026-05-04",
+  "2026-06-29"
+ ],
+ "model": "claude-opus-5-5",
+ "detector_run": "r21",
+ "figures_per_review": {
+  "mean": 137.7,
+  "min": 53,
+  "max": 199
+ },
+ "figures_total": 1377,
+ "table_figures_unsupported": 0,
+ "template": {
+  "numbers_written": 147,
+  "unsupported_numbers": 0
+ },
+ "model_runs": [
+  {
+   "run": 1,
+   "summaries": 10,
+   "unsupported_numbers_at_call_time": 1,
+   "numbers_written": 191,
+   "unsupported_numbers": 0,
+   "summaries_rejected": 0,
+   "gbp": 0.14706,
+   "failures": []
+  }
+ ],
+ "unsupported_per_run": {
+  "min": 0,
+  "max": 0
+ },
+ "rejected_per_run": {
+  "min": 0,
+  "max": 0
+ },
+ "cost_per_review_gbp": {
+  "mean": 0.01471,
+  "min": 0.00748,
+  "max": 0.02437
+ },
+ "h3": {
+  "published_unsupported_numbers": 0,
+  "model_alone_held": true
+ }
+}

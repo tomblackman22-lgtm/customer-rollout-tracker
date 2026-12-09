@@ -107,7 +107,7 @@ def test_owner_rows_and_flagged_list(review):
 
 def test_checker_passes_numbers_written_as_given_or_rounded(review):
     text = (
-        "In the week of 10 March to 16 March 2025 (2025-03-16), 1 of 2 live sites was active "
+        "In the week of 10 to 16 March 2025 (2025-03-16), 1 of 2 live sites was active "
         "(50%). Orders fell by 2, or 13 per cent, to 13. S2 was flagged on March 12; Asha "
         "and Ben each have one flagged site. Retention at week 4 was 100%."
     )
@@ -124,6 +124,7 @@ def test_checker_passes_numbers_written_as_given_or_rounded(review):
         "Orders fell 2%.",  # 2 is a figure, but not a percentage
         "S9 was flagged.",  # unknown site
         "It was flagged on 11 March.",  # date not in the data
+        "From 11 to 16 March.",  # first day of a range not in the data
         "Nine sites are flagged.",  # number word not in the data
         "Half the sites were active.",  # a derived share
     ],

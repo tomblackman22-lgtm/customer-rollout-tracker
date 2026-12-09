@@ -255,3 +255,35 @@ then expected weekly orders.
 problem on its first day rather than under long-running flags. On held-out data it costs a
 few points of right flags in the top three on busy days, which `docs/ACTIONS.md` reports.
 
+
+## Phase 6: Weekly review
+
+**Each week is reviewed as it stood on its Sunday.** The models are rebuilt with the as-of
+date set to the Sunday, and the frozen detector and the action list run on that build, so
+nothing recorded later leaks into a review.
+
+**The summary gets every figure worked out, and may not do arithmetic.** Changes and
+percentages are computed in SQL and Python and handed to the model. The prompt tells it
+to use numbers exactly as given. The checker then accepts a number only if the review's
+figures hold it, so a number the model works out for itself is rejected even when right.
+
+**A rejected summary falls back to the template.** The published review never shows an
+unsupported number. The model's own rate, before the check, is reported separately.
+
+**Known limit of the checker.** It asks whether a number is in the data, not whether it is
+attached to the right figure: "3 sites are flagged" passes if 2 are flagged and 3 is some
+other figure. Every trial summary was therefore also read by hand against the figures.
+
+**The model runs at low effort.** The task is short writing from given numbers. The
+trial cost per review is in `results/review_trial.json`.
+
+**The checker was fixed after the trial (measurement rule 2).** The trial's one rejection
+was "16 to 22 March": the checker read "22 March" as a date but "16" as a bare number. The
+checker now reads the first day of a range as a date. The stored replies were re-checked
+with no new calls; the results file keeps the count made at call time
+(`unsupported_numbers_at_call_time`: 1) beside the re-checked count (0). A hand read of all
+ten summaries against the figures found no wrong numbers.
+
+**Trial and full run use different seeds.** The trial is seed 1, ten weeks spread from
+March 2025 to the end of the data; the full run is seed 2, twelve weeks spread the same
+way, three runs, so the full run is not tuned to weeks already read.

@@ -100,6 +100,14 @@ def run_stage(stage: str, llm_call=None) -> dict:
         if llm_call is None:
             write_costs_doc()
 
+    # Stored replies are re-checked with the current checker, so a checker fix (rule 2)
+    # applies without paying for new replies. The check made at call time is kept as well.
+    at_call: dict[str, int] = {}
+    for k in keys:
+        m = store.results[k]
+        at_call[k] = len(m["check"]["unsupported"])
+        m["check"] = check(m["text"], reviews[k.split("/")[1]])
+
     runs = []
     for n in range(1, spec["runs"] + 1):
         items = [(w, store.results[f"run{n}/{w}"]) for w in reviews]
@@ -107,6 +115,7 @@ def run_stage(stage: str, llm_call=None) -> dict:
             {
                 "run": n,
                 "summaries": len(items),
+                "unsupported_numbers_at_call_time": sum(at_call[f"run{n}/{w}"] for w in reviews),
                 "numbers_written": sum(m["check"]["numbers"] for _, m in items),
                 "unsupported_numbers": sum(len(m["check"]["unsupported"]) for _, m in items),
                 "summaries_rejected": sum(choose(reviews[w], m)[1] == "template" for w, m in items),

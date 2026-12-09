@@ -77,6 +77,16 @@ WORDS |= {"doubled": 2, "triple": 3, "tripled": 3, "quarter": 0.25, "third": Non
 _MONTH = "(" + "|".join(MONTHS) + ")"
 DATE_PATTERNS = (
     (re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b"), ("y", "m", "d")),
+    # The first day of a range, "16 to 22 March": the month comes from the second day.
+    # (Added after the trial, where the checker wrongly rejected "16" as a bare number.)
+    (
+        re.compile(
+            rf"\b(\d{{1,2}})(?:st|nd|rd|th)?"
+            rf"(?=\s?(?:to|–|-|and)\s?\d{{1,2}}(?:st|nd|rd|th)? {_MONTH}\b)",
+            re.I,
+        ),
+        ("d", "M"),
+    ),
     (
         re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)? {_MONTH}(?: (\d{{4}}))?\b", re.I),
         ("d", "M", "y"),
