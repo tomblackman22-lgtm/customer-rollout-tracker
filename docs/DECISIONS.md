@@ -214,3 +214,12 @@ real employer or customer, so no real names, records, definitions or figures wen
 the repo: the numbers are Claude's, rounded and invented. Claude built the detector, so it
 changed the readings only where the context pointed, not towards what the detector would
 catch.
+
+**The held-out test was run once, then rerun twice to add explanations.** After the first
+run Claude added a "why missed" summary to the results file and the held-out step to
+`make reproduce`. Each rerun gave the same headline figures; the generator, detector and
+settings did not change between runs. Nothing was tuned on the held-out results.
+
+**The held-out result is a fail on H1 and H2, and stays reported as such.** Fixes for the
+gaps it found (the 56-day wait on the ordering rule, small sites that stop dead, the group
+billing rule) belong to a later detector version, judged on fresh held-out seeds.
