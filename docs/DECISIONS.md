@@ -114,3 +114,47 @@ JSON files with the platform's line endings, so a seed gave different bytes on W
 Linux; git's line-ending warning caught it before review. All writes now force LF, a test
 fails on any carriage return in generated files, and `tests/expected_seed11_sha256.json`
 holds the hashes of seed 11 made on Windows, which CI must reproduce on Linux.
+
+## Phase 2: SQL models and metrics
+
+**Models are built as of a date, using what was known then.** Every SQL file reads one
+`as_of` variable. A milestone counts from the day it was recorded, not the day it
+happened, because a late record is invisible until it arrives. Phase 3 will rebuild the
+same SQL as of earlier days, so the detector cannot see the future. Orders, logins and
+tickets have no recording time in the data, so they count from the day they happened.
+
+**A missing go-live is inferred from the first order.** About one site in fifty has no
+go-live record but is clearly trading. Treating it as never live would hide it from every
+live-site metric and from the detector. Its go-live date becomes the first order date,
+marked "inferred", and it is left out of days to go-live and time to first order, where
+the inferred date would make the figure meaningless.
+
+**Only activity after go-live counts towards activation, weekly activity and retention.**
+Logins during training show users were set up, not that the site uses the platform. The
+hand-worked example includes a pre-go-live login that would otherwise bring activation
+forward a day; removing the rule makes that test fail.
+
+**Order rate vs expected waits for 28 live days.** A site live for ten days would
+otherwise look like it is ordering at a third of its rate. The rate is blank until the
+28-day window lies wholly after go-live.
+
+**Retention uses weeks counted from go-live; weekly activity uses calendar weeks.** The
+plan says "weekly active in their Nth week after go-live", which only makes sense counted
+from each site's own go-live. Weekly activity for the team's review uses Monday to
+Sunday. Both use the same test: at least 1 order and at least 2 users. A week only counts
+once it has ended.
+
+**The hand-worked example is small on purpose.** Four sites, eight weeks, every value
+worked out by hand before the test was run. Each site is built to break one rule:
+duplicates, a go-live recorded late, a missing go-live, a contract date that differs from
+the group's. A deliberate break of the pre-go-live login rule made exactly one test fail.
+
+**The documentation is tested against the SQL.** `tests/test_metric_docs.py` reads the
+definitions table in `docs/METRICS.md` and fails if a metric names a model column or a test
+that does not exist, or if a threshold in the SQL differs from the definition.
+
+**Finding: adoption metrics barely move with stalls.** Activation, weekly activity and
+retention are all above nine in ten on the development data, because the bar is low and
+most stalls come months after go-live. They stay as definitions (the brief asks for them
+and the weekly review will use them), but the detector will need order rate, logins and
+milestones instead.
