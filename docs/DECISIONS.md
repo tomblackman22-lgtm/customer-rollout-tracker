@@ -229,3 +229,10 @@ before a stall could leave nothing to see, so such sites measured luck rather th
 judgement. With the owner's approval the main pack's cut-offs now fall after the stall
 date (7 to 28 days) or during the false-alarm event, and the main pack was redrawn from
 sites nobody had seen. The scoring rules are unchanged. Details in `heldout/MARKING.md`.
+
+**Main-pack marks are filed as an assistant marker.** The owner used an AI assistant to mark the main pack from screenshots, reviewing each
+call and changing the ones he disagreed with. He said so when asked, before seeing any
+main result, and chose to keep the marks and report them as an assistant marker rather
+than re-mark. The marks file is kept byte-for-byte; the score is filed under `assistant`,
+and the write-ups say the main result is not the owner's own judgement. The trial stays
+the owner's.

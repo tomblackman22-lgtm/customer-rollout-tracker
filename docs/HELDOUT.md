@@ -14,7 +14,9 @@ which writes `results/heldout_evaluation.json`.
 - **Claude** chose every number that turns a story into data, wrote them down before any
   held-out data existed (`heldout/READING.md`), built the scenarios
   (`src/rollout/generator/heldout.py`) and ran the test.
-- **Not yet done:** the owner's blind marking of 30 site timelines.
+- **Blind marking:** the owner marked the 5-timeline trial himself. The 30-timeline main
+  pack was marked by an AI assistant from screenshots, with the owner reviewing each call
+  and changing those he disagreed with (`heldout/MARKING.md`, "Who marked").
 
 The tracker code and run settings are checked against the `detector-v1` tag before the
 test runs, and the result records it (`detector_code_matches_tag`).
@@ -98,6 +100,15 @@ Source: `detector_false_alarms` in `results/heldout_evaluation.json`.
 - **Refits look like stalls to the login rules.** 10 of 30 refit sites were flagged,
   all of them reduced-capacity dips, where some users keep logging in, so the
   silence rule that spares full closures does not apply.
+
+## Blind marking
+
+Thirty held-out timelines were cut off at a set date and marked without the truth
+(`heldout/MARKING.md`). Of the 12 truly at risk, the owner-reviewed assistant caught 10
+(recall 83%<!-- src: results/marking_main.json#assistant.recall pct -->, precision 67%<!-- src: results/marking_main.json#assistant.precision pct -->), the detector 4
+(recall 33%<!-- src: results/marking_main.json#detector.recall pct -->, precision 80%<!-- src: results/marking_main.json#detector.precision pct -->) and the baseline
+none. Most of the gap is Story 3: a person reading the charts sees a team that logs in but
+does not order, which the frozen rules cannot. Source: `results/marking_main.json`.
 
 ## What this does not change
 
