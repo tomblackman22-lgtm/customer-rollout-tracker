@@ -200,3 +200,17 @@ results; r19 reverts r18, and r21 reshapes r20.
 
 **`detector-v1` is run r21.** `config.yaml` names it as the frozen run. The git tag
 `detector-v1` goes on the merge commit in `main`, before any held-out data exists.
+
+## Phase 4: held-out evaluation
+
+**The owner wrote the eight held-out stories; Claude chose the numbers.** The stories use
+rough words ("a few weeks", "common"). Claude's reading, with every number it chose, is in
+`heldout/READING.md`, written and committed before any held-out data was generated.
+
+**Real-world context was used in general terms only.** The owner reviewed the first
+reading against what he has seen of real rollouts. Claude revised three readings from that
+context (Stories 1, 2 and 6) and recorded each change. The brief forbids anything from a
+real employer or customer, so no real names, records, definitions or figures went into
+the repo: the numbers are Claude's, rounded and invented. Claude built the detector, so it
+changed the readings only where the context pointed, not towards what the detector would
+catch.
