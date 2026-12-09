@@ -1,0 +1,4794 @@
+{
+ "id": "r14",
+ "change": "The low-rate rule applies only to sites expecting 5 or more orders a week",
+ "expect": "Small steady false alarms mostly go; a few small-site stalls are caught later, by the login or champion rules instead.",
+ "params": {
+  "persistence_days": 1,
+  "rules": {
+   "no_orders": {
+    "enabled": false,
+    "days": 14
+   },
+   "low_rate": {
+    "enabled": true,
+    "below": 0.5,
+    "vs_market": true,
+    "min_days_live": 56,
+    "persistence_days": 7,
+    "and_trend_below": 0.6,
+    "min_expected_weekly": 5
+   },
+   "onboarding_stuck": {
+    "enabled": true,
+    "days": 21,
+    "past_plan": 0
+   },
+   "login_drop": {
+    "enabled": true,
+    "below": 0.5,
+    "min_days_live": 56,
+    "persistence_days": 7
+   },
+   "champion_gone": {
+    "enabled": true,
+    "min_prev_days": 8
+   },
+   "ticket_burst": {
+    "enabled": true,
+    "high_min": 3
+   }
+  },
+  "notice_suppresses": [
+   "no_orders",
+   "low_rate",
+   "order_drop",
+   "login_drop",
+   "champion_gone"
+  ]
+ },
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "across_seeds": {
+  "recall": {
+   "mean": 0.9506,
+   "min": 0.902,
+   "max": 1.0
+  },
+  "precision": {
+   "mean": 0.5697,
+   "min": 0.5281,
+   "max": 0.6316
+  },
+  "median_warning_days": {
+   "mean": -12.9,
+   "min": -16.5,
+   "max": -9
+  },
+  "caught": {
+   "mean": 49.2,
+   "min": 46,
+   "max": 53
+  },
+  "flagged_sites": {
+   "mean": 86.6,
+   "min": 76,
+   "max": 91
+  },
+  "pooled_median_warning_days": -13.5,
+  "median_warning_by_scenario": {
+   "champion_leaves": 5,
+   "group_quiet": -17.0,
+   "integration_never": -20.0,
+   "onboarding_drift": -20.0,
+   "slow_fade": -13,
+   "ticket_storm": 6.0
+  },
+  "missed_by_scenario": {
+   "group_quiet": 1,
+   "integration_never": 1,
+   "onboarding_drift": 11
+  },
+  "false_alarms_by_scenario": {
+   "data_gap": 43,
+   "healthy": 29,
+   "planned_closure": 36,
+   "slow_onboarding": 52,
+   "small_steady": 1,
+   "temporary_dip": 13
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "stalling_sites": 48,
+   "caught": 48,
+   "flagged_sites": 76,
+   "correct_flags": 48,
+   "recall": 1.0,
+   "precision": 0.6316,
+   "median_warning_days": -13.0,
+   "warning_days": [
+    -27,
+    -26,
+    -26,
+    -25,
+    -25,
+    -22,
+    -21,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -19,
+    -18,
+    -15,
+    -15,
+    -13,
+    -13,
+    -13,
+    -13,
+    -9,
+    -7,
+    -7,
+    -7,
+    -6,
+    -5,
+    -4,
+    -1,
+    2,
+    3,
+    3,
+    5,
+    5,
+    6,
+    6,
+    6,
+    8,
+    9,
+    10,
+    12,
+    12,
+    13
+   ],
+   "caught_sites": [
+    {
+     "site_id": "S0003",
+     "scenario": "group_quiet",
+     "stall_date": "2025-08-27",
+     "first_flag": "2025-09-03",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -7
+    },
+    {
+     "site_id": "S0004",
+     "scenario": "group_quiet",
+     "stall_date": "2025-08-27",
+     "first_flag": "2025-09-09",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -13
+    },
+    {
+     "site_id": "S0005",
+     "scenario": "group_quiet",
+     "stall_date": "2025-08-17",
+     "first_flag": "2025-09-07",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -21
+    },
+    {
+     "site_id": "S0006",
+     "scenario": "group_quiet",
+     "stall_date": "2025-08-27",
+     "first_flag": "2025-08-21",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": 6
+    },
+    {
+     "site_id": "S0007",
+     "scenario": "group_quiet",
+     "stall_date": "2025-08-21",
+     "first_flag": "2025-08-25",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -4
+    },
+    {
+     "site_id": "S0008",
+     "scenario": "group_quiet",
+     "stall_date": "2025-08-26",
+     "first_flag": "2025-09-10",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -15
+    },
+    {
+     "site_id": "S0020",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-05-18",
+     "first_flag": "2025-06-07",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0021",
+     "scenario": "champion_leaves",
+     "stall_date": "2025-12-06",
+     "first_flag": "2025-12-01",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 5
+    },
+    {
+     "site_id": "S0026",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-05-22",
+     "first_flag": "2025-06-11",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0028",
+     "scenario": "group_quiet",
+     "stall_date": "2025-08-27",
+     "first_flag": "2025-09-09",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -13
+    },
+    {
+     "site_id": "S0029",
+     "scenario": "group_quiet",
+     "stall_date": "2025-08-21",
+     "first_flag": "2025-08-26",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -5
+    },
+    {
+     "site_id": "S0032",
+     "scenario": "integration_never",
+     "stall_date": "2025-06-14",
+     "first_flag": "2025-07-04",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0033",
+     "scenario": "integration_never",
+     "stall_date": "2025-06-20",
+     "first_flag": "2025-07-10",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0035",
+     "scenario": "integration_never",
+     "stall_date": "2025-06-12",
+     "first_flag": "2025-07-08",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -26
+    },
+    {
+     "site_id": "S0045",
+     "scenario": "ticket_storm",
+     "stall_date": "2025-10-24",
+     "first_flag": "2025-10-31",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": -7
+    },
+    {
+     "site_id": "S0051",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-02-10",
+     "first_flag": "2026-01-29",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 12
+    },
+    {
+     "site_id": "S0053",
+     "scenario": "integration_never",
+     "stall_date": "2025-07-23",
+     "first_flag": "2025-08-12",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0057",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-01-21",
+     "first_flag": "2026-01-08",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 13
+    },
+    {
+     "site_id": "S0067",
+     "scenario": "slow_fade",
+     "stall_date": "2025-11-25",
+     "first_flag": "2025-12-02",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -7
+    },
+    {
+     "site_id": "S0072",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-01-16",
+     "first_flag": "2026-01-07",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 9
+    },
+    {
+     "site_id": "S0076",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-01-07",
+     "first_flag": "2026-01-01",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 6
+    },
+    {
+     "site_id": "S0077",
+     "scenario": "ticket_storm",
+     "stall_date": "2025-12-11",
+     "first_flag": "2025-12-09",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 2
+    },
+    {
+     "site_id": "S0107",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-03-26",
+     "first_flag": "2026-03-20",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 6
+    },
+    {
+     "site_id": "S0118",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-03-03",
+     "first_flag": "2026-03-04",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -1
+    },
+    {
+     "site_id": "S0123",
+     "scenario": "integration_never",
+     "stall_date": "2025-09-02",
+     "first_flag": "2025-09-29",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -27
+    },
+    {
+     "site_id": "S0128",
+     "scenario": "integration_never",
+     "stall_date": "2025-09-10",
+     "first_flag": "2025-09-30",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0130",
+     "scenario": "slow_fade",
+     "stall_date": "2026-03-25",
+     "first_flag": "2026-04-07",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -13
+    },
+    {
+     "site_id": "S0137",
+     "scenario": "slow_fade",
+     "stall_date": "2026-04-30",
+     "first_flag": "2026-05-09",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -9
+    },
+    {
+     "site_id": "S0140",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-09-20",
+     "first_flag": "2025-10-10",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0150",
+     "scenario": "slow_fade",
+     "stall_date": "2025-12-24",
+     "first_flag": "2026-01-19",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -26
+    },
+    {
+     "site_id": "S0154",
+     "scenario": "slow_fade",
+     "stall_date": "2026-05-06",
+     "first_flag": "2026-05-12",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -6
+    },
+    {
+     "site_id": "S0155",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-04-18",
+     "first_flag": "2026-04-10",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 8
+    },
+    {
+     "site_id": "S0159",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-09-21",
+     "first_flag": "2025-10-11",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0162",
+     "scenario": "ticket_storm",
+     "stall_date": "2025-12-05",
+     "first_flag": "2025-11-25",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 10
+    },
+    {
+     "site_id": "S0166",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-10-06",
+     "first_flag": "2025-10-26",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0173",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-10-28",
+     "first_flag": "2025-11-17",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0215",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-04-07",
+     "first_flag": "2026-03-26",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 12
+    },
+    {
+     "site_id": "S0218",
+     "scenario": "slow_fade",
+     "stall_date": "2026-04-24",
+     "first_flag": "2026-05-12",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -18
+    },
+    {
+     "site_id": "S0220",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-03-06",
+     "first_flag": "2026-03-03",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 3
+    },
+    {
+     "site_id": "S0222",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-03-28",
+     "first_flag": "2026-03-25",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 3
+    },
+    {
+     "site_id": "S0235",
+     "scenario": "slow_fade",
+     "stall_date": "2026-04-22",
+     "first_flag": "2026-05-07",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -15
+    },
+    {
+     "site_id": "S0252",
+     "scenario": "slow_fade",
+     "stall_date": "2026-05-06",
+     "first_flag": "2026-05-25",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -19
+    },
+    {
+     "site_id": "S0254",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-12-11",
+     "first_flag": "2025-12-31",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0268",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-03-14",
+     "first_flag": "2026-03-09",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 5
+    },
+    {
+     "site_id": "S0279",
+     "scenario": "integration_never",
+     "stall_date": "2026-01-04",
+     "first_flag": "2026-01-26",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -22
+    },
+    {
+     "site_id": "S0287",
+     "scenario": "onboarding_drift",
+     "stall_date": "2026-01-01",
+     "first_flag": "2026-01-26",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -25
+    },
+    {
+     "site_id": "S0321",
+     "scenario": "slow_fade",
+     "stall_date": "2026-05-14",
+     "first_flag": "2026-05-27",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -13
+    },
+    {
+     "site_id": "S0339",
+     "scenario": "onboarding_drift",
+     "stall_date": "2026-02-23",
+     "first_flag": "2026-03-20",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -25
+    }
+   ],
+   "missed": [],
+   "false_alarms": [
+    {
+     "site_id": "S0002",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2025-08-04",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0018",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-06-04",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0047",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2025-12-07",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate",
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0068",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-01-07",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0083",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2025-08-27",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0103",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-09-14",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0104",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2025-11-10",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0117",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-10-10",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0121",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-10-16",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0145",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-02-19",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0147",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2025-12-03",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0153",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-01-26",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0161",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-02-13",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0177",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2025-12-12",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0181",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-04-29",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0183",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-03-26",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0184",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-06-10",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0196",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-11-27",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0228",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-02-09",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0229",
+     "scenario": "temporary_dip",
+     "stall_date": null,
+     "first_flag": "2026-02-16",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0239",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2026-01-15",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0241",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2026-01-02",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0271",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-03-05",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0284",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-03-19",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate",
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0285",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-03-13",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0289",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2026-02-16",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0324",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2026-03-16",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0330",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-04-10",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    }
+   ],
+   "flagged_too_early": 0
+  },
+  {
+   "seed": 2,
+   "stalling_sites": 51,
+   "caught": 46,
+   "flagged_sites": 87,
+   "correct_flags": 46,
+   "recall": 0.902,
+   "precision": 0.5287,
+   "median_warning_days": -10.0,
+   "warning_days": [
+    -27,
+    -24,
+    -24,
+    -23,
+    -23,
+    -22,
+    -22,
+    -21,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -19,
+    -17,
+    -15,
+    -15,
+    -15,
+    -10,
+    -10,
+    -9,
+    -8,
+    -1,
+    0,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    7,
+    7,
+    8,
+    8,
+    11,
+    14
+   ],
+   "caught_sites": [
+    {
+     "site_id": "S0004",
+     "scenario": "champion_leaves",
+     "stall_date": "2025-09-24",
+     "first_flag": "2025-09-20",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 4
+    },
+    {
+     "site_id": "S0007",
+     "scenario": "champion_leaves",
+     "stall_date": "2025-11-22",
+     "first_flag": "2025-11-14",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 8
+    },
+    {
+     "site_id": "S0011",
+     "scenario": "slow_fade",
+     "stall_date": "2025-08-01",
+     "first_flag": "2025-08-11",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -10
+    },
+    {
+     "site_id": "S0015",
+     "scenario": "group_quiet",
+     "stall_date": "2025-09-10",
+     "first_flag": "2025-09-19",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -9
+    },
+    {
+     "site_id": "S0016",
+     "scenario": "group_quiet",
+     "stall_date": "2025-09-04",
+     "first_flag": "2025-10-01",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -27
+    },
+    {
+     "site_id": "S0018",
+     "scenario": "group_quiet",
+     "stall_date": "2025-09-03",
+     "first_flag": "2025-09-26",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -23
+    },
+    {
+     "site_id": "S0030",
+     "scenario": "slow_fade",
+     "stall_date": "2025-12-08",
+     "first_flag": "2025-12-29",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -21
+    },
+    {
+     "site_id": "S0031",
+     "scenario": "integration_never",
+     "stall_date": "2025-05-08",
+     "first_flag": "2025-05-31",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -23
+    },
+    {
+     "site_id": "S0040",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-05-14",
+     "first_flag": "2025-06-03",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0042",
+     "scenario": "champion_leaves",
+     "stall_date": "2025-12-10",
+     "first_flag": "2025-12-03",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 7
+    },
+    {
+     "site_id": "S0059",
+     "scenario": "champion_leaves",
+     "stall_date": "2025-09-30",
+     "first_flag": "2025-09-27",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 3
+    },
+    {
+     "site_id": "S0067",
+     "scenario": "group_quiet",
+     "stall_date": "2025-09-11",
+     "first_flag": "2025-09-09",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": 2
+    },
+    {
+     "site_id": "S0068",
+     "scenario": "group_quiet",
+     "stall_date": "2025-09-04",
+     "first_flag": "2025-09-23",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -19
+    },
+    {
+     "site_id": "S0069",
+     "scenario": "group_quiet",
+     "stall_date": "2025-09-12",
+     "first_flag": "2025-10-02",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate",
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0070",
+     "scenario": "group_quiet",
+     "stall_date": "2025-09-16",
+     "first_flag": "2025-10-01",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -15
+    },
+    {
+     "site_id": "S0071",
+     "scenario": "group_quiet",
+     "stall_date": "2025-09-05",
+     "first_flag": "2025-09-29",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -24
+    },
+    {
+     "site_id": "S0084",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-07-11",
+     "first_flag": "2025-07-06",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": 5
+    },
+    {
+     "site_id": "S0087",
+     "scenario": "integration_never",
+     "stall_date": "2025-06-07",
+     "first_flag": "2025-06-27",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0090",
+     "scenario": "slow_fade",
+     "stall_date": "2025-10-09",
+     "first_flag": "2025-10-24",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -15
+    },
+    {
+     "site_id": "S0101",
+     "scenario": "group_quiet",
+     "stall_date": "2025-09-06",
+     "first_flag": "2025-09-26",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0102",
+     "scenario": "group_quiet",
+     "stall_date": "2025-09-11",
+     "first_flag": "2025-10-05",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -24
+    },
+    {
+     "site_id": "S0106",
+     "scenario": "ticket_storm",
+     "stall_date": "2025-10-26",
+     "first_flag": "2025-10-18",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 8
+    },
+    {
+     "site_id": "S0134",
+     "scenario": "slow_fade",
+     "stall_date": "2026-03-06",
+     "first_flag": "2026-03-23",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -17
+    },
+    {
+     "site_id": "S0136",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-01-30",
+     "first_flag": "2026-01-23",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 7
+    },
+    {
+     "site_id": "S0168",
+     "scenario": "integration_never",
+     "stall_date": "2025-08-20",
+     "first_flag": "2025-09-09",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0181",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-03-27",
+     "first_flag": "2026-03-25",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 2
+    },
+    {
+     "site_id": "S0182",
+     "scenario": "slow_fade",
+     "stall_date": "2026-01-15",
+     "first_flag": "2026-01-16",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -1
+    },
+    {
+     "site_id": "S0219",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-02-22",
+     "first_flag": "2026-02-11",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 11
+    },
+    {
+     "site_id": "S0226",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-01-04",
+     "first_flag": "2025-12-30",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 5
+    },
+    {
+     "site_id": "S0231",
+     "scenario": "integration_never",
+     "stall_date": "2025-09-29",
+     "first_flag": "2025-10-19",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0232",
+     "scenario": "integration_never",
+     "stall_date": "2025-09-27",
+     "first_flag": "2025-10-17",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0234",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-04-02",
+     "first_flag": "2026-03-30",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 3
+    },
+    {
+     "site_id": "S0250",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-03-20",
+     "first_flag": "2026-03-15",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 5
+    },
+    {
+     "site_id": "S0256",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-02-28",
+     "first_flag": "2026-02-14",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 14
+    },
+    {
+     "site_id": "S0265",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-01-27",
+     "first_flag": "2026-01-22",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 5
+    },
+    {
+     "site_id": "S0266",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-10-31",
+     "first_flag": "2025-11-20",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0276",
+     "scenario": "integration_never",
+     "stall_date": "2025-10-22",
+     "first_flag": "2025-11-13",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -22
+    },
+    {
+     "site_id": "S0280",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-11-03",
+     "first_flag": "2025-11-25",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -22
+    },
+    {
+     "site_id": "S0281",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-02-03",
+     "first_flag": "2026-01-29",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 5
+    },
+    {
+     "site_id": "S0328",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-03-04",
+     "first_flag": "2026-02-28",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 4
+    },
+    {
+     "site_id": "S0332",
+     "scenario": "slow_fade",
+     "stall_date": "2026-04-07",
+     "first_flag": "2026-04-15",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -8
+    },
+    {
+     "site_id": "S0346",
+     "scenario": "slow_fade",
+     "stall_date": "2026-04-22",
+     "first_flag": "2026-05-07",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -15
+    },
+    {
+     "site_id": "S0351",
+     "scenario": "slow_fade",
+     "stall_date": "2026-04-28",
+     "first_flag": "2026-04-26",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": 2
+    },
+    {
+     "site_id": "S0352",
+     "scenario": "onboarding_drift",
+     "stall_date": "2026-01-19",
+     "first_flag": "2026-01-19",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": 0
+    },
+    {
+     "site_id": "S0380",
+     "scenario": "slow_fade",
+     "stall_date": "2026-04-21",
+     "first_flag": "2026-05-01",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -10
+    },
+    {
+     "site_id": "S0395",
+     "scenario": "integration_never",
+     "stall_date": "2026-02-24",
+     "first_flag": "2026-03-16",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    }
+   ],
+   "missed": [
+    {
+     "site_id": "S0017",
+     "scenario": "group_quiet",
+     "stall_date": "2025-08-27",
+     "first_flag": "2025-09-25",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -29
+    },
+    {
+     "site_id": "S0033",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-04-25",
+     "first_flag": "2025-05-31",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -36
+    },
+    {
+     "site_id": "S0041",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-05-02",
+     "first_flag": "2025-06-06",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -35
+    },
+    {
+     "site_id": "S0145",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-07-10",
+     "first_flag": "2025-08-08",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -29
+    },
+    {
+     "site_id": "S0283",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-10-25",
+     "first_flag": "2025-11-25",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -31
+    }
+   ],
+   "false_alarms": [
+    {
+     "site_id": "S0029",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2025-08-03",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0035",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2025-07-29",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0038",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-05-23",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0043",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2025-09-19",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0050",
+     "scenario": "temporary_dip",
+     "stall_date": null,
+     "first_flag": "2025-11-19",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0060",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-05-31",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0072",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2025-08-04",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0085",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2025-10-11",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0096",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2025-10-12",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0111",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-08-04",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0113",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-01-02",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate",
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0116",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2025-09-22",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0117",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2025-12-19",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0129",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-08-23",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0153",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-09-17",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0161",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2025-10-29",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0162",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-02-21",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0164",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-09-07",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0186",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-01-05",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0195",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-02-02",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0200",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-01-03",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0224",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-10-23",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0252",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-03-29",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0254",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-02-19",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0257",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-12-07",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0269",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-02-13",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate",
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0301",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-12-02",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0315",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2025-12-11",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0323",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-12-17",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0327",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-12-18",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0335",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-03-18",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0336",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-04-02",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate",
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0347",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-04-13",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0350",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2026-02-04",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0361",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2026-01-15",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0372",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-01-30",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    }
+   ],
+   "flagged_too_early": 0
+  },
+  {
+   "seed": 3,
+   "stalling_sites": 49,
+   "caught": 47,
+   "flagged_sites": 89,
+   "correct_flags": 47,
+   "recall": 0.9592,
+   "precision": 0.5281,
+   "median_warning_days": -9,
+   "warning_days": [
+    -26,
+    -25,
+    -24,
+    -23,
+    -23,
+    -21,
+    -21,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -19,
+    -18,
+    -18,
+    -16,
+    -13,
+    -13,
+    -12,
+    -9,
+    -9,
+    -8,
+    -7,
+    -2,
+    -2,
+    -1,
+    -1,
+    0,
+    1,
+    1,
+    3,
+    3,
+    4,
+    4,
+    5,
+    6,
+    6,
+    6,
+    7,
+    8,
+    8,
+    11,
+    11,
+    12
+   ],
+   "caught_sites": [
+    {
+     "site_id": "S0004",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-03-29",
+     "first_flag": "2025-04-21",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -23
+    },
+    {
+     "site_id": "S0007",
+     "scenario": "slow_fade",
+     "stall_date": "2025-10-07",
+     "first_flag": "2025-10-15",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -8
+    },
+    {
+     "site_id": "S0018",
+     "scenario": "slow_fade",
+     "stall_date": "2025-10-13",
+     "first_flag": "2025-10-31",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -18
+    },
+    {
+     "site_id": "S0020",
+     "scenario": "slow_fade",
+     "stall_date": "2025-07-25",
+     "first_flag": "2025-07-26",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -1
+    },
+    {
+     "site_id": "S0024",
+     "scenario": "ticket_storm",
+     "stall_date": "2025-07-16",
+     "first_flag": "2025-07-05",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 11
+    },
+    {
+     "site_id": "S0032",
+     "scenario": "slow_fade",
+     "stall_date": "2025-10-15",
+     "first_flag": "2025-11-05",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -21
+    },
+    {
+     "site_id": "S0057",
+     "scenario": "champion_leaves",
+     "stall_date": "2025-08-05",
+     "first_flag": "2025-08-05",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 0
+    },
+    {
+     "site_id": "S0066",
+     "scenario": "champion_leaves",
+     "stall_date": "2025-12-19",
+     "first_flag": "2025-12-18",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 1
+    },
+    {
+     "site_id": "S0083",
+     "scenario": "integration_never",
+     "stall_date": "2025-06-29",
+     "first_flag": "2025-07-19",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0096",
+     "scenario": "slow_fade",
+     "stall_date": "2025-12-13",
+     "first_flag": "2026-01-01",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -19
+    },
+    {
+     "site_id": "S0102",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-07-10",
+     "first_flag": "2025-08-02",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -23
+    },
+    {
+     "site_id": "S0118",
+     "scenario": "ticket_storm",
+     "stall_date": "2025-10-23",
+     "first_flag": "2025-10-11",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 12
+    },
+    {
+     "site_id": "S0119",
+     "scenario": "integration_never",
+     "stall_date": "2025-07-19",
+     "first_flag": "2025-08-08",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0128",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-02-19",
+     "first_flag": "2026-02-14",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 5
+    },
+    {
+     "site_id": "S0158",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-02-19",
+     "first_flag": "2026-02-13",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 6
+    },
+    {
+     "site_id": "S0166",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-02-14",
+     "first_flag": "2026-02-06",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 8
+    },
+    {
+     "site_id": "S0170",
+     "scenario": "champion_leaves",
+     "stall_date": "2025-12-12",
+     "first_flag": "2025-12-08",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 4
+    },
+    {
+     "site_id": "S0174",
+     "scenario": "ticket_storm",
+     "stall_date": "2025-12-06",
+     "first_flag": "2025-11-30",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 6
+    },
+    {
+     "site_id": "S0175",
+     "scenario": "group_quiet",
+     "stall_date": "2026-01-11",
+     "first_flag": "2026-01-08",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": 3
+    },
+    {
+     "site_id": "S0176",
+     "scenario": "group_quiet",
+     "stall_date": "2026-01-06",
+     "first_flag": "2026-01-05",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": 1
+    },
+    {
+     "site_id": "S0177",
+     "scenario": "group_quiet",
+     "stall_date": "2025-12-19",
+     "first_flag": "2025-12-31",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -12
+    },
+    {
+     "site_id": "S0178",
+     "scenario": "group_quiet",
+     "stall_date": "2026-01-13",
+     "first_flag": "2026-01-20",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate",
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -7
+    },
+    {
+     "site_id": "S0179",
+     "scenario": "group_quiet",
+     "stall_date": "2026-01-04",
+     "first_flag": "2026-01-06",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -2
+    },
+    {
+     "site_id": "S0199",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-11-05",
+     "first_flag": "2025-10-29",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": 7
+    },
+    {
+     "site_id": "S0203",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-04-02",
+     "first_flag": "2026-03-25",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 8
+    },
+    {
+     "site_id": "S0204",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-03-17",
+     "first_flag": "2026-03-06",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 11
+    },
+    {
+     "site_id": "S0208",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-01-15",
+     "first_flag": "2026-01-12",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 3
+    },
+    {
+     "site_id": "S0220",
+     "scenario": "group_quiet",
+     "stall_date": "2026-01-07",
+     "first_flag": "2026-01-28",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -21
+    },
+    {
+     "site_id": "S0221",
+     "scenario": "group_quiet",
+     "stall_date": "2026-01-07",
+     "first_flag": "2026-01-16",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -9
+    },
+    {
+     "site_id": "S0222",
+     "scenario": "group_quiet",
+     "stall_date": "2025-12-20",
+     "first_flag": "2026-01-05",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -16
+    },
+    {
+     "site_id": "S0223",
+     "scenario": "group_quiet",
+     "stall_date": "2026-01-10",
+     "first_flag": "2026-02-04",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -25
+    },
+    {
+     "site_id": "S0238",
+     "scenario": "slow_fade",
+     "stall_date": "2026-03-28",
+     "first_flag": "2026-03-30",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -2
+    },
+    {
+     "site_id": "S0240",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-01-20",
+     "first_flag": "2026-01-14",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 6
+    },
+    {
+     "site_id": "S0242",
+     "scenario": "integration_never",
+     "stall_date": "2025-11-10",
+     "first_flag": "2025-11-30",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0250",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-10-24",
+     "first_flag": "2025-11-17",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -24
+    },
+    {
+     "site_id": "S0255",
+     "scenario": "slow_fade",
+     "stall_date": "2026-04-08",
+     "first_flag": "2026-04-21",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -13
+    },
+    {
+     "site_id": "S0270",
+     "scenario": "slow_fade",
+     "stall_date": "2026-02-22",
+     "first_flag": "2026-03-03",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -9
+    },
+    {
+     "site_id": "S0277",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-03-20",
+     "first_flag": "2026-03-16",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 4
+    },
+    {
+     "site_id": "S0310",
+     "scenario": "integration_never",
+     "stall_date": "2025-12-23",
+     "first_flag": "2026-01-12",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0315",
+     "scenario": "slow_fade",
+     "stall_date": "2026-04-02",
+     "first_flag": "2026-04-15",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate",
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -13
+    },
+    {
+     "site_id": "S0323",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-04-08",
+     "first_flag": "2026-04-09",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -1
+    },
+    {
+     "site_id": "S0326",
+     "scenario": "onboarding_drift",
+     "stall_date": "2026-01-02",
+     "first_flag": "2026-01-20",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -18
+    },
+    {
+     "site_id": "S0329",
+     "scenario": "integration_never",
+     "stall_date": "2026-01-08",
+     "first_flag": "2026-01-28",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0337",
+     "scenario": "onboarding_drift",
+     "stall_date": "2026-01-08",
+     "first_flag": "2026-02-03",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -26
+    },
+    {
+     "site_id": "S0339",
+     "scenario": "integration_never",
+     "stall_date": "2026-01-20",
+     "first_flag": "2026-02-09",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0352",
+     "scenario": "onboarding_drift",
+     "stall_date": "2026-02-19",
+     "first_flag": "2026-03-11",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0353",
+     "scenario": "integration_never",
+     "stall_date": "2026-02-18",
+     "first_flag": "2026-03-10",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    }
+   ],
+   "missed": [
+    {
+     "site_id": "S0042",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-05-02",
+     "first_flag": "2025-05-31",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -29
+    },
+    {
+     "site_id": "S0243",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-10-27",
+     "first_flag": "2025-11-27",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -31
+    }
+   ],
+   "false_alarms": [
+    {
+     "site_id": "S0009",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2025-09-26",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate",
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0012",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-05-06",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0022",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2025-08-25",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0031",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2025-07-27",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0033",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2025-09-28",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0034",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2025-08-10",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0040",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2025-09-22",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0046",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-06-07",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0054",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-01-09",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0055",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2025-06-17",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0076",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-08-01",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0081",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-02-02",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0082",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2025-09-29",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate",
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0088",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-01-09",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0098",
+     "scenario": "temporary_dip",
+     "stall_date": null,
+     "first_flag": "2025-10-29",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0101",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2025-12-24",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0104",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2025-11-22",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0105",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-08-27",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0110",
+     "scenario": "temporary_dip",
+     "stall_date": null,
+     "first_flag": "2026-02-18",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0125",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-09-03",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0127",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-03-03",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0130",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-09-13",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0134",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-01-25",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0136",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-09-03",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0140",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2025-11-12",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0146",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-03-26",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0155",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2025-09-04",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0156",
+     "scenario": "temporary_dip",
+     "stall_date": null,
+     "first_flag": "2026-03-04",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0180",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-02-13",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0198",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-02-20",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0229",
+     "scenario": "temporary_dip",
+     "stall_date": null,
+     "first_flag": "2026-01-19",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0236",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-11-17",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0239",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-03-19",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0268",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2025-12-11",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0291",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-03-25",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0300",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2026-01-25",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0304",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-03-04",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0324",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-06-23",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0354",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2026-03-06",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0377",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-05-23",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    }
+   ],
+   "flagged_too_early": 0
+  },
+  {
+   "seed": 4,
+   "stalling_sites": 55,
+   "caught": 52,
+   "flagged_sites": 91,
+   "correct_flags": 52,
+   "recall": 0.9455,
+   "precision": 0.5714,
+   "median_warning_days": -16.5,
+   "warning_days": [
+    -28,
+    -26,
+    -25,
+    -24,
+    -24,
+    -24,
+    -23,
+    -22,
+    -21,
+    -21,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -19,
+    -19,
+    -19,
+    -19,
+    -19,
+    -18,
+    -15,
+    -15,
+    -14,
+    -14,
+    -13,
+    -13,
+    -11,
+    -3,
+    -2,
+    -2,
+    -1,
+    -1,
+    0,
+    2,
+    4,
+    5,
+    5,
+    7,
+    7,
+    7,
+    9,
+    9,
+    9,
+    10,
+    10,
+    11
+   ],
+   "caught_sites": [
+    {
+     "site_id": "S0002",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-03-01",
+     "first_flag": "2025-03-21",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0004",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-03-17",
+     "first_flag": "2025-04-10",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -24
+    },
+    {
+     "site_id": "S0016",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-05-17",
+     "first_flag": "2025-06-06",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0021",
+     "scenario": "slow_fade",
+     "stall_date": "2025-12-06",
+     "first_flag": "2025-12-21",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -15
+    },
+    {
+     "site_id": "S0037",
+     "scenario": "integration_never",
+     "stall_date": "2025-06-05",
+     "first_flag": "2025-06-25",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0046",
+     "scenario": "group_quiet",
+     "stall_date": "2025-11-14",
+     "first_flag": "2025-11-16",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -2
+    },
+    {
+     "site_id": "S0047",
+     "scenario": "group_quiet",
+     "stall_date": "2025-11-16",
+     "first_flag": "2025-12-09",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -23
+    },
+    {
+     "site_id": "S0048",
+     "scenario": "group_quiet",
+     "stall_date": "2025-11-12",
+     "first_flag": "2025-12-08",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -26
+    },
+    {
+     "site_id": "S0049",
+     "scenario": "group_quiet",
+     "stall_date": "2025-11-18",
+     "first_flag": "2025-12-09",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -21
+    },
+    {
+     "site_id": "S0050",
+     "scenario": "group_quiet",
+     "stall_date": "2025-11-08",
+     "first_flag": "2025-12-02",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -24
+    },
+    {
+     "site_id": "S0051",
+     "scenario": "slow_fade",
+     "stall_date": "2026-03-03",
+     "first_flag": "2026-03-21",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -18
+    },
+    {
+     "site_id": "S0060",
+     "scenario": "integration_never",
+     "stall_date": "2025-07-14",
+     "first_flag": "2025-08-03",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0061",
+     "scenario": "group_quiet",
+     "stall_date": "2025-11-12",
+     "first_flag": "2025-12-06",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -24
+    },
+    {
+     "site_id": "S0062",
+     "scenario": "group_quiet",
+     "stall_date": "2025-11-18",
+     "first_flag": "2025-12-09",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -21
+    },
+    {
+     "site_id": "S0063",
+     "scenario": "group_quiet",
+     "stall_date": "2025-11-05",
+     "first_flag": "2025-11-19",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -14
+    },
+    {
+     "site_id": "S0064",
+     "scenario": "group_quiet",
+     "stall_date": "2025-11-13",
+     "first_flag": "2025-11-27",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate",
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -14
+    },
+    {
+     "site_id": "S0065",
+     "scenario": "group_quiet",
+     "stall_date": "2025-11-12",
+     "first_flag": "2025-12-01",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -19
+    },
+    {
+     "site_id": "S0070",
+     "scenario": "ticket_storm",
+     "stall_date": "2025-09-20",
+     "first_flag": "2025-09-13",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 7
+    },
+    {
+     "site_id": "S0079",
+     "scenario": "ticket_storm",
+     "stall_date": "2025-12-25",
+     "first_flag": "2025-12-27",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": -2
+    },
+    {
+     "site_id": "S0084",
+     "scenario": "group_quiet",
+     "stall_date": "2025-11-12",
+     "first_flag": "2025-11-25",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -13
+    },
+    {
+     "site_id": "S0085",
+     "scenario": "group_quiet",
+     "stall_date": "2025-11-12",
+     "first_flag": "2025-12-01",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -19
+    },
+    {
+     "site_id": "S0086",
+     "scenario": "group_quiet",
+     "stall_date": "2025-11-12",
+     "first_flag": "2025-12-01",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -19
+    },
+    {
+     "site_id": "S0087",
+     "scenario": "group_quiet",
+     "stall_date": "2025-11-22",
+     "first_flag": "2025-11-20",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": 2
+    },
+    {
+     "site_id": "S0088",
+     "scenario": "group_quiet",
+     "stall_date": "2025-12-13",
+     "first_flag": "2025-12-02",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": 11
+    },
+    {
+     "site_id": "S0107",
+     "scenario": "integration_never",
+     "stall_date": "2025-09-06",
+     "first_flag": "2025-09-26",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0108",
+     "scenario": "integration_never",
+     "stall_date": "2025-09-10",
+     "first_flag": "2025-09-21",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -11
+    },
+    {
+     "site_id": "S0113",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-04-03",
+     "first_flag": "2026-04-04",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": -1
+    },
+    {
+     "site_id": "S0116",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-04-01",
+     "first_flag": "2026-03-27",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 5
+    },
+    {
+     "site_id": "S0137",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-02-25",
+     "first_flag": "2026-03-22",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate",
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -25
+    },
+    {
+     "site_id": "S0144",
+     "scenario": "integration_never",
+     "stall_date": "2025-10-03",
+     "first_flag": "2025-10-23",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0152",
+     "scenario": "integration_never",
+     "stall_date": "2025-10-01",
+     "first_flag": "2025-10-21",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0166",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-02-01",
+     "first_flag": "2026-01-23",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 9
+    },
+    {
+     "site_id": "S0183",
+     "scenario": "slow_fade",
+     "stall_date": "2026-04-06",
+     "first_flag": "2026-04-09",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -3
+    },
+    {
+     "site_id": "S0186",
+     "scenario": "slow_fade",
+     "stall_date": "2026-03-14",
+     "first_flag": "2026-04-02",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -19
+    },
+    {
+     "site_id": "S0188",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-03-16",
+     "first_flag": "2026-03-09",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 7
+    },
+    {
+     "site_id": "S0195",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-10-28",
+     "first_flag": "2025-11-17",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0210",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-11-12",
+     "first_flag": "2025-12-02",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0212",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-01-14",
+     "first_flag": "2026-01-14",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 0
+    },
+    {
+     "site_id": "S0214",
+     "scenario": "slow_fade",
+     "stall_date": "2026-03-14",
+     "first_flag": "2026-03-04",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": 10
+    },
+    {
+     "site_id": "S0220",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-11-14",
+     "first_flag": "2025-12-12",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -28
+    },
+    {
+     "site_id": "S0221",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-03-03",
+     "first_flag": "2026-02-26",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 5
+    },
+    {
+     "site_id": "S0225",
+     "scenario": "slow_fade",
+     "stall_date": "2026-03-27",
+     "first_flag": "2026-04-09",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -13
+    },
+    {
+     "site_id": "S0235",
+     "scenario": "slow_fade",
+     "stall_date": "2026-05-08",
+     "first_flag": "2026-05-27",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -19
+    },
+    {
+     "site_id": "S0248",
+     "scenario": "slow_fade",
+     "stall_date": "2026-03-15",
+     "first_flag": "2026-04-06",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -22
+    },
+    {
+     "site_id": "S0258",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-03-31",
+     "first_flag": "2026-03-27",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 4
+    },
+    {
+     "site_id": "S0272",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-03-04",
+     "first_flag": "2026-02-23",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 9
+    },
+    {
+     "site_id": "S0284",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-04-16",
+     "first_flag": "2026-04-07",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 9
+    },
+    {
+     "site_id": "S0292",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-03-24",
+     "first_flag": "2026-03-14",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 10
+    },
+    {
+     "site_id": "S0295",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-03-19",
+     "first_flag": "2026-03-20",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -1
+    },
+    {
+     "site_id": "S0297",
+     "scenario": "slow_fade",
+     "stall_date": "2026-04-19",
+     "first_flag": "2026-05-04",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -15
+    },
+    {
+     "site_id": "S0299",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-04-04",
+     "first_flag": "2026-03-28",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 7
+    },
+    {
+     "site_id": "S0317",
+     "scenario": "onboarding_drift",
+     "stall_date": "2026-02-18",
+     "first_flag": "2026-03-10",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    }
+   ],
+   "missed": [
+    {
+     "site_id": "S0031",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-05-31",
+     "first_flag": "2025-06-30",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -30
+    },
+    {
+     "site_id": "S0080",
+     "scenario": "integration_never",
+     "stall_date": "2025-08-17",
+     "first_flag": "2025-09-15",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -29
+    },
+    {
+     "site_id": "S0171",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-10-14",
+     "first_flag": "2025-11-16",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -33
+    }
+   ],
+   "false_alarms": [
+    {
+     "site_id": "S0011",
+     "scenario": "small_steady",
+     "stall_date": null,
+     "first_flag": "2026-01-06",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0017",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2025-10-16",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0039",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-07-19",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0072",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-01-12",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0075",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-09-14",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0094",
+     "scenario": "temporary_dip",
+     "stall_date": null,
+     "first_flag": "2026-01-04",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0100",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-10-13",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0101",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-10-12",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0139",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-04-18",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0145",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-11-05",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0151",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-01-14",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0167",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-03-20",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0172",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-11-19",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0180",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-05-26",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0182",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-01-17",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0191",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-12-11",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0196",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-11-21",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0201",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-02-13",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate",
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0217",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-12-09",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0226",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-12-17",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0230",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-07-01",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0232",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-02-06",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0239",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-04-16",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0244",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-04-09",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0253",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-01-04",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0256",
+     "scenario": "temporary_dip",
+     "stall_date": null,
+     "first_flag": "2026-02-28",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0260",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-03-24",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate",
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0267",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-04-03",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0278",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-03-05",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0279",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-05-20",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0283",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2026-01-19",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0294",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-02-12",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0300",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-04-01",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0303",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2026-03-07",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0308",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2026-03-05",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0321",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2026-03-18",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    }
+   ],
+   "flagged_too_early": 0
+  },
+  {
+   "seed": 5,
+   "stalling_sites": 56,
+   "caught": 53,
+   "flagged_sites": 90,
+   "correct_flags": 53,
+   "recall": 0.9464,
+   "precision": 0.5889,
+   "median_warning_days": -16,
+   "warning_days": [
+    -27,
+    -27,
+    -26,
+    -23,
+    -22,
+    -21,
+    -21,
+    -21,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -19,
+    -19,
+    -19,
+    -19,
+    -18,
+    -16,
+    -15,
+    -14,
+    -14,
+    -11,
+    -9,
+    -5,
+    -3,
+    -3,
+    -1,
+    2,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    5,
+    6,
+    6,
+    6,
+    8,
+    9,
+    9,
+    9,
+    11,
+    13
+   ],
+   "caught_sites": [
+    {
+     "site_id": "S0027",
+     "scenario": "champion_leaves",
+     "stall_date": "2025-10-05",
+     "first_flag": "2025-10-01",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 4
+    },
+    {
+     "site_id": "S0046",
+     "scenario": "ticket_storm",
+     "stall_date": "2025-12-11",
+     "first_flag": "2025-12-02",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 9
+    },
+    {
+     "site_id": "S0049",
+     "scenario": "integration_never",
+     "stall_date": "2025-05-31",
+     "first_flag": "2025-06-20",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0051",
+     "scenario": "integration_never",
+     "stall_date": "2025-06-01",
+     "first_flag": "2025-06-21",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0083",
+     "scenario": "slow_fade",
+     "stall_date": "2025-11-30",
+     "first_flag": "2025-12-05",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -5
+    },
+    {
+     "site_id": "S0088",
+     "scenario": "slow_fade",
+     "stall_date": "2025-10-28",
+     "first_flag": "2025-10-19",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": 9
+    },
+    {
+     "site_id": "S0091",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-07-01",
+     "first_flag": "2025-07-21",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0111",
+     "scenario": "slow_fade",
+     "stall_date": "2025-10-24",
+     "first_flag": "2025-10-27",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -3
+    },
+    {
+     "site_id": "S0116",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-07-25",
+     "first_flag": "2025-08-14",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0123",
+     "scenario": "integration_never",
+     "stall_date": "2025-07-18",
+     "first_flag": "2025-08-07",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0139",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-08-06",
+     "first_flag": "2025-08-26",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0141",
+     "scenario": "ticket_storm",
+     "stall_date": "2025-10-31",
+     "first_flag": "2025-10-20",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 11
+    },
+    {
+     "site_id": "S0149",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-08-07",
+     "first_flag": "2025-08-28",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -21
+    },
+    {
+     "site_id": "S0156",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-01-09",
+     "first_flag": "2025-12-31",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 9
+    },
+    {
+     "site_id": "S0157",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-02-24",
+     "first_flag": "2026-02-18",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 6
+    },
+    {
+     "site_id": "S0164",
+     "scenario": "slow_fade",
+     "stall_date": "2026-03-17",
+     "first_flag": "2026-03-31",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -14
+    },
+    {
+     "site_id": "S0173",
+     "scenario": "slow_fade",
+     "stall_date": "2026-04-26",
+     "first_flag": "2026-05-18",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -22
+    },
+    {
+     "site_id": "S0177",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-03-19",
+     "first_flag": "2026-03-13",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 6
+    },
+    {
+     "site_id": "S0189",
+     "scenario": "integration_never",
+     "stall_date": "2025-09-15",
+     "first_flag": "2025-10-05",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0193",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-09-10",
+     "first_flag": "2025-10-01",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -21
+    },
+    {
+     "site_id": "S0194",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-02-20",
+     "first_flag": "2026-02-18",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 2
+    },
+    {
+     "site_id": "S0202",
+     "scenario": "ticket_storm",
+     "stall_date": "2026-01-15",
+     "first_flag": "2026-01-11",
+     "first_reasons": [
+      "3+ high-severity tickets in 14 days"
+     ],
+     "warning_days": 4
+    },
+    {
+     "site_id": "S0206",
+     "scenario": "slow_fade",
+     "stall_date": "2026-01-18",
+     "first_flag": "2026-01-05",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": 13
+    },
+    {
+     "site_id": "S0228",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-02-07",
+     "first_flag": "2026-02-05",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 2
+    },
+    {
+     "site_id": "S0229",
+     "scenario": "group_quiet",
+     "stall_date": "2026-03-13",
+     "first_flag": "2026-04-02",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0230",
+     "scenario": "group_quiet",
+     "stall_date": "2026-03-14",
+     "first_flag": "2026-04-01",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -18
+    },
+    {
+     "site_id": "S0231",
+     "scenario": "group_quiet",
+     "stall_date": "2026-03-13",
+     "first_flag": "2026-04-01",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -19
+    },
+    {
+     "site_id": "S0232",
+     "scenario": "group_quiet",
+     "stall_date": "2026-04-02",
+     "first_flag": "2026-03-31",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": 2
+    },
+    {
+     "site_id": "S0233",
+     "scenario": "group_quiet",
+     "stall_date": "2026-03-20",
+     "first_flag": "2026-03-31",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -11
+    },
+    {
+     "site_id": "S0234",
+     "scenario": "group_quiet",
+     "stall_date": "2026-03-21",
+     "first_flag": "2026-04-13",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -23
+    },
+    {
+     "site_id": "S0243",
+     "scenario": "slow_fade",
+     "stall_date": "2026-03-29",
+     "first_flag": "2026-04-07",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -9
+    },
+    {
+     "site_id": "S0245",
+     "scenario": "integration_never",
+     "stall_date": "2025-11-07",
+     "first_flag": "2025-11-27",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0246",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-04-01",
+     "first_flag": "2026-03-30",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 2
+    },
+    {
+     "site_id": "S0253",
+     "scenario": "group_quiet",
+     "stall_date": "2026-03-17",
+     "first_flag": "2026-03-18",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -1
+    },
+    {
+     "site_id": "S0254",
+     "scenario": "group_quiet",
+     "stall_date": "2026-03-03",
+     "first_flag": "2026-03-30",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -27
+    },
+    {
+     "site_id": "S0255",
+     "scenario": "group_quiet",
+     "stall_date": "2026-03-18",
+     "first_flag": "2026-04-02",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -15
+    },
+    {
+     "site_id": "S0256",
+     "scenario": "group_quiet",
+     "stall_date": "2026-03-13",
+     "first_flag": "2026-04-08",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -26
+    },
+    {
+     "site_id": "S0268",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-03-14",
+     "first_flag": "2026-03-06",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 8
+    },
+    {
+     "site_id": "S0272",
+     "scenario": "group_quiet",
+     "stall_date": "2026-03-19",
+     "first_flag": "2026-04-02",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -14
+    },
+    {
+     "site_id": "S0273",
+     "scenario": "group_quiet",
+     "stall_date": "2026-03-11",
+     "first_flag": "2026-03-27",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -16
+    },
+    {
+     "site_id": "S0274",
+     "scenario": "group_quiet",
+     "stall_date": "2026-03-19",
+     "first_flag": "2026-04-15",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": -27
+    },
+    {
+     "site_id": "S0275",
+     "scenario": "group_quiet",
+     "stall_date": "2026-03-17",
+     "first_flag": "2026-04-05",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -19
+    },
+    {
+     "site_id": "S0281",
+     "scenario": "slow_fade",
+     "stall_date": "2026-03-24",
+     "first_flag": "2026-04-13",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0302",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-03-11",
+     "first_flag": "2026-03-06",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 5
+    },
+    {
+     "site_id": "S0306",
+     "scenario": "group_quiet",
+     "stall_date": "2026-03-19",
+     "first_flag": "2026-04-09",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate",
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -21
+    },
+    {
+     "site_id": "S0307",
+     "scenario": "group_quiet",
+     "stall_date": "2026-03-15",
+     "first_flag": "2026-04-03",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": -19
+    },
+    {
+     "site_id": "S0311",
+     "scenario": "integration_never",
+     "stall_date": "2026-01-15",
+     "first_flag": "2026-02-04",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0327",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-04-11",
+     "first_flag": "2026-04-07",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 4
+    },
+    {
+     "site_id": "S0340",
+     "scenario": "integration_never",
+     "stall_date": "2026-02-04",
+     "first_flag": "2026-02-24",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0341",
+     "scenario": "onboarding_drift",
+     "stall_date": "2026-02-10",
+     "first_flag": "2026-03-02",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -20
+    },
+    {
+     "site_id": "S0342",
+     "scenario": "slow_fade",
+     "stall_date": "2026-04-26",
+     "first_flag": "2026-05-15",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -19
+    },
+    {
+     "site_id": "S0343",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-04-16",
+     "first_flag": "2026-04-10",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": 6
+    },
+    {
+     "site_id": "S0351",
+     "scenario": "champion_leaves",
+     "stall_date": "2026-04-17",
+     "first_flag": "2026-04-20",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": -3
+    }
+   ],
+   "missed": [
+    {
+     "site_id": "S0165",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-08-20",
+     "first_flag": "2025-09-25",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -36
+    },
+    {
+     "site_id": "S0179",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-08-25",
+     "first_flag": "2025-09-29",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -35
+    },
+    {
+     "site_id": "S0181",
+     "scenario": "onboarding_drift",
+     "stall_date": "2025-08-30",
+     "first_flag": "2025-09-29",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": -30
+    }
+   ],
+   "false_alarms": [
+    {
+     "site_id": "S0009",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-05-02",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0010",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2025-07-25",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0014",
+     "scenario": "temporary_dip",
+     "stall_date": null,
+     "first_flag": "2025-10-26",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0044",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2025-08-11",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0056",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2025-09-09",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0060",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-01-05",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0069",
+     "scenario": "healthy",
+     "stall_date": null,
+     "first_flag": "2026-01-20",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0080",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-01-14",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate",
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0081",
+     "scenario": "temporary_dip",
+     "stall_date": null,
+     "first_flag": "2026-01-08",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0089",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2025-12-19",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0093",
+     "scenario": "temporary_dip",
+     "stall_date": null,
+     "first_flag": "2026-02-10",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0095",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-01-30",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0118",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-04-13",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0134",
+     "scenario": "temporary_dip",
+     "stall_date": null,
+     "first_flag": "2025-11-09",
+     "first_reasons": [
+      "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0137",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2025-10-07",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0140",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-09-10",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0147",
+     "scenario": "temporary_dip",
+     "stall_date": null,
+     "first_flag": "2026-03-09",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0148",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2025-10-17",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0158",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2025-10-29",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0207",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-01-28",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0213",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-11-09",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0219",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-11-03",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0226",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-03-22",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0235",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-02-11",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0250",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2025-12-15",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0267",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-04-02",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate",
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0299",
+     "scenario": "data_gap",
+     "stall_date": null,
+     "first_flag": "2026-03-27",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0301",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-03-12",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0310",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2026-02-12",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0313",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-04-06",
+     "first_reasons": [
+      "Logins in the last 14 days below 50% of the site's own recent rate"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0315",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-04-05",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0319",
+     "scenario": "slow_onboarding",
+     "stall_date": null,
+     "first_flag": "2026-02-16",
+     "first_reasons": [
+      "No onboarding progress for 21+ days and past planned go-live"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0321",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-03-20",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    },
+    {
+     "site_id": "S0335",
+     "scenario": "planned_closure",
+     "stall_date": null,
+     "first_flag": "2026-04-08",
+     "first_reasons": [
+      "Most active user has not logged in for 14 days"
+     ],
+     "warning_days": null
+    }
+   ],
+   "flagged_too_early": 0
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+# Development runs of the detector, in order. Each run's settings are the previous run's
+# with `set` applied, so each differs from the one before in one respect. `expect` is
+# written before the run. Results: results/dev_runs/<id>.json.
+
+- id: r00
+  change: "Baseline: flag a live site with no orders for 14 days"
+  expect: "Misses every onboarding stall; catches live stalls late, around the stall date."
+  set:
+    persistence_days: 1
+    rules:
+      no_orders: {enabled: true, days: 14}
+
+- id: r01
+  change: "Add a low-rate rule: orders over 28 days below 50% of the site's expected rate"
+  expect: "Catches live stalls earlier than the baseline; new false alarms at Christmas and on small steady sites."
+  set:
+    rules:
+      low_rate: {enabled: true, below: 0.5, vs_market: false}
+
+- id: r02
+  change: "Low-rate rule compares the site with all live sites on the same dates (seasonal adjustment)"
+  expect: "Most Christmas and August false alarms go; small steady sites still flagged."
+  set:
+    rules:
+      low_rate: {vs_market: true}
+
+- id: r03
+  change: "Low-rate rule waits until the site has been live 56 days (ramp-up is not a stall)"
+  expect: "Healthy false alarms in the first month after go-live disappear; recall barely moves."
+  set:
+    rules:
+      low_rate: {min_days_live: 56}
+
+- id: r04
+  change: "Add an onboarding rule: not live, no new milestone for 21 days, and past planned go-live"
+  expect: "Catches most onboarding stalls about three weeks after the last milestone; some slow-onboarding false alarms."
+  set:
+    rules:
+      onboarding_stuck: {enabled: true, days: 21, past_plan: 0}
+
+- id: r05
+  change: "Add a login-drop rule: user logins in the last 14 days below 50% of the 28 days before"
+  expect: "Earlier warning on slow fades, champion losses and quiet groups; more false alarms from closures and data gaps."
+  set:
+    rules:
+      login_drop: {enabled: true, below: 0.5, min_days_live: 56}
+
+- id: r06
+  change: "Add a champion rule: the most active user (8+ login days in the 28 days before) has not logged in for 14 days"
+  expect: "Champion-loss stalls flagged before orders fall (positive warning); some false alarms on closures and data gaps."
+  set:
+    rules:
+      champion_gone: {enabled: true, min_prev_days: 8}
+
+- id: r07
+  change: "Add a ticket rule: 3 or more high-severity tickets opened in 14 days"
+  expect: "Ticket-storm stalls flagged during the burst, before ordering stops (positive warning); few false alarms."
+  set:
+    rules:
+      ticket_burst: {enabled: true, high_min: 3}
+
+- id: r08
+  change: "A notice ticket in the last 28 days (a planned closure) switches off the order and login rules"
+  expect: "About half the planned-closure false alarms go (the half with a notice); nothing else changes."
+  set:
+    notice_suppresses: true
+
+- id: r09
+  change: "A notice ticket also switches off the champion rule"
+  expect: "Planned-closure false alarms with a notice ticket go; recall unchanged (no stall scenario raises notices)."
+  set:
+    notice_suppresses: [no_orders, low_rate, order_drop, login_drop, champion_gone]
+
+- id: r10
+  change: "A rule must hold for 7 days in a row before the site is flagged"
+  expect: "Short noise, data gaps and part of the dips stop flagging; warning about 6 days later; recall roughly the same."
+  set:
+    persistence_days: 7
+
+- id: r11
+  change: "The 7-day persistence applies only to the ordering-rate and login rules; the others flag on the first day"
+  expect: "Keeps most of r10's precision gain while ticket, champion and onboarding warnings return to r09 levels."
+  set:
+    persistence_days: 1
+    rules:
+      low_rate: {persistence_days: 7}
+      login_drop: {persistence_days: 7}
+
+- id: r12
+  change: "The low-rate rule also needs orders to have fallen below 60% of the site's own recent rate"
+  expect: "Small steady sites stop flagging (low but not falling); recall about the same; slow fades may be caught a little later."
+  set:
+    rules:
+      low_rate: {and_trend_below: 0.6}
+
+- id: r13
+  change: "Remove the 'no orders for 14 days' rule from the detector"
+  expect: "About 50 fewer false alarms (healthy, small steady, closures); recall and warning almost unchanged, as the other rules fire first."
+  set:
+    rules:
+      no_orders: {enabled: false}
+
+- id: r14
+  change: "The low-rate rule applies only to sites expecting 5 or more orders a week"
+  expect: "Small steady false alarms mostly go; a few small-site stalls are caught later, by the login or champion rules instead."
+  set:
+    rules:
+      low_rate: {min_expected_weekly: 5}
+
+- id: r15
+  change: "The onboarding rule waits 28 days without a new milestone instead of 21"
+  expect: "Most slow-onboarding false alarms go; onboarding stalls are still caught but about 27 days after the stall date, so the median warning gets worse."
+  set:
+    rules:
+      onboarding_stuck: {days: 28}
+
+- id: r16
+  change: "The onboarding rule no longer waits for the planned go-live date to pass"
+  expect: "The 11 onboarding stalls missed as too late are caught, about 27 days after the stall date; few new false alarms, since healthy sites rarely wait 28 days."
+  set:
+    rules:
+      onboarding_stuck: {past_plan: null}
+
+- id: r17
+  change: "A complete silence (no logins and no orders) of 7+ days in the last 28 switches off the login and champion rules"
+  expect: "Most data-gap and closure false alarms go; stalls fade rather than go silent, so recall holds; some stalls may be caught a few days later by the rate rule instead."
+  set:
+    silence_suppresses: {days: 7, rules: [login_drop, champion_gone]}
+
+- id: r18
+  change: "Add a billing rule: a billing ticket opened in the last 14 days"
+  expect: "Quiet groups flagged when the billing tickets arrive, well before orders fade (positive warning); false alarms depend on how often healthy sites raise billing tickets."
+  set:
+    rules:
+      billing_tickets: {enabled: true, min: 1}
+
+- id: r19
+  change: "Remove the billing rule again (r18 flagged most healthy sites)"
+  expect: "Back to r17's results exactly."
+  set:
+    rules:
+      billing_tickets: {enabled: false}
+
+- id: r20
+  change: "Add a group billing rule: billing tickets at 3 or more sites of the same group within 14 days"
+  expect: "Quiet groups flagged when the billing tickets arrive (positive warning); few false alarms, since healthy billing tickets are scattered."
+  set:
+    rules:
+      group_billing: {enabled: true, min_sites: 3}
+
+- id: r21
+  change: "The group billing rule also needs billing tickets at half or more of the group's live sites"
+  expect: "Large groups' scattered billing tickets stop flagging; quiet groups still flagged early; close to r17's precision with better quiet-group warning."
+  set:
+    rules:
+      group_billing: {min_share: 0.5}

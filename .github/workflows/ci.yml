@@ -31,6 +31,8 @@ jobs:
       - run: make test
       - name: Figures in docs trace to results files
         run: make numbers
+      - name: Results reproduce from the seeds on Linux
+        run: make reproduce
 
   secret-scan:
     runs-on: ubuntu-latest

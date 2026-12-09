@@ -1,0 +1,124 @@
+{
+ "data": "development seeds (the detector was tuned on these; not the test)",
+ "baseline_run": "r00",
+ "detector_run": "r21",
+ "targets": {
+  "recall_min": 0.8,
+  "precision_min": 0.7,
+  "extra_warning_days_min": 14
+ },
+ "met_on_dev": {
+  "h1_recall": true,
+  "h1_precision": true,
+  "h2": true
+ },
+ "across_seeds": {
+  "baseline_recall": {
+   "mean": 0.1945,
+   "min": 0.1042,
+   "max": 0.2727
+  },
+  "baseline_precision": {
+   "mean": 0.1726,
+   "min": 0.0943,
+   "max": 0.25
+  },
+  "baseline_median_warning_days": {
+   "mean": -21.4,
+   "min": -22,
+   "max": -20
+  },
+  "detector_recall": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "detector_precision": {
+   "mean": 0.7885,
+   "min": 0.7313,
+   "max": 0.8361
+  },
+  "detector_median_warning_days": {
+   "mean": -0.6,
+   "min": -7.0,
+   "max": 4.0
+  },
+  "extra_warning_days": {
+   "mean": 20.8,
+   "min": 14.0,
+   "max": 26.0
+  },
+  "sites_caught_by_both": {
+   "mean": 10.2,
+   "min": 5,
+   "max": 15
+  },
+  "median_extra_warning_same_sites": {
+   "mean": 29.0,
+   "min": 24,
+   "max": 33
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "baseline_recall": 0.1042,
+   "baseline_precision": 0.0943,
+   "baseline_median_warning_days": -21,
+   "detector_recall": 1.0,
+   "detector_precision": 0.8,
+   "detector_median_warning_days": -7.0,
+   "extra_warning_days": 14.0,
+   "sites_caught_by_both": 5,
+   "median_extra_warning_same_sites": 24
+  },
+  {
+   "seed": 2,
+   "baseline_recall": 0.2157,
+   "baseline_precision": 0.1803,
+   "baseline_median_warning_days": -20,
+   "detector_recall": 1.0,
+   "detector_precision": 0.8361,
+   "detector_median_warning_days": 2,
+   "extra_warning_days": 22,
+   "sites_caught_by_both": 11,
+   "median_extra_warning_same_sites": 28
+  },
+  {
+   "seed": 3,
+   "baseline_recall": 0.1837,
+   "baseline_precision": 0.1552,
+   "baseline_median_warning_days": -22,
+   "detector_recall": 1.0,
+   "detector_precision": 0.7313,
+   "detector_median_warning_days": -1,
+   "extra_warning_days": 21,
+   "sites_caught_by_both": 9,
+   "median_extra_warning_same_sites": 33
+  },
+  {
+   "seed": 4,
+   "baseline_recall": 0.2727,
+   "baseline_precision": 0.25,
+   "baseline_median_warning_days": -22,
+   "detector_recall": 1.0,
+   "detector_precision": 0.7971,
+   "detector_median_warning_days": -1,
+   "extra_warning_days": 21,
+   "sites_caught_by_both": 15,
+   "median_extra_warning_same_sites": 29
+  },
+  {
+   "seed": 5,
+   "baseline_recall": 0.1964,
+   "baseline_precision": 0.1833,
+   "baseline_median_warning_days": -22,
+   "detector_recall": 1.0,
+   "detector_precision": 0.7778,
+   "detector_median_warning_days": 4.0,
+   "extra_warning_days": 26.0,
+   "sites_caught_by_both": 11,
+   "median_extra_warning_same_sites": 31
+  }
+ ]
+}

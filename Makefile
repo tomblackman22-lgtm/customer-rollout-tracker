@@ -1,4 +1,4 @@
-.PHONY: check lint test scan emails numbers data models preflight costs
+.PHONY: check lint test scan emails numbers data models evaluate reproduce preflight costs
 
 # Everything CI runs that needs no API key.
 check: lint test scan emails numbers
@@ -25,6 +25,14 @@ data:
 
 models:
 	uv run --locked rollout models
+
+# Score every logged detector run on the development seeds.
+evaluate:
+	uv run --locked rollout evaluate-dev --all
+
+# Rebuild everything from the seeds and fail if a committed results file changes.
+reproduce: data models evaluate
+	git diff --exit-code -- results/
 
 # Paid: one minimal model call. Needs an API key.
 preflight:
