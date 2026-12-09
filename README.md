@@ -18,15 +18,18 @@ asks three things:
 
 ## Results
 
-Three hypotheses were set before any code was written. The detector was frozen and tagged
-(`detector-v1`) before the held-out data existed, then run on it once. Figures are the mean
-across five held-out seeds, with the range in brackets.
+Three hypotheses were set before any code was written. The detector was tuned on
+development data, then frozen and tagged (`detector-v1`). Only then was the **held-out
+data** made: new scenarios built from failure stories the detector was never tuned on. The
+frozen detector was run on it once. Each **seed** is one full run of the data generator,
+with its own sites and events. Figures are the mean across five held-out seeds, with the
+range in brackets.
 
 | Hypothesis | Target | Result | Verdict |
 |---|---|---|---|
 | **H1.** The detector catches stalling sites in time, with few false alarms | Catch at least 80%<!-- src: config.yaml#hypotheses.h1.recall_min pct -->, with at least 70%<!-- src: config.yaml#hypotheses.h1.precision_min pct --> of flags correct | Catches 61%<!-- src: results/heldout_evaluation.json#across_seeds.detector_recall.mean pct --> (52%<!-- src: results/heldout_evaluation.json#across_seeds.detector_recall.min pct --> to 70%<!-- src: results/heldout_evaluation.json#across_seeds.detector_recall.max pct -->); 44%<!-- src: results/heldout_evaluation.json#across_seeds.detector_precision.mean pct --> (37%<!-- src: results/heldout_evaluation.json#across_seeds.detector_precision.min pct --> to 62%<!-- src: results/heldout_evaluation.json#across_seeds.detector_precision.max pct -->) of flags correct | **Not met** |
-| **H2.** It warns earlier than the "no orders for 14 days" rule | A median of at least 14<!-- src: config.yaml#hypotheses.h2.lead_days_min --> more days of warning | On sites both catch, 8.0<!-- src: results/heldout_evaluation.json#across_seeds.median_extra_warning_same_sites.mean --> days earlier (2.0<!-- src: results/heldout_evaluation.json#across_seeds.median_extra_warning_same_sites.min --> to 14.0<!-- src: results/heldout_evaluation.json#across_seeds.median_extra_warning_same_sites.max -->). Over all caught sites it is later, because it catches many sites the rule never does, and catches them late | **Not met** |
-| **H3.** The weekly review has no unsupported number | 0<!-- src: config.yaml#hypotheses.h3.unsupported_numbers_max --> unsupported numbers | 0<!-- src: results/review_full.json#unsupported_per_run.max --> in 36 model summaries over three runs, and a published review cannot carry one | **Held** |
+| **H2.** It warns earlier than the "no orders for 14 days" rule | A median of at least 14<!-- src: config.yaml#hypotheses.h2.lead_days_min --> more days of warning | On sites both catch, it warns 8.0<!-- src: results/heldout_evaluation.json#across_seeds.median_extra_warning_same_sites.mean --> days earlier (2.0<!-- src: results/heldout_evaluation.json#across_seeds.median_extra_warning_same_sites.min --> to 14.0<!-- src: results/heldout_evaluation.json#across_seeds.median_extra_warning_same_sites.max -->), short of the target | **Not met** |
+| **H3.** The weekly review has no unsupported number | 0<!-- src: config.yaml#hypotheses.h3.unsupported_numbers_max --> unsupported numbers | 0<!-- src: results/review_full.json#unsupported_per_run.max --> in 36 model summaries (12 weeks, three runs), and a published review cannot carry one | **Held** |
 
 What that means:
 
@@ -37,8 +40,11 @@ What that means:
   100%<!-- src: results/dev_evaluation.json#across_seeds.detector_recall.mean pct --> with
   79%<!-- src: results/dev_evaluation.json#across_seeds.detector_precision.mean pct --> correct.
   The drop on held-out data is the overfitting the test was designed to measure.
-- **A person reading the charts did better.** On 30 held-out timelines marked blind, the
-  owner-reviewed marks caught 83%<!-- src: results/marking_main.json#assistant.recall pct -->
+- **Earlier on the same sites, later overall.** Taken over every site it catches, the
+  detector warns later than the simple rule. It catches many sites the rule never does,
+  and catches them late, which pulls its median down.
+- **A person reading the charts did better.** 30 held-out site timelines were cut off at
+  a set date and marked blind. On the same 30, the owner-reviewed marks caught 83%<!-- src: results/marking_main.json#assistant.recall pct -->
   of the at-risk sites and the detector 33%<!-- src: results/marking_main.json#detector.recall pct -->.
 - **The action list puts real problems first.** On the day a real problem is first flagged,
   it is in its owner's top three 99.5%<!-- src: results/actions_evaluation.json#heldout.across_seeds.new_real_in_top3_action_list.mean pct -->
@@ -169,7 +175,8 @@ Limits:
 - Synthetic data only, from one generator, and some rules mirror the scenarios it plants.
 - Five held-out seeds and eight stories: enough to show the gaps, not to rank fixes.
 - The summary check knows whether a number is in the figures, not whether it is attached
-  to the right one. All 46 model summaries were also read by hand, and none had a wrong
+  to the right one. All 46 model summaries (36 in the full run, 10
+  in the trial before it) were also read by hand, and none had a wrong
   number.
 - Most of the blind marks were made by an AI assistant under review, not by a rollout
   manager working alone.
