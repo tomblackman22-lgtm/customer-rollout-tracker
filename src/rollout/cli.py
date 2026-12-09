@@ -284,6 +284,24 @@ def cmd_review(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_dashboard(_: argparse.Namespace) -> int:
+    from rollout.dashboard.build import verify, write_site
+    from rollout.dashboard.snapshot import OUT, write_snapshot
+    from rollout.evaluation.devruns import frozen_params
+
+    snap = write_snapshot(frozen_params())
+    print(f"Wrote {OUT}: seed {snap['seed']}, week from {snap['week_start']}")
+    pages = write_site()
+    problems = verify(pages)
+    for p in problems:
+        print(p)
+    if problems:
+        print(f"FAIL: {len(problems)} problems on the dashboard.")
+        return 1
+    print(f"Wrote {len(pages)} files to docs/; every number traces to its source.")
+    return 0
+
+
 def cmd_evaluate_review(args: argparse.Namespace) -> int:
     from rollout import llm
     from rollout.evaluation.review import BudgetReached, run_stage
@@ -368,6 +386,7 @@ def main(argv: list[str] | None = None) -> int:
         help="weekly summary trial and full run (paid only for replies not yet stored)",
     )
     er.add_argument("stages", nargs="*", choices=["trial", "full"], help="default: both")
+    sub.add_parser("dashboard", help="write the static dashboard into docs/ and check it")
     args = ap.parse_args(argv)
     commands = {
         "preflight": cmd_preflight,
@@ -382,6 +401,7 @@ def main(argv: list[str] | None = None) -> int:
         "evaluate-actions": cmd_evaluate_actions,
         "review": cmd_review,
         "evaluate-review": cmd_evaluate_review,
+        "dashboard": cmd_dashboard,
     }
     return commands[args.command](args)
 

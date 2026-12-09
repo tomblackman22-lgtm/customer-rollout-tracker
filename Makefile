@@ -1,4 +1,4 @@
-.PHONY: check lint test scan emails numbers data models evaluate heldout actions review reproduce preflight costs
+.PHONY: check lint test scan emails numbers data models evaluate heldout actions review dashboard reproduce preflight costs
 
 # Everything CI runs that needs no API key.
 check: lint test scan emails numbers
@@ -38,14 +38,18 @@ heldout:
 actions:
 	uv run --locked rollout evaluate-actions
 
-# Rebuild everything from the seeds and fail if a committed results file changes.
-reproduce: data models evaluate heldout actions review
-	git diff --exit-code -- results/
+# Rebuild everything from the seeds and fail if a committed results file or page changes.
+reproduce: data models evaluate heldout actions review dashboard
+	git diff --exit-code -- results/ docs/
 
 # The weekly summary: trial (10 weeks) and full run (12 weeks, three runs). Stored replies
 # in runs/review_<stage>.jsonl are re-checked for free; missing ones need an API key.
 review:
 	uv run --locked rollout evaluate-review
+
+# The static dashboard in docs/ (GitHub Pages), from the results files, with its number check.
+dashboard:
+	uv run --locked rollout dashboard
 
 # Paid: one minimal model call. Needs an API key.
 preflight:

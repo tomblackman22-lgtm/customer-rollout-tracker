@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly review: Customer Rollout Tracker (sample data)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<p class="brand">Customer Rollout Tracker</p>
+<nav aria-label="Pages"><ul><li><a href="index.html">Overview</a></li><li><a href="sites.html">Sites</a></li><li><a href="at-risk.html">At risk</a></li><li><a href="actions.html">Action list</a></li><li><a href="review.html" aria-current=page>Weekly review</a></li><li><a href="results.html">Results</a></li></ul></nav>
+</header>
+<p class="notice" role="note"><strong>Sample data.</strong> Every group, site, owner and number on this dashboard is synthetic, made by the project&#x27;s data generator. None of it describes a real business.</p>
+<main id="main">
+<h1>Weekly review</h1>
+<p class="when">As the tracker saw it on Sunday <span data-src="results/dashboard.json#day" data-fmt="date">5 July 2026</span>, for the week from <span data-src="results/dashboard.json#week_start" data-fmt="date">29 June 2026</span>. Synthetic data seed <span data-src="results/dashboard.json#seed" data-fmt="n">2</span>, frozen detector run <span data-src="results/dashboard.json#detector_run" data-fmt="text">r21</span>.</p>
+<p>The weekly review for the week from <span data-src="results/dashboard.json#review.figures.week_start" data-fmt="date">29 June 2026</span> to
+<span data-src="results/dashboard.json#review.figures.week_end" data-fmt="date">5 July 2026</span>. Every table and the chart come from the SQL models.</p>
+<h2>Summary</h2>
+<div class="summary" data-checked="review">
+<p>In the week from 29 June to 5 July, no sites went live, leaving 404 live out of 420 contracted. Weekly active sites rose from 383 to 385, or 95% of live sites, while orders fell from 4953 to 4790 and stood at 87% of the expected level. Flagged sites dropped from 25 to 24, with 3 newly flagged and 4 no longer flagged; Asha, Ben and Chloe each received 1 new flag. Asha has the most flagged sites at 8, followed by Chloe with 7, Ella with 5, Ben with 3 and Dan with 1. All 16 onboarding sites are past their planned go-live date, and many long-standing flags reflect a lack of onboarding progress.</p>
+</div>
+<p class="when">Written by a model from the figures below, and passed the number check: every number in it matches a computed figure.</p>
+<h2>Headline figures</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Headline figures"><table><caption>Headline figures</caption><thead><tr><th scope="col">Figure</th><th scope="col" class=num>This week</th><th scope="col" class=num>Last week</th></tr></thead><tbody>
+<tr><th scope=row>Sites contracted</th><td class=num><span data-src="results/dashboard.json#review.figures.sites_contracted" data-fmt="n">420</span></td><td class=num></td></tr>
+<tr><th scope=row>Sites live</th><td class=num><span data-src="results/dashboard.json#review.figures.sites_live" data-fmt="n">404</span></td><td class=num></td></tr>
+<tr><th scope=row>Went live this week</th><td class=num><span data-src="results/dashboard.json#review.figures.sites_went_live_this_week" data-fmt="n">0</span></td><td class=num></td></tr>
+<tr><th scope=row>Still onboarding</th><td class=num><span data-src="results/dashboard.json#review.figures.sites_onboarding" data-fmt="n">16</span></td><td class=num></td></tr>
+<tr><th scope=row>Onboarding and past planned go-live</th><td class=num><span data-src="results/dashboard.json#review.figures.sites_onboarding_past_planned_go_live" data-fmt="n">16</span></td><td class=num></td></tr>
+<tr><th scope=row>Weekly active sites</th><td class=num><span data-src="results/dashboard.json#review.figures.weekly_active_sites" data-fmt="n">385</span></td><td class=num><span data-src="results/dashboard.json#review.figures.weekly_active_sites_last_week" data-fmt="n">383</span></td></tr>
+<tr><th scope=row>Weekly active, share of live sites</th><td class=num><span data-src="results/dashboard.json#review.figures.weekly_active_pct" data-fmt="pctn">95%</span></td><td class=num></td></tr>
+<tr><th scope=row>Orders</th><td class=num><span data-src="results/dashboard.json#review.figures.orders_this_week" data-fmt="n">4790</span></td><td class=num><span data-src="results/dashboard.json#review.figures.orders_last_week" data-fmt="n">4953</span></td></tr>
+<tr><th scope=row>Orders, share of expected</th><td class=num><span data-src="results/dashboard.json#review.figures.orders_vs_expected_pct" data-fmt="pctn">87%</span></td><td class=num></td></tr>
+<tr><th scope=row>Sites at risk (flagged)</th><td class=num><span data-src="results/dashboard.json#review.figures.sites_flagged" data-fmt="n">24</span></td><td class=num><span data-src="results/dashboard.json#review.figures.sites_flagged_last_week" data-fmt="n">25</span></td></tr>
+<tr><th scope=row>Newly flagged this week</th><td class=num><span data-src="results/dashboard.json#review.figures.sites_newly_flagged_this_week" data-fmt="n">3</span></td><td class=num></td></tr>
+<tr><th scope=row>No longer flagged</th><td class=num><span data-src="results/dashboard.json#review.figures.sites_no_longer_flagged" data-fmt="n">4</span></td><td class=num></td></tr>
+<tr><th scope=row>Median days to first order</th><td class=num><span data-src="results/dashboard.json#review.figures.median_days_to_first_order" data-fmt="n">5</span></td><td class=num></td></tr>
+</tbody></table></div>
+<h2>Owners</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Sites by owner"><table><caption>Sites by owner</caption><thead><tr><th scope="col">Owner</th><th scope="col" class=num>Sites live</th><th scope="col" class=num>Weekly active</th><th scope="col" class=num>At risk</th><th scope="col" class=num>Newly at risk</th></tr></thead><tbody>
+<tr><th scope=row><span data-src="results/dashboard.json#review.owners.0.owner" data-fmt="text">Asha</span></th><td class=num><span data-src="results/dashboard.json#review.owners.0.sites_live" data-fmt="n">84</span></td><td class=num><span data-src="results/dashboard.json#review.owners.0.weekly_active" data-fmt="n">83</span></td><td class=num><span data-src="results/dashboard.json#review.owners.0.flagged" data-fmt="n">8</span></td><td class=num><span data-src="results/dashboard.json#review.owners.0.newly_flagged" data-fmt="n">1</span></td></tr>
+<tr><th scope=row><span data-src="results/dashboard.json#review.owners.1.owner" data-fmt="text">Ben</span></th><td class=num><span data-src="results/dashboard.json#review.owners.1.sites_live" data-fmt="n">86</span></td><td class=num><span data-src="results/dashboard.json#review.owners.1.weekly_active" data-fmt="n">82</span></td><td class=num><span data-src="results/dashboard.json#review.owners.1.flagged" data-fmt="n">3</span></td><td class=num><span data-src="results/dashboard.json#review.owners.1.newly_flagged" data-fmt="n">1</span></td></tr>
+<tr><th scope=row><span data-src="results/dashboard.json#review.owners.2.owner" data-fmt="text">Chloe</span></th><td class=num><span data-src="results/dashboard.json#review.owners.2.sites_live" data-fmt="n">78</span></td><td class=num><span data-src="results/dashboard.json#review.owners.2.weekly_active" data-fmt="n">76</span></td><td class=num><span data-src="results/dashboard.json#review.owners.2.flagged" data-fmt="n">7</span></td><td class=num><span data-src="results/dashboard.json#review.owners.2.newly_flagged" data-fmt="n">1</span></td></tr>
+<tr><th scope=row><span data-src="results/dashboard.json#review.owners.3.owner" data-fmt="text">Dan</span></th><td class=num><span data-src="results/dashboard.json#review.owners.3.sites_live" data-fmt="n">82</span></td><td class=num><span data-src="results/dashboard.json#review.owners.3.weekly_active" data-fmt="n">80</span></td><td class=num><span data-src="results/dashboard.json#review.owners.3.flagged" data-fmt="n">1</span></td><td class=num><span data-src="results/dashboard.json#review.owners.3.newly_flagged" data-fmt="n">0</span></td></tr>
+<tr><th scope=row><span data-src="results/dashboard.json#review.owners.4.owner" data-fmt="text">Ella</span></th><td class=num><span data-src="results/dashboard.json#review.owners.4.sites_live" data-fmt="n">74</span></td><td class=num><span data-src="results/dashboard.json#review.owners.4.weekly_active" data-fmt="n">64</span></td><td class=num><span data-src="results/dashboard.json#review.owners.4.flagged" data-fmt="n">5</span></td><td class=num><span data-src="results/dashboard.json#review.owners.4.newly_flagged" data-fmt="n">0</span></td></tr>
+</tbody></table></div>
+<p>The flagged sites, with reasons, are on the <a href="at-risk.html">At risk</a> page.</p>
+<h2>Live and weekly active sites</h2>
+<figure>
+<svg viewBox="0 0 420 170" role="img" aria-labelledby="chart-title">
+<title id="chart-title">Live sites and weekly active sites by week</title>
+<line x1="8" y1="140" x2="270" y2="140" stroke="#555"/>
+<polyline points="8.0,19.4 31.8,18.8 55.6,17.8 79.5,17.2 103.3,16.6 127.1,16.6 150.9,16.6 174.7,16.6 198.5,16.3 222.4,16.0 246.2,16.0 270.0,16.0" fill="none" stroke="#1d1d1f" stroke-width="2.5"/>
+<polyline points="8.0,26.7 31.8,24.6 55.6,23.4 79.5,24.3 103.3,23.1 127.1,21.8 150.9,21.2 174.7,20.9 198.5,21.2 222.4,21.5 246.2,22.4 270.0,21.8" fill="none" stroke="#1d1d1f" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="278" y="12.0" font-size="14">Live (solid): <tspan data-src="results/dashboard.json#review.trend.11.sites_live" data-fmt="n">404</tspan></text>
+<text x="278" y="33.8" font-size="14">Active (dashed): <tspan data-src="results/dashboard.json#review.trend.11.weekly_active" data-fmt="n">385</tspan></text>
+<text x="8" y="162" font-size="13"><tspan data-src="results/dashboard.json#review.trend.0.week_start" data-fmt="date">13 April 2026</tspan></text>
+<text x="270" y="162" font-size="13" text-anchor="end"><tspan data-src="results/dashboard.json#review.trend.11.week_start" data-fmt="date">29 June 2026</tspan></text>
+</svg>
+<figcaption>Week starting, over the last <span data-src="results/dashboard.json#review.trend_weeks" data-fmt="n">12</span> weeks. The vertical
+scale starts at zero. The table below gives every point.</figcaption>
+</figure>
+<div class="scroll" tabindex="0" role="region" aria-label="Live and weekly active sites, every point"><table><caption>Live and weekly active sites, every point</caption><thead><tr><th scope="col">Week starting</th><th scope="col" class=num>Sites live</th><th scope="col" class=num>Weekly active</th></tr></thead><tbody>
+<tr><th scope=row><span data-src="results/dashboard.json#review.trend.0.week_start" data-fmt="date">13 April 2026</span></th><td class=num><span data-src="results/dashboard.json#review.trend.0.sites_live" data-fmt="n">393</span></td><td class=num><span data-src="results/dashboard.json#review.trend.0.weekly_active" data-fmt="n">369</span></td></tr>
+<tr><th scope=row><span data-src="results/dashboard.json#review.trend.1.week_start" data-fmt="date">20 April 2026</span></th><td class=num><span data-src="results/dashboard.json#review.trend.1.sites_live" data-fmt="n">395</span></td><td class=num><span data-src="results/dashboard.json#review.trend.1.weekly_active" data-fmt="n">376</span></td></tr>
+<tr><th scope=row><span data-src="results/dashboard.json#review.trend.2.week_start" data-fmt="date">27 April 2026</span></th><td class=num><span data-src="results/dashboard.json#review.trend.2.sites_live" data-fmt="n">398</span></td><td class=num><span data-src="results/dashboard.json#review.trend.2.weekly_active" data-fmt="n">380</span></td></tr>
+<tr><th scope=row><span data-src="results/dashboard.json#review.trend.3.week_start" data-fmt="date">4 May 2026</span></th><td class=num><span data-src="results/dashboard.json#review.trend.3.sites_live" data-fmt="n">400</span></td><td class=num><span data-src="results/dashboard.json#review.trend.3.weekly_active" data-fmt="n">377</span></td></tr>
+<tr><th scope=row><span data-src="results/dashboard.json#review.trend.4.week_start" data-fmt="date">11 May 2026</span></th><td class=num><span data-src="results/dashboard.json#review.trend.4.sites_live" data-fmt="n">402</span></td><td class=num><span data-src="results/dashboard.json#review.trend.4.weekly_active" data-fmt="n">381</span></td></tr>
+<tr><th scope=row><span data-src="results/dashboard.json#review.trend.5.week_start" data-fmt="date">18 May 2026</span></th><td class=num><span data-src="results/dashboard.json#review.trend.5.sites_live" data-fmt="n">402</span></td><td class=num><span data-src="results/dashboard.json#review.trend.5.weekly_active" data-fmt="n">385</span></td></tr>
+<tr><th scope=row><span data-src="results/dashboard.json#review.trend.6.week_start" data-fmt="date">25 May 2026</span></th><td class=num><span data-src="results/dashboard.json#review.trend.6.sites_live" data-fmt="n">402</span></td><td class=num><span data-src="results/dashboard.json#review.trend.6.weekly_active" data-fmt="n">387</span></td></tr>
+<tr><th scope=row><span data-src="results/dashboard.json#review.trend.7.week_start" data-fmt="date">1 June 2026</span></th><td class=num><span data-src="results/dashboard.json#review.trend.7.sites_live" data-fmt="n">402</span></td><td class=num><span data-src="results/dashboard.json#review.trend.7.weekly_active" data-fmt="n">388</span></td></tr>
+<tr><th scope=row><span data-src="results/dashboard.json#review.trend.8.week_start" data-fmt="date">8 June 2026</span></th><td class=num><span data-src="results/dashboard.json#review.trend.8.sites_live" data-fmt="n">403</span></td><td class=num><span data-src="results/dashboard.json#review.trend.8.weekly_active" data-fmt="n">387</span></td></tr>
+<tr><th scope=row><span data-src="results/dashboard.json#review.trend.9.week_start" data-fmt="date">15 June 2026</span></th><td class=num><span data-src="results/dashboard.json#review.trend.9.sites_live" data-fmt="n">404</span></td><td class=num><span data-src="results/dashboard.json#review.trend.9.weekly_active" data-fmt="n">386</span></td></tr>
+<tr><th scope=row><span data-src="results/dashboard.json#review.trend.10.week_start" data-fmt="date">22 June 2026</span></th><td class=num><span data-src="results/dashboard.json#review.trend.10.sites_live" data-fmt="n">404</span></td><td class=num><span data-src="results/dashboard.json#review.trend.10.weekly_active" data-fmt="n">383</span></td></tr>
+<tr><th scope=row><span data-src="results/dashboard.json#review.trend.11.week_start" data-fmt="date">29 June 2026</span></th><td class=num><span data-src="results/dashboard.json#review.trend.11.sites_live" data-fmt="n">404</span></td><td class=num><span data-src="results/dashboard.json#review.trend.11.weekly_active" data-fmt="n">385</span></td></tr>
+</tbody></table></div>
+
+</main>
+<footer>
+<p>Built from the results files in the
+<a href="https://github.com/tomblackman22-lgtm/customer-rollout-tracker">project repository</a> by <code>rollout dashboard</code>.
+Every figure carries a tag naming the file and field it came from.</p>
+</footer>
+</body>
+</html>

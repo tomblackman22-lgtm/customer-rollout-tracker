@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation results: Customer Rollout Tracker (sample data)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<p class="brand">Customer Rollout Tracker</p>
+<nav aria-label="Pages"><ul><li><a href="index.html">Overview</a></li><li><a href="sites.html">Sites</a></li><li><a href="at-risk.html">At risk</a></li><li><a href="actions.html">Action list</a></li><li><a href="review.html">Weekly review</a></li><li><a href="results.html" aria-current=page>Results</a></li></ul></nav>
+</header>
+<p class="notice" role="note"><strong>Sample data.</strong> Every group, site, owner and number on this dashboard is synthetic, made by the project&#x27;s data generator. None of it describes a real business.</p>
+<main id="main">
+<h1>Evaluation results</h1>
+<p class="when">Measured on held-out seeds the detector was not built on, and on the weekly reviews of seed <span data-src="results/review_full.json#seed" data-fmt="n">2</span>. Frozen detector run <span data-src="results/heldout_evaluation.json#detector_run" data-fmt="text">r21</span>.</p>
+<p>What was measured, and whether each hypothesis held. Ranges are the lowest
+and highest across data seeds or repeated runs; the first figure is the mean.</p>
+
+<h2>H1: the detector catches stalling sites</h2>
+<p>Verdict: <span class="verdict"><span data-src="results/heldout_evaluation.json#verdict.h1_met" data-fmt="met">Not met</span></span>. The frozen
+detector was run once on <span data-src="results/heldout_evaluation.json#seeds" data-fmt="len">5</span> held-out data seeds, built from the
+owner's failure stories after it was frozen.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Held-out results"><table><caption>Held-out results</caption><thead><tr><th scope="col">Measure</th><th scope="col">Target</th><th scope="col">Detector</th><th scope="col">Baseline rule</th></tr></thead><tbody>
+<tr><th scope=row>Recall: share of stalling sites caught</th><td>at least <span data-src="config.yaml#hypotheses.h1.recall_min" data-fmt="pct">80%</span></td><td><span data-src="results/heldout_evaluation.json#across_seeds.detector_recall.mean" data-fmt="pct">61%</span> <span class=range>(<span data-src="results/heldout_evaluation.json#across_seeds.detector_recall.min" data-fmt="pct">52%</span> to <span data-src="results/heldout_evaluation.json#across_seeds.detector_recall.max" data-fmt="pct">70%</span>)</span></td><td><span data-src="results/heldout_evaluation.json#across_seeds.baseline_recall.mean" data-fmt="pct">23%</span> <span class=range>(<span data-src="results/heldout_evaluation.json#across_seeds.baseline_recall.min" data-fmt="pct">14%</span> to <span data-src="results/heldout_evaluation.json#across_seeds.baseline_recall.max" data-fmt="pct">34%</span>)</span></td></tr>
+<tr><th scope=row>Precision: share of flagged sites really stalling</th><td>at least <span data-src="config.yaml#hypotheses.h1.precision_min" data-fmt="pct">70%</span></td><td><span data-src="results/heldout_evaluation.json#across_seeds.detector_precision.mean" data-fmt="pct">44%</span> <span class=range>(<span data-src="results/heldout_evaluation.json#across_seeds.detector_precision.min" data-fmt="pct">37%</span> to <span data-src="results/heldout_evaluation.json#across_seeds.detector_precision.max" data-fmt="pct">62%</span>)</span></td><td><span data-src="results/heldout_evaluation.json#across_seeds.baseline_precision.mean" data-fmt="pct">27%</span> <span class=range>(<span data-src="results/heldout_evaluation.json#across_seeds.baseline_precision.min" data-fmt="pct">14%</span> to <span data-src="results/heldout_evaluation.json#across_seeds.baseline_precision.max" data-fmt="pct">46%</span>)</span></td></tr>
+</tbody></table></div>
+<p>The baseline rule flags a live site after <span data-src="config.yaml#baseline.no_orders_days" data-fmt="n">14</span> days
+with no orders.</p>
+
+<h2>H2: the detector warns earlier than the baseline</h2>
+<p>Verdict: <span class="verdict"><span data-src="results/heldout_evaluation.json#verdict.h2_met" data-fmt="met">Not met</span></span>. The target was
+a median of at least <span data-src="config.yaml#hypotheses.h2.lead_days_min" data-fmt="n">14</span> more days of warning. Across
+all the sites each one caught, the detector's warning came
+<span data-src="results/heldout_evaluation.json#across_seeds.extra_warning_days.mean" data-fmt="abs1">6.7</span> <span class=range>(<span data-src="results/heldout_evaluation.json#across_seeds.extra_warning_days.max" data-fmt="abs1">1.0</span> to <span data-src="results/heldout_evaluation.json#across_seeds.extra_warning_days.min" data-fmt="abs1">9.5</span>)</span> days later than the baseline's, as it
+catches many sites the baseline never does, and catches them late. On the sites both catch,
+the detector is earlier by a median of
+<span data-src="results/heldout_evaluation.json#across_seeds.median_extra_warning_same_sites.mean" data-fmt="d1">8.0</span> <span class=range>(<span data-src="results/heldout_evaluation.json#across_seeds.median_extra_warning_same_sites.min" data-fmt="d1">2.0</span> to <span data-src="results/heldout_evaluation.json#across_seeds.median_extra_warning_same_sites.max" data-fmt="d1">14.0</span>)</span> days.</p>
+
+<h2>A person against the detector</h2>
+<p>A blind sample of <span data-src="results/marking_main.json#timelines" data-fmt="n">30</span> site timelines, of which
+<span data-src="results/marking_main.json#truly_at_risk" data-fmt="n">12</span> were really stalling.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Blind marking"><table><caption>Blind marking</caption><thead><tr><th scope="col">Marked by</th><th scope="col" class=num>Marked at risk</th><th scope="col" class=num>Correct</th><th scope="col" class=num>Recall</th><th scope="col" class=num>Precision</th></tr></thead><tbody>
+<tr><th scope=row>AI assistant, owner reviewed</th><td class=num><span data-src="results/marking_main.json#assistant.marked_at_risk" data-fmt="n">15</span></td><td class=num><span data-src="results/marking_main.json#assistant.correct_at_risk" data-fmt="n">10</span></td><td class=num><span data-src="results/marking_main.json#assistant.recall" data-fmt="pct">83%</span></td><td class=num><span data-src="results/marking_main.json#assistant.precision" data-fmt="pct">67%</span></td></tr>
+<tr><th scope=row>Frozen detector</th><td class=num><span data-src="results/marking_main.json#detector.marked_at_risk" data-fmt="n">5</span></td><td class=num><span data-src="results/marking_main.json#detector.correct_at_risk" data-fmt="n">4</span></td><td class=num><span data-src="results/marking_main.json#detector.recall" data-fmt="pct">33%</span></td><td class=num><span data-src="results/marking_main.json#detector.precision" data-fmt="pct">80%</span></td></tr>
+<tr><th scope=row>Baseline rule</th><td class=num><span data-src="results/marking_main.json#baseline.marked_at_risk" data-fmt="n">0</span></td><td class=num><span data-src="results/marking_main.json#baseline.correct_at_risk" data-fmt="n">0</span></td><td class=num><span data-src="results/marking_main.json#baseline.recall" data-fmt="pct">0%</span></td><td class=num><span data-src="results/marking_main.json#baseline.precision" data-fmt="pct">n/a</span></td></tr>
+</tbody></table></div>
+
+<h2>The action list puts new problems first</h2>
+<p>Share of real problems in the owner's top three on the day each is first flagged,
+held-out seeds:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Action list order"><table><caption>Action list order</caption><thead><tr><th scope="col">Ranking</th><th scope="col">Real problems in the top three</th></tr></thead><tbody>
+<tr><th scope=row>The action list's order</th><td><span data-src="results/actions_evaluation.json#heldout.across_seeds.new_real_in_top3_action_list.mean" data-fmt="pct1">99.5%</span> <span class=range>(<span data-src="results/actions_evaluation.json#heldout.across_seeds.new_real_in_top3_action_list.min" data-fmt="pct1">97.3%</span> to <span data-src="results/actions_evaluation.json#heldout.across_seeds.new_real_in_top3_action_list.max" data-fmt="pct1">100.0%</span>)</span></td></tr>
+<tr><th scope=row>Biggest site first</th><td><span data-src="results/actions_evaluation.json#heldout.across_seeds.new_real_in_top3_size_only.mean" data-fmt="pct1">83.3%</span> <span class=range>(<span data-src="results/actions_evaluation.json#heldout.across_seeds.new_real_in_top3_size_only.min" data-fmt="pct1">75.7%</span> to <span data-src="results/actions_evaluation.json#heldout.across_seeds.new_real_in_top3_size_only.max" data-fmt="pct1">89.1%</span>)</span></td></tr>
+<tr><th scope=row>Site-code order</th><td><span data-src="results/actions_evaluation.json#heldout.across_seeds.new_real_in_top3_site_code.mean" data-fmt="pct1">77.1%</span> <span class=range>(<span data-src="results/actions_evaluation.json#heldout.across_seeds.new_real_in_top3_site_code.min" data-fmt="pct1">64.9%</span> to <span data-src="results/actions_evaluation.json#heldout.across_seeds.new_real_in_top3_site_code.max" data-fmt="pct1">87.5%</span>)</span></td></tr>
+</tbody></table></div>
+
+<h2>H3: the weekly review uses only computed numbers</h2>
+<p>Verdict: <span class="verdict"><span data-src="results/review_full.json#h3.model_alone_held" data-fmt="held">Held</span></span>.
+<span data-src="results/review_full.json#weeks" data-fmt="len">12</span> weekly reviews, each summarised in <span data-src="results/review_full.json#model_runs" data-fmt="len">3</span>
+separate model runs; a summary with any number the figures do not
+hold is rejected and the template is shown instead.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Weekly review results"><table><caption>Weekly review results</caption><thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><th scope=row>Figures produced from the data, per review</th><td><span data-src="results/review_full.json#figures_per_review.mean" data-fmt="d1">141.5</span> <span class=range>(<span data-src="results/review_full.json#figures_per_review.min" data-fmt="n">53</span> to <span data-src="results/review_full.json#figures_per_review.max" data-fmt="n">216</span>)</span></td></tr>
+<tr><th scope=row>Unsupported numbers in the model's summaries, per run</th><td><span data-src="results/review_full.json#unsupported_per_run.min" data-fmt="n">0</span> in every run</td></tr>
+<tr><th scope=row>Summaries rejected, per run</th><td><span data-src="results/review_full.json#rejected_per_run.min" data-fmt="n">0</span> in every run</td></tr>
+<tr><th scope=row>Unsupported numbers, template summary</th><td><span data-src="results/review_full.json#template.unsupported_numbers" data-fmt="n">0</span></td></tr>
+<tr><th scope=row>Model cost per review</th><td><span data-src="results/review_full.json#cost_per_review_gbp.mean" data-fmt="gbp3">£0.015</span> <span class=range>(<span data-src="results/review_full.json#cost_per_review_gbp.min" data-fmt="gbp3">£0.007</span> to <span data-src="results/review_full.json#cost_per_review_gbp.max" data-fmt="gbp3">£0.025</span>)</span></td></tr>
+</tbody></table></div>
+
+<h2>About these results</h2>
+<p>All the data is synthetic. The results show whether the method works on the patterns
+built into the generator and the held-out stories. They do not show it would work on any
+real customer base.</p>
+
+</main>
+<footer>
+<p>Built from the results files in the
+<a href="https://github.com/tomblackman22-lgtm/customer-rollout-tracker">project repository</a> by <code>rollout dashboard</code>.
+Every figure carries a tag naming the file and field it came from.</p>
+</footer>
+</body>
+</html>
