@@ -61,3 +61,8 @@ design parameters, not results; any that are results will be tagged when written
 
 **Windows equivalents.** `make.ps1` runs every Makefile target, for example
 `powershell -File make.ps1 check`.
+
+**Plan and marking method approved.** On 2026-12-09 the owner approved `docs/PLAN.md` (data
+model, metric definitions, the definition of "stalled", scoring of flags, detector signals)
+and the blind-marking method: a one-file local page that shows one timeline at a time and
+exports the marks as a file.
