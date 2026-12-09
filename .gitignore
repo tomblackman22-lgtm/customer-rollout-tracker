@@ -23,3 +23,6 @@ out/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Generated data (deterministic from the seed; regenerate with `rollout generate`)
+data/

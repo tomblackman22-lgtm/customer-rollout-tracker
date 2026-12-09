@@ -48,6 +48,45 @@ def cmd_costs(_: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_generate(args: argparse.Namespace) -> int:
+    import json
+
+    from rollout.config import repo_path
+    from rollout.generator import generate
+
+    cfg = load_config()
+    seeds = args.seeds or cfg["generator"]["dev_seeds"]
+    summaries = []
+    for seed in seeds:
+        summary = generate(seed)
+        summaries.append(summary)
+        print(
+            f"seed {seed}: {summary['sites']} sites in {summary['groups']} groups, "
+            f"{summary['stalled']} stalled ({summary['stalled_onboarding']} onboarding, "
+            f"{summary['stalled_live']} live), {summary['undecided']} undecided"
+        )
+    if not args.seeds:  # the development set: refresh the committed summary
+        path = repo_path(cfg["paths_data"]["summary"])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(summarise_seeds(summaries), indent=1) + "\n", encoding="utf-8")
+        print(f"Wrote {path.relative_to(repo_path('.')).as_posix()}")
+    return 0
+
+
+def summarise_seeds(summaries: list[dict]) -> dict:
+    keys = ["sites", "groups", "live_at_end", "stalled", "stalled_onboarding", "stalled_live"]
+    keys += ["undecided", "stall_scenarios", "stall_scenarios_meeting_definition"]
+    keys += ["unplanned_stalls"]
+    agg = {}
+    for k in keys:
+        vals = [s[k] for s in summaries]
+        agg[k] = {"mean": round(sum(vals) / len(vals), 1), "min": min(vals), "max": max(vals)}
+    met = sum(s["stall_scenarios_meeting_definition"] for s in summaries)
+    planned = sum(s["stall_scenarios"] for s in summaries)
+    agg["stall_scenarios_meeting_definition_share"] = round(met / planned, 3)
+    return {"seeds": [s["seed"] for s in summaries], "across_seeds": agg, "per_seed": summaries}
+
+
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
@@ -55,8 +94,11 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="command", required=True)
     sub.add_parser("preflight", help="one minimal paid model call to check the key and model")
     sub.add_parser("costs", help="regenerate docs/COSTS.md from the cost ledger")
+    gen = sub.add_parser("generate", help="generate synthetic data (default: the dev seeds)")
+    gen.add_argument("--seeds", type=int, nargs="*", help="seeds to generate")
     args = ap.parse_args(argv)
-    return {"preflight": cmd_preflight, "costs": cmd_costs}[args.command](args)
+    commands = {"preflight": cmd_preflight, "costs": cmd_costs, "generate": cmd_generate}
+    return commands[args.command](args)
 
 
 if __name__ == "__main__":
