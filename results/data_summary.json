@@ -1,0 +1,445 @@
+{
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "across_seeds": {
+  "sites": {
+   "mean": 398.6,
+   "min": 366,
+   "max": 426
+  },
+  "groups": {
+   "mean": 25.0,
+   "min": 25,
+   "max": 25
+  },
+  "live_at_end": {
+   "mean": 382.2,
+   "min": 348,
+   "max": 410
+  },
+  "stalled": {
+   "mean": 51.8,
+   "min": 48,
+   "max": 56
+  },
+  "stalled_onboarding": {
+   "mean": 16.0,
+   "min": 16,
+   "max": 16
+  },
+  "stalled_live": {
+   "mean": 35.8,
+   "min": 32,
+   "max": 40
+  },
+  "undecided": {
+   "mean": 0.2,
+   "min": 0,
+   "max": 1
+  },
+  "stall_scenarios": {
+   "mean": 51.8,
+   "min": 48,
+   "max": 56
+  },
+  "stall_scenarios_meeting_definition": {
+   "mean": 51.8,
+   "min": 48,
+   "max": 56
+  },
+  "unplanned_stalls": {
+   "mean": 0.0,
+   "min": 0,
+   "max": 0
+  },
+  "stall_scenarios_meeting_definition_share": 1.0
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "groups": 25,
+   "sites": 387,
+   "live_at_end": 371,
+   "stalled": 48,
+   "stalled_onboarding": 16,
+   "stalled_live": 32,
+   "undecided": 0,
+   "stall_scenarios": 48,
+   "stall_scenarios_meeting_definition": 48,
+   "unplanned_stalls": 0,
+   "live_by_quarter": [
+    1,
+    35,
+    148,
+    249,
+    356,
+    371
+   ],
+   "by_scenario": {
+    "champion_leaves": {
+     "stalled": 9
+    },
+    "data_gap": {
+     "not_stalled": 10
+    },
+    "group_quiet": {
+     "stalled": 8
+    },
+    "healthy": {
+     "not_stalled": 270
+    },
+    "integration_never": {
+     "stalled": 7
+    },
+    "onboarding_drift": {
+     "stalled": 9
+    },
+    "planned_closure": {
+     "not_stalled": 12
+    },
+    "slow_fade": {
+     "stalled": 9
+    },
+    "slow_onboarding": {
+     "not_stalled": 20
+    },
+    "small_steady": {
+     "not_stalled": 15
+    },
+    "temporary_dip": {
+     "not_stalled": 12
+    },
+    "ticket_storm": {
+     "stalled": 6
+    }
+   },
+   "rows": {
+    "groups": 25,
+    "owners": 5,
+    "sites": 387,
+    "users": 3027,
+    "milestones": 2275,
+    "logins": 211358,
+    "orders": 131687,
+    "tickets": 3442
+   },
+   "mess": {
+    "milestone_duplicate": 63,
+    "milestone_missing": 71,
+    "milestone_recorded_late": 231,
+    "order_duplicate": 659,
+    "order_hidden_by_gap": 187
+   }
+  },
+  {
+   "seed": 2,
+   "groups": 25,
+   "sites": 420,
+   "live_at_end": 404,
+   "stalled": 51,
+   "stalled_onboarding": 16,
+   "stalled_live": 35,
+   "undecided": 0,
+   "stall_scenarios": 51,
+   "stall_scenarios_meeting_definition": 51,
+   "unplanned_stalls": 0,
+   "live_by_quarter": [
+    1,
+    96,
+    213,
+    338,
+    387,
+    404
+   ],
+   "by_scenario": {
+    "champion_leaves": {
+     "stalled": 9
+    },
+    "data_gap": {
+     "not_stalled": 10
+    },
+    "group_quiet": {
+     "stalled": 11
+    },
+    "healthy": {
+     "not_stalled": 300
+    },
+    "integration_never": {
+     "stalled": 7
+    },
+    "onboarding_drift": {
+     "stalled": 9
+    },
+    "planned_closure": {
+     "not_stalled": 12
+    },
+    "slow_fade": {
+     "stalled": 9
+    },
+    "slow_onboarding": {
+     "not_stalled": 20
+    },
+    "small_steady": {
+     "not_stalled": 15
+    },
+    "temporary_dip": {
+     "not_stalled": 12
+    },
+    "ticket_storm": {
+     "stalled": 6
+    }
+   },
+   "rows": {
+    "groups": 25,
+    "owners": 5,
+    "sites": 420,
+    "users": 3300,
+    "milestones": 2461,
+    "logins": 276262,
+    "orders": 188323,
+    "tickets": 4266
+   },
+   "mess": {
+    "milestone_duplicate": 62,
+    "milestone_missing": 79,
+    "milestone_recorded_late": 245,
+    "order_duplicate": 951,
+    "order_hidden_by_gap": 211
+   }
+  },
+  {
+   "seed": 3,
+   "groups": 25,
+   "sites": 394,
+   "live_at_end": 378,
+   "stalled": 49,
+   "stalled_onboarding": 16,
+   "stalled_live": 33,
+   "undecided": 1,
+   "stall_scenarios": 49,
+   "stall_scenarios_meeting_definition": 49,
+   "unplanned_stalls": 0,
+   "live_by_quarter": [
+    8,
+    80,
+    185,
+    300,
+    351,
+    378
+   ],
+   "by_scenario": {
+    "champion_leaves": {
+     "stalled": 9
+    },
+    "data_gap": {
+     "not_stalled": 10
+    },
+    "group_quiet": {
+     "stalled": 9
+    },
+    "healthy": {
+     "not_stalled": 275,
+     "undecided": 1
+    },
+    "integration_never": {
+     "stalled": 7
+    },
+    "onboarding_drift": {
+     "stalled": 9
+    },
+    "planned_closure": {
+     "not_stalled": 12
+    },
+    "slow_fade": {
+     "stalled": 9
+    },
+    "slow_onboarding": {
+     "not_stalled": 20
+    },
+    "small_steady": {
+     "not_stalled": 15
+    },
+    "temporary_dip": {
+     "not_stalled": 12
+    },
+    "ticket_storm": {
+     "stalled": 6
+    }
+   },
+   "rows": {
+    "groups": 25,
+    "owners": 5,
+    "sites": 394,
+    "users": 3051,
+    "milestones": 2328,
+    "logins": 241150,
+    "orders": 159671,
+    "tickets": 3747
+   },
+   "mess": {
+    "milestone_duplicate": 82,
+    "milestone_missing": 74,
+    "milestone_recorded_late": 212,
+    "order_duplicate": 827,
+    "order_hidden_by_gap": 253
+   }
+  },
+  {
+   "seed": 4,
+   "groups": 25,
+   "sites": 366,
+   "live_at_end": 348,
+   "stalled": 55,
+   "stalled_onboarding": 16,
+   "stalled_live": 39,
+   "undecided": 0,
+   "stall_scenarios": 55,
+   "stall_scenarios_meeting_definition": 55,
+   "unplanned_stalls": 0,
+   "live_by_quarter": [
+    4,
+    43,
+    123,
+    255,
+    313,
+    348
+   ],
+   "by_scenario": {
+    "champion_leaves": {
+     "stalled": 9
+    },
+    "data_gap": {
+     "not_stalled": 10
+    },
+    "group_quiet": {
+     "stalled": 15
+    },
+    "healthy": {
+     "not_stalled": 242
+    },
+    "integration_never": {
+     "stalled": 7
+    },
+    "onboarding_drift": {
+     "stalled": 9
+    },
+    "planned_closure": {
+     "not_stalled": 12
+    },
+    "slow_fade": {
+     "stalled": 9
+    },
+    "slow_onboarding": {
+     "not_stalled": 20
+    },
+    "small_steady": {
+     "not_stalled": 15
+    },
+    "temporary_dip": {
+     "not_stalled": 12
+    },
+    "ticket_storm": {
+     "stalled": 6
+    }
+   },
+   "rows": {
+    "groups": 25,
+    "owners": 5,
+    "sites": 366,
+    "users": 2878,
+    "milestones": 2161,
+    "logins": 200752,
+    "orders": 127921,
+    "tickets": 3201
+   },
+   "mess": {
+    "milestone_duplicate": 71,
+    "milestone_missing": 59,
+    "milestone_recorded_late": 174,
+    "order_duplicate": 619,
+    "order_hidden_by_gap": 220
+   }
+  },
+  {
+   "seed": 5,
+   "groups": 25,
+   "sites": 426,
+   "live_at_end": 410,
+   "stalled": 56,
+   "stalled_onboarding": 16,
+   "stalled_live": 40,
+   "undecided": 0,
+   "stall_scenarios": 56,
+   "stall_scenarios_meeting_definition": 56,
+   "unplanned_stalls": 0,
+   "live_by_quarter": [
+    7,
+    85,
+    184,
+    289,
+    382,
+    410
+   ],
+   "by_scenario": {
+    "champion_leaves": {
+     "stalled": 9
+    },
+    "data_gap": {
+     "not_stalled": 10
+    },
+    "group_quiet": {
+     "stalled": 16
+    },
+    "healthy": {
+     "not_stalled": 301
+    },
+    "integration_never": {
+     "stalled": 7
+    },
+    "onboarding_drift": {
+     "stalled": 9
+    },
+    "planned_closure": {
+     "not_stalled": 12
+    },
+    "slow_fade": {
+     "stalled": 9
+    },
+    "slow_onboarding": {
+     "not_stalled": 20
+    },
+    "small_steady": {
+     "not_stalled": 15
+    },
+    "temporary_dip": {
+     "not_stalled": 12
+    },
+    "ticket_storm": {
+     "stalled": 6
+    }
+   },
+   "rows": {
+    "groups": 25,
+    "owners": 5,
+    "sites": 426,
+    "users": 3366,
+    "milestones": 2521,
+    "logins": 263362,
+    "orders": 179713,
+    "tickets": 4056
+   },
+   "mess": {
+    "milestone_duplicate": 83,
+    "milestone_missing": 74,
+    "milestone_recorded_late": 228,
+    "order_duplicate": 915,
+    "order_hidden_by_gap": 199
+   }
+  }
+ ]
+}
