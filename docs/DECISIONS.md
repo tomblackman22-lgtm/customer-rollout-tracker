@@ -62,10 +62,18 @@ design parameters, not results; any that are results will be tagged when written
 **Windows equivalents.** `make.ps1` runs every Makefile target, for example
 `powershell -File make.ps1 check`.
 
-**Plan and marking method approved.** On 2026-12-09 the owner approved `docs/PLAN.md` (data
-model, metric definitions, the definition of "stalled", scoring of flags, detector signals)
-and the blind-marking method: a one-file local page that shows one timeline at a time and
-exports the marks as a file.
+**Plan and marking method approved.** On 2026-12-09 the owner approved the Phase 0 plan
+(data model, metric definitions, the definition of "stalled", scoring of flags, detector
+signals) and the blind-marking method: a one-file local page that shows one timeline at a
+time and exports the marks as a file. A chat template, with timelines pasted as text, was
+the alternative; it was turned down because text timelines are hard to read and copying 30
+marks out of chat invites mistakes.
+
+The plan was a working file and was removed before publication (Phase 9). Its definitions
+had already moved into [DATA.md](DATA.md), [METRICS.md](METRICS.md),
+[EVALUATION.md](EVALUATION.md) and `heldout/MARKING.md`. Of its eight candidate detector
+signals, six went into the rules (see EVALUATION.md); "invited users who never logged in" was not
+needed, and "group spread" is in [IDEAS.md](IDEAS.md). The plan stays in the git history.
 
 ## Phase 1: synthetic data
 

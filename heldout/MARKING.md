@@ -3,7 +3,7 @@
 Held-out site timelines are marked "at risk" or "not at risk", without seeing the ground
 truth, to compare a human-led judgement with the detector's and the baseline's. Who
 marked each pack is under "Who marked" below. This is the
-method approved in Phase 0 (`docs/PLAN.md`, section 7). Everything below was fixed before
+method approved in Phase 0. Everything below was fixed before
 any marks existed.
 
 ## The packs

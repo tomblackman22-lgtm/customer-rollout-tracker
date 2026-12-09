@@ -52,7 +52,7 @@ detector:
 baseline:
   no_orders_days: 14
 
-# Definition of "stalled" used for ground truth (docs/PLAN.md section 4). Proposed in Phase 0.
+# Definition of "stalled" used for ground truth (docs/DATA.md). Proposed in Phase 0.
 stall_definition:
   live:
     window_days: 28          # a live site's orders over this many days...
@@ -62,7 +62,7 @@ stall_definition:
     no_progress_days: 30     # no milestone reached for this many days before go-live
     late_go_live_days: 45    # and go-live is this many days past plan, or never happens
 
-# How flags are scored against ground truth (docs/PLAN.md section 4).
+# How flags are scored against ground truth (docs/EVALUATION.md).
 scoring:
   earliest_useful_days: 60   # a flag up to this many days before the stall date counts
   latest_useful_days: 28     # a flag up to this many days after the stall date counts
