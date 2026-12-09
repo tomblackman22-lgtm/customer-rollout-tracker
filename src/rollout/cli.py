@@ -221,9 +221,9 @@ def cmd_score_marks(args: argparse.Namespace) -> int:
 def cmd_actions(args: argparse.Namespace) -> int:
     import datetime as dt
 
+    from rollout.actions import action_list, build_actions, describe
     from rollout.evaluation.actions import tracker_con
     from rollout.evaluation.devruns import frozen_params
-    from rollout.tracker.actions import action_list, build_actions, describe
     from rollout.tracker.detect import run_detector
 
     params = frozen_params()

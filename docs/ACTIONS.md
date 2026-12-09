@@ -3,7 +3,7 @@
 For each owner and each day, the tracker lists the sites that need action, ranked, with
 the reason in one line and a suggested next step. It is built from the frozen detector's
 flags (`detector-v1`, run `r21`) and reads no ground truth. Code:
-`src/rollout/tracker/actions.py`.
+`src/rollout/actions.py`.
 
 ```
 rollout actions --seed 101 --day 2026-03-02 --owner O2

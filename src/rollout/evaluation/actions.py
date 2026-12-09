@@ -23,10 +23,10 @@ import statistics
 
 import duckdb
 
+from rollout.actions import build_actions
 from rollout.config import load_config, repo_path
 from rollout.evaluation.devruns import features_con, frozen_params
 from rollout.groundtruth import read_truth
-from rollout.tracker.actions import build_actions
 from rollout.tracker.detect import enabled_rules, run_detector
 
 PRECISION_RESULT = "results/action_rule_precision.json"

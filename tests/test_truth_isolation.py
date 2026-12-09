@@ -10,6 +10,7 @@ import ast
 import shutil
 from pathlib import Path
 
+import rollout.actions
 import rollout.tracker
 from rollout.generator import generate
 from rollout.tracker.load import load_raw
@@ -20,7 +21,8 @@ FORBIDDEN_MODULES = ("rollout.groundtruth", "rollout.generator", "rollout.evalua
 
 
 def tracker_modules() -> list[Path]:
-    return sorted(TRACKER.rglob("*.py"))
+    # The action list is tracker-side but lives outside the folder frozen at detector-v1.
+    return sorted(TRACKER.rglob("*.py")) + [Path(rollout.actions.__file__)]
 
 
 def test_there_are_tracker_modules_to_check():

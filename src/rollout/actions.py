@@ -2,7 +2,9 @@
 and a suggested next step.
 
 It reads only tracker tables (`site_day_flags` from the frozen detector, `stg_sites`,
-`raw_owners`). It never reads ground truth.
+`raw_owners`). It never reads ground truth (tests/test_truth_isolation.py checks it with the
+tracker modules). It sits outside `rollout/tracker` because that folder is frozen at the
+`detector-v1` tag.
 
 Ranking, in plain terms (docs/ACTIONS.md):
 
