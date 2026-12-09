@@ -7,7 +7,7 @@ which writes `results/heldout_evaluation.json`.
 
 ## Who did what
 
-- **The owner** wrote the eight failure stories, in general terms from his experience
+- **The owner** wrote the eight failure stories, in general terms from his own experience
   (`heldout/STORIES.md`). He reviewed Claude's reading of them against what he has seen
   of real rollouts and gave general context that changed three readings. No real names,
   records or figures came into the repo.
