@@ -2,7 +2,7 @@
 
 How the at-risk detector is measured, how it was developed, and what it scores on the
 development data. All data is synthetic; see [DATA.md](DATA.md). The held-out test, on
-data and stories the detector has never seen, is Phase 4 and is not in this file yet.
+data and stories the detector had never seen, is in [HELDOUT.md](HELDOUT.md).
 
 ## What is scored
 
@@ -170,9 +170,9 @@ they are an upper bound, not the test.
 - **The first-flag rule is strict.** One noisy flag months early turns a later stall into
   a miss, which is why persistence and settling periods matter so much here.
 
-The held-out test in Phase 4 runs `detector-v1` once, unchanged, on new seeds with the
-owner's own stall and false-alarm stories, which were written after the detector was
-frozen. That is the result the README will report.
+The held-out test ran `detector-v1` once, unchanged, on new seeds with the owner's own
+stall and false-alarm stories, which were written after the detector was frozen. That is
+the result the README reports; see [HELDOUT.md](HELDOUT.md).
 
 ## Reproduce
 
