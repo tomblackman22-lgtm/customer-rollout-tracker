@@ -218,6 +218,46 @@ def cmd_score_marks(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_actions(args: argparse.Namespace) -> int:
+    import datetime as dt
+
+    from rollout.evaluation.actions import tracker_con
+    from rollout.evaluation.devruns import frozen_params
+    from rollout.tracker.actions import action_list, build_actions, describe
+    from rollout.tracker.detect import run_detector
+
+    params = frozen_params()
+    con = tracker_con(args.seed)
+    run_detector(con, params)
+    build_actions(con, params)
+    day = dt.date.fromisoformat(args.day)
+    owners = con.execute("SELECT owner_id, name FROM raw_owners ORDER BY owner_id").fetchall()
+    for owner_id, name in owners:
+        if args.owner and owner_id != args.owner:
+            continue
+        items = action_list(con, owner_id, day)
+        print(f"{name} ({owner_id}), {day}: {len(items)} site(s) need action")
+        for item in items:
+            print(f"  {describe(item)}")
+    return 0
+
+
+def cmd_evaluate_actions(_: argparse.Namespace) -> int:
+    from rollout.evaluation.actions import RESULT, evaluate, measure_rule_precision
+
+    measure_rule_precision()
+    out = evaluate()
+    a = out["heldout"]["across_seeds"]
+    print(f"held-out: flagged site-days in the owner's top ten {a['top_ten_share']['mean']:.1%}")
+    print(
+        "held-out: real problems in the top three on their first flag day "
+        f"{a['new_real_in_top3_action_list']['mean']:.1%} "
+        f"(size only {a['new_real_in_top3_size_only']['mean']:.1%})"
+    )
+    print(f"Wrote {RESULT}")
+    return 0
+
+
 def summarise_seeds(summaries: list[dict]) -> dict:
     keys = ["sites", "groups", "live_at_end", "stalled", "stalled_onboarding", "stalled_live"]
     keys += ["undecided", "stall_scenarios", "stall_scenarios_meeting_definition"]
@@ -252,6 +292,13 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("marking-pack", help="build the blind-marking pages from the held-out seeds")
     sm = sub.add_parser("score-marks", help="score the owner's blind marks for a pack")
     sm.add_argument("pack", choices=["trial", "main"])
+    act = sub.add_parser("actions", help="print each owner's ranked action list for one day")
+    act.add_argument("--seed", type=int, required=True)
+    act.add_argument("--day", required=True, help="YYYY-MM-DD")
+    act.add_argument("--owner", help="owner id, e.g. O1 (default: all owners)")
+    sub.add_parser(
+        "evaluate-actions", help="measure the action lists on the held-out and dev seeds"
+    )
     args = ap.parse_args(argv)
     commands = {
         "preflight": cmd_preflight,
@@ -262,6 +309,8 @@ def main(argv: list[str] | None = None) -> int:
         "evaluate-heldout": cmd_evaluate_heldout,
         "marking-pack": cmd_marking_pack,
         "score-marks": cmd_score_marks,
+        "actions": cmd_actions,
+        "evaluate-actions": cmd_evaluate_actions,
     }
     return commands[args.command](args)
 

@@ -1,0 +1,387 @@
+{
+ "run": "r21",
+ "top": 10,
+ "head": 3,
+ "heldout": {
+  "seeds": [
+   101,
+   102,
+   103,
+   104,
+   105
+  ],
+  "across_seeds": {
+   "top_ten_share": {
+    "mean": 0.9993,
+    "min": 0.9966,
+    "max": 1.0
+   },
+   "top_ten_share_new_flags": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "new_this_week_share": {
+    "mean": 0.1517,
+    "min": 0.1213,
+    "max": 0.1693
+   },
+   "list_length_median": {
+    "mean": 1.8,
+    "min": 1,
+    "max": 3.0
+   },
+   "list_length_max": {
+    "mean": 9.0,
+    "min": 7,
+    "max": 12
+   },
+   "right_share_long_lists": {
+    "mean": 0.9574,
+    "min": 0.9307,
+    "max": 0.9781
+   },
+   "right_share_top3_action_list": {
+    "mean": 0.953,
+    "min": 0.9218,
+    "max": 0.9748
+   },
+   "new_real_in_top3_action_list": {
+    "mean": 0.9946,
+    "min": 0.973,
+    "max": 1.0
+   },
+   "right_share_top3_size_only": {
+    "mean": 0.9773,
+    "min": 0.937,
+    "max": 0.9966
+   },
+   "new_real_in_top3_size_only": {
+    "mean": 0.833,
+    "min": 0.7568,
+    "max": 0.8906
+   },
+   "right_share_top3_site_code": {
+    "mean": 0.9752,
+    "min": 0.9403,
+    "max": 1.0
+   },
+   "new_real_in_top3_site_code": {
+    "mean": 0.7713,
+    "min": 0.6486,
+    "max": 0.875
+   },
+   "owner_days_over_ten": 6,
+   "owner_days_with_actions": 4938,
+   "long_list_days": 1802
+  },
+  "per_seed": [
+   {
+    "seed": 101,
+    "flagged_site_days": 3283,
+    "owner_days_with_actions": 1171,
+    "list_length_median": 1,
+    "list_length_max": 12,
+    "owner_days_over_ten": 6,
+    "top_ten_share": 0.9966,
+    "top_ten_share_new_flags": 1.0,
+    "new_this_week_share": 0.1505,
+    "long_list_days": 419,
+    "right_share_long_lists": 0.969,
+    "right_share_top3": {
+     "action_list": 0.9666,
+     "size_only": 0.9928,
+     "site_code": 1.0
+    },
+    "new_real_in_top3": {
+     "action_list": 0.973,
+     "size_only": 0.7568,
+     "site_code": 0.6486
+    }
+   },
+   {
+    "seed": 102,
+    "flagged_site_days": 2309,
+    "owner_days_with_actions": 778,
+    "list_length_median": 2.0,
+    "list_length_max": 8,
+    "owner_days_over_ten": 0,
+    "top_ten_share": 1.0,
+    "top_ten_share_new_flags": 1.0,
+    "new_this_week_share": 0.1693,
+    "long_list_days": 291,
+    "right_share_long_lists": 0.9781,
+    "right_share_top3": {
+     "action_list": 0.9748,
+     "size_only": 0.9966,
+     "site_code": 0.9897
+    },
+    "new_real_in_top3": {
+     "action_list": 1.0,
+     "size_only": 0.8485,
+     "site_code": 0.7879
+    }
+   },
+   {
+    "seed": 103,
+    "flagged_site_days": 2433,
+    "owner_days_with_actions": 813,
+    "list_length_median": 1,
+    "list_length_max": 10,
+    "owner_days_over_ten": 0,
+    "top_ten_share": 1.0,
+    "top_ten_share_new_flags": 1.0,
+    "new_this_week_share": 0.1624,
+    "long_list_days": 307,
+    "right_share_long_lists": 0.9465,
+    "right_share_top3": {
+     "action_list": 0.9218,
+     "size_only": 0.937,
+     "site_code": 0.9403
+    },
+    "new_real_in_top3": {
+     "action_list": 1.0,
+     "size_only": 0.8033,
+     "site_code": 0.7541
+    }
+   },
+   {
+    "seed": 104,
+    "flagged_site_days": 2829,
+    "owner_days_with_actions": 1116,
+    "list_length_median": 2.0,
+    "list_length_max": 7,
+    "owner_days_over_ten": 0,
+    "top_ten_share": 1.0,
+    "top_ten_share_new_flags": 1.0,
+    "new_this_week_share": 0.1548,
+    "long_list_days": 343,
+    "right_share_long_lists": 0.9307,
+    "right_share_top3": {
+     "action_list": 0.9349,
+     "size_only": 0.9689,
+     "site_code": 0.967
+    },
+    "new_real_in_top3": {
+     "action_list": 1.0,
+     "size_only": 0.8906,
+     "site_code": 0.875
+    }
+   },
+   {
+    "seed": 105,
+    "flagged_site_days": 3725,
+    "owner_days_with_actions": 1060,
+    "list_length_median": 3.0,
+    "list_length_max": 8,
+    "owner_days_over_ten": 0,
+    "top_ten_share": 1.0,
+    "top_ten_share_new_flags": 1.0,
+    "new_this_week_share": 0.1213,
+    "long_list_days": 442,
+    "right_share_long_lists": 0.9629,
+    "right_share_top3": {
+     "action_list": 0.9668,
+     "size_only": 0.991,
+     "site_code": 0.9789
+    },
+    "new_real_in_top3": {
+     "action_list": 1.0,
+     "size_only": 0.8657,
+     "site_code": 0.791
+    }
+   }
+  ]
+ },
+ "development": {
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "across_seeds": {
+   "top_ten_share": {
+    "mean": 0.979,
+    "min": 0.9324,
+    "max": 0.9997
+   },
+   "top_ten_share_new_flags": {
+    "mean": 0.9852,
+    "min": 0.9645,
+    "max": 1.0
+   },
+   "new_this_week_share": {
+    "mean": 0.1398,
+    "min": 0.1289,
+    "max": 0.1522
+   },
+   "list_length_median": {
+    "mean": 3.8,
+    "min": 3,
+    "max": 4
+   },
+   "list_length_max": {
+    "mean": 14.4,
+    "min": 11,
+    "max": 20
+   },
+   "right_share_long_lists": {
+    "mean": 0.9925,
+    "min": 0.9876,
+    "max": 0.9962
+   },
+   "right_share_top3_action_list": {
+    "mean": 0.9874,
+    "min": 0.9799,
+    "max": 0.9926
+   },
+   "new_real_in_top3_action_list": {
+    "mean": 0.9084,
+    "min": 0.8487,
+    "max": 0.9429
+   },
+   "right_share_top3_size_only": {
+    "mean": 0.9924,
+    "min": 0.9876,
+    "max": 0.9974
+   },
+   "new_real_in_top3_size_only": {
+    "mean": 0.6355,
+    "min": 0.4868,
+    "max": 0.7483
+   },
+   "right_share_top3_site_code": {
+    "mean": 0.9936,
+    "min": 0.9917,
+    "max": 0.9968
+   },
+   "new_real_in_top3_site_code": {
+    "mean": 0.5826,
+    "min": 0.2806,
+    "max": 0.7904
+   },
+   "owner_days_over_ten": 164,
+   "owner_days_with_actions": 8038,
+   "long_list_days": 4278
+  },
+  "per_seed": [
+   {
+    "seed": 1,
+    "flagged_site_days": 6548,
+    "owner_days_with_actions": 1455,
+    "list_length_median": 4,
+    "list_length_max": 11,
+    "owner_days_over_ten": 20,
+    "top_ten_share": 0.9969,
+    "top_ten_share_new_flags": 1.0,
+    "new_this_week_share": 0.1361,
+    "long_list_days": 780,
+    "right_share_long_lists": 0.9962,
+    "right_share_top3": {
+     "action_list": 0.9919,
+     "size_only": 0.9974,
+     "site_code": 0.9932
+    },
+    "new_real_in_top3": {
+     "action_list": 0.9429,
+     "size_only": 0.7357,
+     "site_code": 0.6071
+    }
+   },
+   {
+    "seed": 2,
+    "flagged_site_days": 6973,
+    "owner_days_with_actions": 1741,
+    "list_length_median": 4,
+    "list_length_max": 11,
+    "owner_days_over_ten": 14,
+    "top_ten_share": 0.998,
+    "top_ten_share_new_flags": 0.9944,
+    "new_this_week_share": 0.1413,
+    "long_list_days": 948,
+    "right_share_long_lists": 0.9957,
+    "right_share_top3": {
+     "action_list": 0.9926,
+     "size_only": 0.9926,
+     "site_code": 0.9968
+    },
+    "new_real_in_top3": {
+     "action_list": 0.9341,
+     "size_only": 0.6886,
+     "site_code": 0.7904
+    }
+   },
+   {
+    "seed": 3,
+    "flagged_site_days": 6176,
+    "owner_days_with_actions": 1655,
+    "list_length_median": 3,
+    "list_length_max": 11,
+    "owner_days_over_ten": 2,
+    "top_ten_share": 0.9997,
+    "top_ten_share_new_flags": 1.0,
+    "new_this_week_share": 0.1522,
+    "long_list_days": 707,
+    "right_share_long_lists": 0.9935,
+    "right_share_top3": {
+     "action_list": 0.9868,
+     "size_only": 0.9896,
+     "site_code": 0.9925
+    },
+    "new_real_in_top3": {
+     "action_list": 0.9388,
+     "size_only": 0.7483,
+     "site_code": 0.7415
+    }
+   },
+   {
+    "seed": 4,
+    "flagged_site_days": 7051,
+    "owner_days_with_actions": 1576,
+    "list_length_median": 4.0,
+    "list_length_max": 19,
+    "owner_days_over_ten": 58,
+    "top_ten_share": 0.9679,
+    "top_ten_share_new_flags": 0.9673,
+    "new_this_week_share": 0.1289,
+    "long_list_days": 929,
+    "right_share_long_lists": 0.9895,
+    "right_share_top3": {
+     "action_list": 0.986,
+     "size_only": 0.9946,
+     "site_code": 0.9917
+    },
+    "new_real_in_top3": {
+     "action_list": 0.8777,
+     "size_only": 0.518,
+     "site_code": 0.2806
+    }
+   },
+   {
+    "seed": 5,
+    "flagged_site_days": 6909,
+    "owner_days_with_actions": 1611,
+    "list_length_median": 4,
+    "list_length_max": 20,
+    "owner_days_over_ten": 70,
+    "top_ten_share": 0.9324,
+    "top_ten_share_new_flags": 0.9645,
+    "new_this_week_share": 0.1404,
+    "long_list_days": 914,
+    "right_share_long_lists": 0.9876,
+    "right_share_top3": {
+     "action_list": 0.9799,
+     "size_only": 0.9876,
+     "site_code": 0.9938
+    },
+    "new_real_in_top3": {
+     "action_list": 0.8487,
+     "size_only": 0.4868,
+     "site_code": 0.4934
+    }
+   }
+  ]
+ }
+}
