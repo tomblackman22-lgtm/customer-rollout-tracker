@@ -44,11 +44,23 @@ def _d(x) -> dt.date:
 
 
 def cutoff_for(
-    rng: random.Random, s: dict, go_live: dt.date | None, contract: dt.date, end: dt.date
+    rng: random.Random,
+    s: dict,
+    go_live: dt.date | None,
+    contract: dt.date,
+    end: dt.date,
+    version: int = 1,
 ) -> dt.date:
     """A cut-off near the moment that matters for the site, so the page cannot be read by
-    where the cut-off falls. Stalls: around the stall date. Story false alarms: around
-    their event. Healthy: anywhere after the first month."""
+    where the cut-off falls.
+
+    Version 1 (the trial): around the stall date or the false-alarm event, either side.
+    Version 2 (the main pack, after the trial): always after it, so something has started
+    to show. Stalls: 7 to 28 days after the stall date. Story false alarms: during or just
+    after their event. Healthy sites: anywhere after the first month, in both versions.
+    """
+    if version == 2:
+        return _cutoff_v2(rng, s, go_live, contract, end)
     sc, p = s["scenario"], s["params"]
     if s["stalls"]:
         c = _d(s["stall_date"]) + dt.timedelta(days=rng.randint(-21, 21))
@@ -64,6 +76,32 @@ def cutoff_for(
         lo = contract + dt.timedelta(days=30)
         c = lo + dt.timedelta(days=rng.randint(0, max(0, (end - lo).days)))
     return max(contract + dt.timedelta(days=14), min(c, end))
+
+
+def _cutoff_v2(rng, s, go_live, contract, end) -> dt.date:
+    sc, p = s["scenario"], s["params"]
+    days = lambda a, b: dt.timedelta(days=rng.randint(a, b))  # noqa: E731
+    if s["stalls"]:
+        c = _d(s["stall_date"]) + days(7, 28)
+    elif sc == "ho_refit":
+        c = _d(p["start"]) + days(3, 21)
+    elif sc == "ho_champion_leaves":
+        c = _d(p["start"]) + days(7, 28)
+    elif sc == "ho_noisy_starter" and go_live:
+        c = go_live + days(7, 28)
+    elif sc == "ho_shared_login" and go_live:
+        c = go_live + days(7, 60)
+    else:
+        lo = contract + dt.timedelta(days=30)
+        c = lo + dt.timedelta(days=rng.randint(0, max(0, (end - lo).days)))
+    return max(contract + dt.timedelta(days=14), min(c, end))
+
+
+# The main pack was rebuilt after the trial with version-2 cut-offs and a fresh sample that
+# leaves out the trial sites and the first main sample (heldout/MARKING.md). The sites of
+# that first main sample, which nobody marked, are listed so the fresh sample avoids them.
+MAIN_VERSION = 2
+FIRST_MAIN_SAMPLE = "heldout/marking/first_main_sample.json"
 
 
 def choose(seeds: list[int]) -> dict[str, list[tuple[int, dict]]]:
@@ -86,7 +124,27 @@ def choose(seeds: list[int]) -> dict[str, list[tuple[int, dict]]]:
             picked += [classes[key].pop() for _ in range(n)]
         rng.shuffle(picked)
         packs[name] = picked
+    # Fresh main sample, drawn after the trial from what is left.
+    avoid = {(k["seed"], k["site_id"]) for k in _first_main_sample()}
+    rng2 = random.Random("marking-sample-main-2")
+    pool = {
+        k: sorted(
+            (x for x in v if (x[0], x[1]["site_id"]) not in avoid),
+            key=lambda x: (x[0], x[1]["site_id"]),
+        )
+        for k, v in classes.items()
+    }
+    picked = []
+    for key, n in zip(("stalled", "story", "healthy"), MIX["main"], strict=True):
+        picked += rng2.sample(pool[key], n)
+    rng2.shuffle(picked)
+    packs["main"] = picked
     return packs
+
+
+def _first_main_sample() -> list[dict]:
+    path = repo_path(FIRST_MAIN_SAMPLE)
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
 
 
 _MARKET: dict[int, dict] = {}
@@ -219,6 +277,7 @@ def build_packs() -> dict:
     end = _d(read_truth(seeds[0])["as_of"])
     warehouse = repo_path(cfg["paths_tracker"]["warehouse"])
     rng = random.Random("marking-cutoffs")
+    rng_main = random.Random("marking-cutoffs-main-2")
     used: set[str] = set()
     key, packs = {}, {}
     cons: dict[int, duckdb.DuckDBPyConnection] = {}
@@ -239,13 +298,18 @@ def build_packs() -> dict:
             ).fetchone()[0]
             go_live = _d(row[0]) if row[0] else None
             contract = _d(row[1]) if row[1] else _d(group_contract)
-            cutoff = cutoff_for(rng, s, go_live, contract, end)
+            if name == "main":
+                r, version = rng_main, MAIN_VERSION
+            else:
+                r, version = rng, 1
+            cutoff = cutoff_for(r, s, go_live, contract, end, version)
             label = ""
             while not label or label in used:
-                label = "".join(rng.choice(LABEL_CHARS) for _ in range(3))
+                label = "".join(r.choice(LABEL_CHARS) for _ in range(3))
             used.add(label)
             items.append({"label": label} | timeline(con, s["site_id"], cutoff))
             key[label] = {
+                "cutoff_version": version,
                 "pack": name,
                 "seed": seed,
                 "site_id": s["site_id"],
