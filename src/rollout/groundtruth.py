@@ -18,7 +18,8 @@ def truth_path(seed: int, root: Path | None = None) -> Path:
 def write_truth(seed: int, truth: dict, root: Path | None = None) -> Path:
     path = truth_path(seed, root)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(truth, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    text = json.dumps(truth, indent=1, sort_keys=True) + "\n"
+    path.write_text(text, encoding="utf-8", newline="\n")
     return path
 
 

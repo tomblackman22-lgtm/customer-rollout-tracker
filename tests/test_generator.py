@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -102,3 +103,17 @@ def test_mess_is_present(world):
     assert dup_milestones > 0 and dup_orders > 0 and late > 0
     assert ordering_without_go_live > 0
     assert summary["mess"]["order_hidden_by_gap"] > 0
+
+
+def test_output_matches_hashes_recorded_on_another_platform(world):
+    # tests/expected_seed11_sha256.json was written on Windows; CI checks it on Linux.
+    raw, truth, _ = world
+    expected = json.loads((Path(__file__).parent / "expected_seed11_sha256.json").read_text())
+    actual = {}
+    for label, root in (("raw", raw), ("truth", truth)):
+        for p in sorted(root.rglob("*")):
+            if p.is_file():
+                key = f"{label}/{p.relative_to(root).as_posix()}"
+                actual[key] = hashlib.sha256(p.read_bytes()).hexdigest()
+                assert b"\r" not in p.read_bytes(), key
+    assert actual == expected

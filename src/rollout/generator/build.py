@@ -735,7 +735,8 @@ def generate(seed: int, raw_root: Path | None = None, truth_root: Path | None = 
         "rows": {name: len(tables[name]) for name in COLUMNS},
         "sha256": hashes,
     }
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
+    text = json.dumps(manifest, indent=1) + "\n"
+    (out / "manifest.json").write_text(text, encoding="utf-8", newline="\n")
 
     truth = {
         "seed": seed,

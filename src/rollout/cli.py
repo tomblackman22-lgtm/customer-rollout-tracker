@@ -68,7 +68,8 @@ def cmd_generate(args: argparse.Namespace) -> int:
     if not args.seeds:  # the development set: refresh the committed summary
         path = repo_path(cfg["paths_data"]["summary"])
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(summarise_seeds(summaries), indent=1) + "\n", encoding="utf-8")
+        text = json.dumps(summarise_seeds(summaries), indent=1) + "\n"
+        path.write_text(text, encoding="utf-8", newline="\n")
         print(f"Wrote {path.relative_to(repo_path('.')).as_posix()}")
     return 0
 

@@ -108,3 +108,9 @@ path in `tracker/load.py` made the static check fail with three findings, as it 
 contracted rate, so the development data tests timing and false alarms more than
 borderline judgement. Borderline cases are left for the owner's held-out stories, so the
 detector is not tuned on them.
+
+**Same seed, same bytes, on every platform.** The first commit of the generator wrote its
+JSON files with the platform's line endings, so a seed gave different bytes on Windows and
+Linux; git's line-ending warning caught it before review. All writes now force LF, a test
+fails on any carriage return in generated files, and `tests/expected_seed11_sha256.json`
+holds the hashes of seed 11 made on Windows, which CI must reproduce on Linux.
