@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind marking: site timelines</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a66; --line: #e3e0d8;
+    --orders: #3d6fb6; --expected: #1d1d1b; --market: #b0892f; --login: #2f7d5b;
+    --low: #9aa3ad; --medium: #d08a2e; --high: #c0392b; --accent: #1d1d1b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: var(--bg); color: var(--ink); }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 24px;
+           border-bottom: 1px solid var(--line); background: var(--panel);
+           position: sticky; top: 0; z-index: 2; }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  header .progress { color: var(--muted); }
+  header .spacer { flex: 1; }
+  button { font: inherit; border: 1px solid var(--line); background: var(--panel);
+           border-radius: 6px; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+  button:hover { border-color: var(--muted); }
+  button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:disabled { opacity: .4; cursor: default; }
+  main { max-width: 1080px; margin: 0 auto; padding: 20px 24px 120px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 16px; }
+  .facts div span { color: var(--muted); }
+  .label { font-size: 22px; font-weight: 650; letter-spacing: .04em; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+            padding: 14px 16px; margin-bottom: 14px; }
+  section h2 { font-size: 13px; margin: 0 0 8px; font-weight: 600; }
+  section p.note { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-size: 11px; fill: var(--muted); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  .sev { display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+         margin-right: 6px; vertical-align: middle; }
+  .legend { display: flex; gap: 16px; color: var(--muted); font-size: 12px; margin-top: 6px; }
+  .legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle;
+              margin-right: 5px; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--panel);
+           border-top: 1px solid var(--line); padding: 12px 24px; }
+  footer .row { max-width: 1080px; margin: 0 auto; display: flex; gap: 10px;
+                align-items: center; flex-wrap: wrap; }
+  footer .grp { display: flex; gap: 6px; align-items: center; }
+  footer .grp span { color: var(--muted); margin-right: 2px; }
+  footer input { font: inherit; flex: 1; min-width: 200px; padding: 6px 8px;
+                 border: 1px solid var(--line); border-radius: 6px; }
+  .intro { max-width: 720px; }
+  .intro li { margin-bottom: 4px; }
+  .done { color: var(--login); }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Blind marking</h1>
+  <span class="progress" id="progress"></span>
+  <span class="spacer"></span>
+  <button id="prev">← Previous</button>
+  <button id="next">Next →</button>
+  <button id="export">Export marks</button>
+</header>
+<main id="main"></main>
+<footer id="footer" hidden>
+  <div class="row">
+    <div class="grp"><span>Mark</span>
+      <button data-risk="true">At risk</button>
+      <button data-risk="false">Not at risk</button>
+    </div>
+    <div class="grp"><span>Confidence</span>
+      <button data-conf="1">1 guess</button>
+      <button data-conf="2">2 fairly sure</button>
+      <button data-conf="3">3 sure</button>
+    </div>
+    <input id="note" placeholder="Optional note: what made you decide">
+  </div>
+</footer>
+<script>
+const PACK = /*PACK*/null;
+const KEY = PACK ? "rollout-marks-" + PACK.pack : "";
+// Marks are kept in the browser's storage; if the browser blocks it, they are kept only
+// while the page is open, and the page says so.
+let canStore = true;
+try { localStorage.getItem(KEY); } catch (e) { canStore = false; }
+const store = PACK && canStore ? JSON.parse(localStorage.getItem(KEY) || "{}") : {};
+let pos = -1;  // -1 is the introduction
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const fmt = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("en-GB",
+  {day: "numeric", month: "short", year: "numeric"});
+const addDays = (iso, n) => { const d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + n);
+  return d.toISOString().slice(0, 10); };
+const weekOf = (t, iso) => Math.floor((new Date(iso + "T00:00:00") - new Date(t.window_start + "T00:00:00")) / 864e5 / 7);
+const save = () => { if (canStore) localStorage.setItem(KEY, JSON.stringify(store)); };
+const MILESTONE = {contract_signed: "Contract signed", account_setup: "Account set up",
+  users_invited: "Users invited", training_completed: "Training completed",
+  integration_connected: "Integration connected", go_live: "Go-live"};
+
+function intro() {
+  const n = PACK.timelines.length;
+  $("main").innerHTML = `
+    <div class="intro">
+      <p class="label">${PACK.pack === "trial" ? "Trial: 5 timelines" : n + " timelines"}</p>
+      <p>Each page is one site, seen as the team could see it on its <b>cut-off date</b>.
+      Nothing after that date is shown. Data are synthetic.</p>
+      <ul>
+        <li>Mark <b>At risk</b> if you would chase this site now because you think it is
+        stalling or about to.</li>
+        <li>Give a confidence: 1 is a guess, 3 is sure. A note on what decided it helps.</li>
+        <li>Judge it as you would at work. Don't look at the repo's data or results folders
+        while marking.</li>
+        <li>Marks save in this browser as you go. When finished, press <b>Export marks</b>
+        and send the file back.</li>
+      </ul>
+      ${canStore ? "" : '<p><b>This browser is not saving marks.</b> Keep the page open and export before closing it, or open the file in Chrome, Edge or Firefox.</p>'}
+      <button id="start">Start</button>
+    </div>`;
+  $("start").onclick = () => go(0);
+}
+
+function bars(t) {
+  const W = 1000, H = 170, L = 36, R = 10, T = 10, B = 24;
+  const n = t.orders_by_week.length, bw = (W - L - R) / n;
+  const exp = t.expected_weekly_orders;
+  const max = Math.max(exp * 1.6, ...t.orders_by_week, 1);
+  const y = (v) => T + (H - T - B) * (1 - v / max);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Orders per week">`;
+  for (const v of [0, Math.round(max / 2), Math.round(max)]) {
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>
+          <text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  }
+  t.orders_by_week.forEach((v, i) => {
+    const last = i === n - 1 && t.last_week_days < 7;
+    s += `<rect x="${L + i * bw + 1}" width="${Math.max(bw - 2, 1)}" y="${y(v)}" height="${y(0) - y(v)}"
+          fill="var(--orders)" opacity="${last ? 0.4 : 0.85}"><title>${fmt(addDays(t.window_start, 7 * i))}: ${v} orders${last ? " (part week, " + t.last_week_days + " days)" : ""}</title></rect>`;
+  });
+  s += `<line x1="${L}" x2="${W - R}" y1="${y(exp)}" y2="${y(exp)}" stroke="var(--expected)" stroke-dasharray="5 4"/>`;
+  let path = "";
+  t.market_orders_vs_expected_by_week.forEach((m, i) => {
+    if (m === null) return;
+    path += `${path ? "L" : "M"}${L + i * bw + bw / 2},${y(m * exp)}`;
+  });
+  if (path) s += `<path d="${path}" fill="none" stroke="var(--market)" stroke-width="1.5"/>`;
+  s += axis(t, W, H, L, R, bw);
+  return s + "</svg>";
+}
+
+function axis(t, W, H, L, R, bw) {
+  let s = "", lastMonth = "";
+  t.orders_by_week.forEach((_, i) => {
+    const d = new Date(addDays(t.window_start, 7 * i) + "T00:00:00");
+    const m = d.toLocaleDateString("en-GB", {month: "short", year: "2-digit"});
+    if (m !== lastMonth) {
+      lastMonth = m;
+      s += `<text x="${L + i * bw}" y="${H - 6}">${m}</text>`;
+    }
+  });
+  return s;
+}
+
+function milestonesSvg(t) {
+  const W = 1000, L = 36, R = 10, n = t.orders_by_week.length, bw = (W - L - R) / n;
+  const rows = t.milestones.length + 1, H = 18 * rows + 26;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Milestones">`;
+  const x = (iso) => L + (weekOf(t, iso) + 0.5) * bw;
+  const plan = weekOf(t, t.planned_go_live);
+  if (plan < n) {
+    s += `<line x1="${x(t.planned_go_live)}" x2="${x(t.planned_go_live)}" y1="0" y2="${H - 20}"
+          stroke="var(--muted)" stroke-dasharray="3 3"/>
+          <text x="${x(t.planned_go_live) + 4}" y="${H - 22}">planned go-live</text>`;
+  }
+  t.milestones.forEach((m, i) => {
+    const yy = 14 + 18 * i;
+    s += `<circle cx="${x(m.date)}" cy="${yy - 4}" r="4" fill="var(--ink)"/>
+          <text x="${x(m.date) + 8}" y="${yy}" style="fill:var(--ink)">${esc(MILESTONE[m.name] || m.name)}, ${fmt(m.date)}</text>`;
+  });
+  s += axis(t, W, H, L, R, bw);
+  return s + "</svg>";
+}
+
+function usersSvg(t) {
+  const W = 1000, L = 110, R = 10, n = t.orders_by_week.length, bw = (W - L - R) / n;
+  const rh = 16, H = rh * t.users.length + 24;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Login days per user per week">`;
+  t.users.forEach((u, r) => {
+    s += `<text x="${L - 8}" y="${r * rh + 12}" text-anchor="end">${u.role === "admin" ? "Admin" : "User " + (r + 1)}</text>`;
+    const inv = weekOf(t, u.invited);
+    u.login_days.forEach((v, i) => {
+      if (i < inv) return;
+      const op = v === 0 ? 0.06 : 0.2 + 0.8 * Math.min(v, 5) / 5;
+      s += `<rect x="${L + i * bw + 0.5}" y="${r * rh + 2}" width="${Math.max(bw - 1, 1)}" height="${rh - 3}"
+            fill="var(--login)" opacity="${op}"><title>${fmt(addDays(t.window_start, 7 * i))}: ${v} login day${v === 1 ? "" : "s"}</title></rect>`;
+    });
+  });
+  s += axis(t, W, H, L, R, bw);
+  return s + "</svg>";
+}
+
+function ticketsHtml(t) {
+  if (!t.tickets.length) return `<p class="note">No tickets.</p>`;
+  const rows = t.tickets.map((k) => `<tr>
+    <td>${fmt(k.opened)}</td><td>${esc(k.category.replace("_", " "))}</td>
+    <td><span class="sev" style="background:var(--${k.severity})"></span>${esc(k.severity)}</td>
+    <td>${k.closed ? "closed " + fmt(k.closed) : "<b>open</b>"}</td></tr>`).join("");
+  return `<table><thead><tr><th>Opened</th><th>Category</th><th>Severity</th><th>Status at cut-off</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function last14(t) {
+  const n = t.orders_by_week.length;
+  const take = (arr) => arr.slice(Math.max(0, n - 2)).reduce((a, b) => a + b, 0);
+  const active = t.users.filter((u) => take(u.login_days) > 0).length;
+  return {orders: take(t.orders_by_week), active};
+}
+
+function show(t) {
+  const g = t.group, l = last14(t);
+  const groupText = g.sister_sites === 0 ? "Single site, no group." :
+    `${g.sister_sites} other site${g.sister_sites === 1 ? "" : "s"} in its group, ${g.sister_sites_live} ordering for a month or more.
+     ${g.sister_median_orders_vs_expected_28d === null ? "" :
+       `Over the last 4 weeks they ordered a median of ${Math.round(g.sister_median_orders_vs_expected_28d * 100)} in 100 of their expected orders.`}
+     Billing tickets at other group sites in the last 14 days: ${g.sister_billing_tickets_14d}
+     (at ${g.sister_sites_with_billing_tickets_14d} site${g.sister_sites_with_billing_tickets_14d === 1 ? "" : "s"}).`;
+  $("main").innerHTML = `
+    <div class="facts">
+      <div class="label">${esc(t.label)}</div>
+      <div><span>Cut-off</span> ${fmt(t.cutoff)}</div>
+      <div><span>Size</span> ${esc(t.size_band)}</div>
+      <div><span>Expected orders a week</span> ${t.expected_weekly_orders}</div>
+      <div><span>Planned go-live</span> ${fmt(t.planned_go_live)}</div>
+      <div><span>Last 2 weeks</span> ${l.orders} orders, ${l.active} of ${t.users.length} users logged in</div>
+    </div>
+    <section><h2>Milestones, as recorded by the cut-off</h2>${milestonesSvg(t)}</section>
+    <section><h2>Orders per week</h2>${bars(t)}
+      <div class="legend"><span><i style="background:var(--orders)"></i>orders (last bar may be a part week)</span>
+      <span><i style="background:var(--expected)"></i>expected for its size (dashed)</span>
+      <span><i style="background:var(--market)"></i>expected, adjusted by how all ordering sites did that week</span></div></section>
+    <section><h2>Logins: days each user logged in, per week</h2>${t.users.length ? usersSvg(t) : '<p class="note">No users invited yet.</p>'}
+      <p class="note">Darker means more days that week. Blank before the user was invited.</p></section>
+    <section><h2>Support tickets</h2>${ticketsHtml(t)}</section>
+    <section><h2>Group</h2><p>${groupText}</p></section>`;
+  const m = store[t.label] || {};
+  document.querySelectorAll("[data-risk]").forEach((b) =>
+    b.classList.toggle("on", m.at_risk !== undefined && String(m.at_risk) === b.dataset.risk));
+  document.querySelectorAll("[data-conf]").forEach((b) =>
+    b.classList.toggle("on", String(m.confidence) === b.dataset.conf));
+  $("note").value = m.note || "";
+}
+
+function go(i) {
+  pos = Math.max(-1, Math.min(i, PACK.timelines.length - 1));
+  $("footer").hidden = pos < 0;
+  if (pos < 0) intro(); else show(PACK.timelines[pos]);
+  refresh();
+  window.scrollTo(0, 0);
+}
+
+function refresh() {
+  const n = PACK.timelines.length;
+  const done = PACK.timelines.filter((t) => complete(store[t.label])).length;
+  $("progress").innerHTML = (pos >= 0 ? `${pos + 1} of ${n} · ` : "") +
+    `<span class="${done === n ? "done" : ""}">${done} of ${n} marked</span>`;
+  $("prev").disabled = pos < 0;
+  $("next").disabled = pos >= n - 1;
+}
+
+const complete = (m) => m && m.at_risk !== undefined && m.confidence;
+
+function mark(field, value) {
+  const t = PACK.timelines[pos];
+  store[t.label] = Object.assign(store[t.label] || {}, {[field]: value,
+    marked_at: new Date().toISOString()});
+  save();
+  show(t);
+  refresh();
+}
+
+function exportMarks() {
+  const missing = PACK.timelines.filter((t) => !complete(store[t.label])).map((t) => t.label);
+  if (missing.length && !confirm(`${missing.length} not marked yet (${missing.join(", ")}). Export anyway?`)) return;
+  const out = {pack: PACK.pack, marker: "owner", exported_at: new Date().toISOString(),
+    marks: PACK.timelines.map((t) => Object.assign({label: t.label}, store[t.label] || {}))};
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1) + "\n"], {type: "application/json"}));
+  a.download = `marks_${PACK.pack}.json`;
+  a.click();
+}
+
+if (!PACK) {
+  $("main").innerHTML = "<p>This is the template. Open a pack built by <code>rollout marking-pack</code> (heldout/marking/*.html).</p>";
+  ["prev", "next", "export"].forEach((id) => $(id).hidden = true);
+} else {
+  $("title").textContent = PACK.pack === "trial" ? "Blind marking · trial" : "Blind marking";
+  $("prev").onclick = () => go(pos - 1);
+  $("next").onclick = () => go(pos + 1);
+  $("export").onclick = exportMarks;
+  document.querySelectorAll("[data-risk]").forEach((b) => b.onclick = () => mark("at_risk", b.dataset.risk === "true"));
+  document.querySelectorAll("[data-conf]").forEach((b) => b.onclick = () => mark("confidence", Number(b.dataset.conf)));
+  $("note").oninput = (e) => { const t = PACK.timelines[pos];
+    store[t.label] = Object.assign(store[t.label] || {}, {note: e.target.value}); save(); };
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT") return;
+    if (e.key === "ArrowRight") go(pos + 1);
+    if (e.key === "ArrowLeft") go(pos - 1);
+  });
+  go(-1);
+}
+</script>
+</body>
+</html>

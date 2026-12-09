@@ -1,0 +1,1860 @@
+{
+ "data": "held-out seeds: the owner's eight stories, generated after the detector was frozen; run once",
+ "seeds": [
+  101,
+  102,
+  103,
+  104,
+  105
+ ],
+ "baseline_run": "r00",
+ "detector_run": "r21",
+ "detector_code_matches_tag": true,
+ "targets": {
+  "recall_min": 0.8,
+  "precision_min": 0.7,
+  "extra_warning_days_min": 14
+ },
+ "verdict": {
+  "h1_recall_met": false,
+  "h1_precision_met": false,
+  "h1_met": false,
+  "h2_met": false
+ },
+ "across_seeds": {
+  "stalling_sites": {
+   "mean": 31.2,
+   "min": 29,
+   "max": 33
+  },
+  "baseline_recall": {
+   "mean": 0.2291,
+   "min": 0.1379,
+   "max": 0.3438
+  },
+  "baseline_precision": {
+   "mean": 0.2683,
+   "min": 0.1429,
+   "max": 0.4583
+  },
+  "baseline_median_warning_days": {
+   "mean": -19.5,
+   "min": -22,
+   "max": -17.5
+  },
+  "detector_recall": {
+   "mean": 0.6077,
+   "min": 0.5161,
+   "max": 0.697
+  },
+  "detector_precision": {
+   "mean": 0.4448,
+   "min": 0.3721,
+   "max": 0.6216
+  },
+  "detector_median_warning_days": {
+   "mean": -26.2,
+   "min": -27.0,
+   "max": -23
+  },
+  "extra_warning_days": {
+   "mean": -6.7,
+   "min": -9.5,
+   "max": -1
+  },
+  "sites_caught_by_both": {
+   "mean": 4.8,
+   "min": 3,
+   "max": 7
+  },
+  "median_extra_warning_same_sites": {
+   "mean": 8.0,
+   "min": 2.0,
+   "max": 14
+  }
+ },
+ "baseline_detail": {
+  "recall": {
+   "mean": 0.2291,
+   "min": 0.1379,
+   "max": 0.3438
+  },
+  "precision": {
+   "mean": 0.2683,
+   "min": 0.1429,
+   "max": 0.4583
+  },
+  "median_warning_days": {
+   "mean": -19.5,
+   "min": -22,
+   "max": -17.5
+  },
+  "caught": {
+   "mean": 7.2,
+   "min": 4,
+   "max": 11
+  },
+  "flagged_sites": {
+   "mean": 27.6,
+   "min": 24,
+   "max": 32
+  },
+  "pooled_median_warning_days": -20.0,
+  "median_warning_by_scenario": {
+   "ho_bad_start": -22.0,
+   "ho_champion_leaves": -20.5,
+   "ho_new_owner": -19.5,
+   "ho_site_resists": -14.0
+  },
+  "missed_by_scenario": {
+   "ho_bad_start": 26,
+   "ho_champion_leaves": 13,
+   "ho_integration_stuck": 50,
+   "ho_new_owner": 3,
+   "ho_site_resists": 28
+  },
+  "false_alarms_by_scenario": {
+   "healthy": 21,
+   "ho_champion_leaves": 6,
+   "ho_shared_login": 11
+  }
+ },
+ "detector_detail": {
+  "recall": {
+   "mean": 0.6077,
+   "min": 0.5161,
+   "max": 0.697
+  },
+  "precision": {
+   "mean": 0.4448,
+   "min": 0.3721,
+   "max": 0.6216
+  },
+  "median_warning_days": {
+   "mean": -26.2,
+   "min": -27.0,
+   "max": -23
+  },
+  "caught": {
+   "mean": 19.0,
+   "min": 16,
+   "max": 23
+  },
+  "flagged_sites": {
+   "mean": 43.4,
+   "min": 37,
+   "max": 51
+  },
+  "pooled_median_warning_days": -27,
+  "median_warning_by_scenario": {
+   "ho_bad_start": -9.5,
+   "ho_champion_leaves": -9.0,
+   "ho_integration_stuck": -27.0,
+   "ho_new_owner": -26
+  },
+  "missed_by_scenario": {
+   "ho_bad_start": 20,
+   "ho_champion_leaves": 1,
+   "ho_new_owner": 10,
+   "ho_site_resists": 30
+  },
+  "false_alarms_by_scenario": {
+   "healthy": 38,
+   "ho_champion_leaves": 19,
+   "ho_noisy_starter": 3,
+   "ho_refit": 10,
+   "ho_shared_login": 5
+  }
+ },
+ "by_story": {
+  "baseline": {
+   "ho_bad_start": {
+    "sites": 30,
+    "stalled": 30,
+    "caught": 4,
+    "flagged": 30
+   },
+   "ho_champion_leaves": {
+    "sites": 32,
+    "stalled": 31,
+    "caught": 18,
+    "flagged": 32
+   },
+   "ho_champion_leaves_takeover": {
+    "sites": 18,
+    "stalled": 0,
+    "caught": 0,
+    "flagged": 5
+   },
+   "ho_integration_stuck": {
+    "sites": 50,
+    "stalled": 50,
+    "caught": 0,
+    "flagged": 5
+   },
+   "ho_new_owner": {
+    "sites": 15,
+    "stalled": 15,
+    "caught": 12,
+    "flagged": 15
+   },
+   "ho_noisy_starter": {
+    "sites": 30,
+    "stalled": 0,
+    "caught": 0,
+    "flagged": 0
+   },
+   "ho_refit": {
+    "sites": 30,
+    "stalled": 0,
+    "caught": 0,
+    "flagged": 0
+   },
+   "ho_shared_login": {
+    "sites": 50,
+    "stalled": 0,
+    "caught": 0,
+    "flagged": 11
+   },
+   "ho_site_resists": {
+    "sites": 30,
+    "stalled": 30,
+    "caught": 2,
+    "flagged": 19
+   }
+  },
+  "detector": {
+   "ho_bad_start": {
+    "sites": 30,
+    "stalled": 30,
+    "caught": 10,
+    "flagged": 30
+   },
+   "ho_champion_leaves": {
+    "sites": 32,
+    "stalled": 31,
+    "caught": 30,
+    "flagged": 31
+   },
+   "ho_champion_leaves_takeover": {
+    "sites": 18,
+    "stalled": 0,
+    "caught": 0,
+    "flagged": 18
+   },
+   "ho_integration_stuck": {
+    "sites": 50,
+    "stalled": 50,
+    "caught": 50,
+    "flagged": 50
+   },
+   "ho_new_owner": {
+    "sites": 15,
+    "stalled": 15,
+    "caught": 5,
+    "flagged": 7
+   },
+   "ho_noisy_starter": {
+    "sites": 30,
+    "stalled": 0,
+    "caught": 0,
+    "flagged": 3
+   },
+   "ho_refit": {
+    "sites": 30,
+    "stalled": 0,
+    "caught": 0,
+    "flagged": 10
+   },
+   "ho_shared_login": {
+    "sites": 50,
+    "stalled": 0,
+    "caught": 0,
+    "flagged": 5
+   },
+   "ho_site_resists": {
+    "sites": 30,
+    "stalled": 30,
+    "caught": 0,
+    "flagged": 25
+   }
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 101,
+   "stalling_sites": 31,
+   "baseline_recall": 0.2258,
+   "baseline_precision": 0.2188,
+   "baseline_median_warning_days": -20,
+   "detector_recall": 0.5161,
+   "detector_precision": 0.3721,
+   "detector_median_warning_days": -27.0,
+   "extra_warning_days": -7.0,
+   "sites_caught_by_both": 5,
+   "median_extra_warning_same_sites": 14
+  },
+  {
+   "seed": 102,
+   "stalling_sites": 33,
+   "baseline_recall": 0.2121,
+   "baseline_precision": 0.2414,
+   "baseline_median_warning_days": -22,
+   "detector_recall": 0.697,
+   "detector_precision": 0.6216,
+   "detector_median_warning_days": -23,
+   "extra_warning_days": -1,
+   "sites_caught_by_both": 5,
+   "median_extra_warning_same_sites": 7
+  },
+  {
+   "seed": 103,
+   "stalling_sites": 32,
+   "baseline_recall": 0.3438,
+   "baseline_precision": 0.4583,
+   "baseline_median_warning_days": -20,
+   "detector_recall": 0.5938,
+   "detector_precision": 0.413,
+   "detector_median_warning_days": -27,
+   "extra_warning_days": -7,
+   "sites_caught_by_both": 7,
+   "median_extra_warning_same_sites": 10
+  },
+  {
+   "seed": 104,
+   "stalling_sites": 29,
+   "baseline_recall": 0.1379,
+   "baseline_precision": 0.1429,
+   "baseline_median_warning_days": -17.5,
+   "detector_recall": 0.5862,
+   "detector_precision": 0.425,
+   "detector_median_warning_days": -27,
+   "extra_warning_days": -9.5,
+   "sites_caught_by_both": 3,
+   "median_extra_warning_same_sites": 7
+  },
+  {
+   "seed": 105,
+   "stalling_sites": 31,
+   "baseline_recall": 0.2258,
+   "baseline_precision": 0.28,
+   "baseline_median_warning_days": -18,
+   "detector_recall": 0.6452,
+   "detector_precision": 0.3922,
+   "detector_median_warning_days": -27.0,
+   "extra_warning_days": -9.0,
+   "sites_caught_by_both": 4,
+   "median_extra_warning_same_sites": 2.0
+  }
+ ],
+ "why_missed": {
+  "ho_bad_start": {
+   "missed": 20,
+   "never_flagged": 0,
+   "too_late": 20,
+   "too_early": 0,
+   "below_size_cutoff": 0,
+   "median_days_live_at_stall": 0.0
+  },
+  "ho_champion_leaves": {
+   "missed": 1,
+   "never_flagged": 1,
+   "too_late": 0,
+   "too_early": 0,
+   "below_size_cutoff": 1,
+   "median_days_live_at_stall": 144
+  },
+  "ho_new_owner": {
+   "missed": 10,
+   "never_flagged": 8,
+   "too_late": 2,
+   "too_early": 0,
+   "below_size_cutoff": 8,
+   "median_days_live_at_stall": 233.0
+  },
+  "ho_site_resists": {
+   "missed": 30,
+   "never_flagged": 5,
+   "too_late": 25,
+   "too_early": 0,
+   "below_size_cutoff": 2,
+   "median_days_live_at_stall": 7.5
+  }
+ },
+ "detector_rules": {
+  "low_rate_min_expected_weekly": 5,
+  "low_rate_min_days_live": 56
+ },
+ "detector_missed": [
+  {
+   "site_id": "S0028",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-06-20",
+   "first_flag": "2025-10-10",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -112,
+   "seed": 101
+  },
+  {
+   "site_id": "S0046",
+   "scenario": "ho_new_owner",
+   "stall_date": "2026-04-21",
+   "first_flag": null,
+   "first_reasons": null,
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0056",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-06-19",
+   "first_flag": "2025-12-04",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -168,
+   "seed": 101
+  },
+  {
+   "site_id": "S0087",
+   "scenario": "ho_new_owner",
+   "stall_date": "2026-04-18",
+   "first_flag": null,
+   "first_reasons": null,
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0091",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-07-22",
+   "first_flag": "2025-10-05",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -75,
+   "seed": 101
+  },
+  {
+   "site_id": "S0094",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-08-21",
+   "first_flag": "2025-10-11",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -51,
+   "seed": 101
+  },
+  {
+   "site_id": "S0124",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-08-06",
+   "first_flag": "2025-12-11",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -127,
+   "seed": 101
+  },
+  {
+   "site_id": "S0167",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-09-30",
+   "first_flag": "2026-03-04",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -155,
+   "seed": 101
+  },
+  {
+   "site_id": "S0174",
+   "scenario": "ho_new_owner",
+   "stall_date": "2026-04-25",
+   "first_flag": "2026-05-25",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -30,
+   "seed": 101
+  },
+  {
+   "site_id": "S0211",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-10-12",
+   "first_flag": "2025-12-26",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -75,
+   "seed": 101
+  },
+  {
+   "site_id": "S0231",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-11-06",
+   "first_flag": "2026-01-13",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -68,
+   "seed": 101
+  },
+  {
+   "site_id": "S0245",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-10-28",
+   "first_flag": "2026-01-11",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -75,
+   "seed": 101
+  },
+  {
+   "site_id": "S0265",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-11-25",
+   "first_flag": "2026-01-06",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": -42,
+   "seed": 101
+  },
+  {
+   "site_id": "S0289",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-12-17",
+   "first_flag": null,
+   "first_reasons": null,
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0297",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-12-17",
+   "first_flag": "2026-05-03",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -137,
+   "seed": 101
+  },
+  {
+   "site_id": "S0015",
+   "scenario": "ho_new_owner",
+   "stall_date": "2026-02-25",
+   "first_flag": null,
+   "first_reasons": null,
+   "warning_days": null,
+   "seed": 102
+  },
+  {
+   "site_id": "S0063",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-08-01",
+   "first_flag": "2025-10-28",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -88,
+   "seed": 102
+  },
+  {
+   "site_id": "S0094",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-09-18",
+   "first_flag": "2025-11-05",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": -48,
+   "seed": 102
+  },
+  {
+   "site_id": "S0096",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-09-02",
+   "first_flag": "2025-11-19",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -78,
+   "seed": 102
+  },
+  {
+   "site_id": "S0102",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-09-05",
+   "first_flag": "2026-06-01",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -269,
+   "seed": 102
+  },
+  {
+   "site_id": "S0113",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-10-05",
+   "first_flag": null,
+   "first_reasons": null,
+   "warning_days": null,
+   "seed": 102
+  },
+  {
+   "site_id": "S0144",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-10-29",
+   "first_flag": "2026-02-06",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -100,
+   "seed": 102
+  },
+  {
+   "site_id": "S0170",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-10-31",
+   "first_flag": "2026-02-04",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -96,
+   "seed": 102
+  },
+  {
+   "site_id": "S0238",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-12-25",
+   "first_flag": "2026-02-09",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": -46,
+   "seed": 102
+  },
+  {
+   "site_id": "S0286",
+   "scenario": "ho_site_resists",
+   "stall_date": "2026-02-24",
+   "first_flag": "2026-07-03",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -129,
+   "seed": 102
+  },
+  {
+   "site_id": "S0004",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-06-08",
+   "first_flag": "2025-11-10",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -155,
+   "seed": 103
+  },
+  {
+   "site_id": "S0024",
+   "scenario": "ho_new_owner",
+   "stall_date": "2026-02-10",
+   "first_flag": null,
+   "first_reasons": null,
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0052",
+   "scenario": "ho_champion_leaves",
+   "stall_date": "2026-01-24",
+   "first_flag": null,
+   "first_reasons": null,
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0053",
+   "scenario": "ho_new_owner",
+   "stall_date": "2026-02-25",
+   "first_flag": null,
+   "first_reasons": null,
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0059",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-08-25",
+   "first_flag": "2025-10-04",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": -40,
+   "seed": 103
+  },
+  {
+   "site_id": "S0086",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-10-22",
+   "first_flag": "2025-11-25",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": -34,
+   "seed": 103
+  },
+  {
+   "site_id": "S0091",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-10-17",
+   "first_flag": "2025-12-04",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -48,
+   "seed": 103
+  },
+  {
+   "site_id": "S0097",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-10-05",
+   "first_flag": "2026-01-15",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -102,
+   "seed": 103
+  },
+  {
+   "site_id": "S0130",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-11-13",
+   "first_flag": "2026-01-14",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -62,
+   "seed": 103
+  },
+  {
+   "site_id": "S0178",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-11-26",
+   "first_flag": "2026-01-01",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": -36,
+   "seed": 103
+  },
+  {
+   "site_id": "S0194",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-12-10",
+   "first_flag": "2026-04-09",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -120,
+   "seed": 103
+  },
+  {
+   "site_id": "S0210",
+   "scenario": "ho_site_resists",
+   "stall_date": "2026-01-09",
+   "first_flag": null,
+   "first_reasons": null,
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0216",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-12-20",
+   "first_flag": "2026-03-05",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -75,
+   "seed": 103
+  },
+  {
+   "site_id": "S0024",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-05-27",
+   "first_flag": "2025-08-10",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -75,
+   "seed": 104
+  },
+  {
+   "site_id": "S0026",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-07-01",
+   "first_flag": "2025-11-10",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -132,
+   "seed": 104
+  },
+  {
+   "site_id": "S0030",
+   "scenario": "ho_new_owner",
+   "stall_date": "2025-12-04",
+   "first_flag": null,
+   "first_reasons": null,
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0039",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-07-13",
+   "first_flag": "2025-09-10",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -59,
+   "seed": 104
+  },
+  {
+   "site_id": "S0059",
+   "scenario": "ho_new_owner",
+   "stall_date": "2026-03-10",
+   "first_flag": null,
+   "first_reasons": null,
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0071",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-07-13",
+   "first_flag": "2026-05-13",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -304,
+   "seed": 104
+  },
+  {
+   "site_id": "S0104",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-08-15",
+   "first_flag": "2025-12-16",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -123,
+   "seed": 104
+  },
+  {
+   "site_id": "S0117",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-08-19",
+   "first_flag": "2025-10-20",
+   "first_reasons": [
+    "Logins in the last 14 days below 50% of the site's own recent rate"
+   ],
+   "warning_days": -62,
+   "seed": 104
+  },
+  {
+   "site_id": "S0138",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-10-01",
+   "first_flag": "2026-01-26",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -117,
+   "seed": 104
+  },
+  {
+   "site_id": "S0260",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-12-19",
+   "first_flag": "2026-03-11",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -82,
+   "seed": 104
+  },
+  {
+   "site_id": "S0320",
+   "scenario": "ho_site_resists",
+   "stall_date": "2026-01-25",
+   "first_flag": null,
+   "first_reasons": null,
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0367",
+   "scenario": "ho_bad_start",
+   "stall_date": "2026-03-11",
+   "first_flag": "2026-05-10",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -60,
+   "seed": 104
+  },
+  {
+   "site_id": "S0019",
+   "scenario": "ho_new_owner",
+   "stall_date": "2025-12-02",
+   "first_flag": null,
+   "first_reasons": null,
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0025",
+   "scenario": "ho_new_owner",
+   "stall_date": "2026-04-12",
+   "first_flag": "2026-05-12",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -30,
+   "seed": 105
+  },
+  {
+   "site_id": "S0038",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-05-31",
+   "first_flag": "2025-09-10",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -102,
+   "seed": 105
+  },
+  {
+   "site_id": "S0065",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-06-17",
+   "first_flag": "2025-09-08",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -83,
+   "seed": 105
+  },
+  {
+   "site_id": "S0126",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-08-15",
+   "first_flag": "2025-10-24",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -70,
+   "seed": 105
+  },
+  {
+   "site_id": "S0167",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-08-29",
+   "first_flag": "2025-11-15",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -78,
+   "seed": 105
+  },
+  {
+   "site_id": "S0180",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-09-12",
+   "first_flag": "2025-10-30",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": -48,
+   "seed": 105
+  },
+  {
+   "site_id": "S0204",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-10-18",
+   "first_flag": "2025-12-30",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -73,
+   "seed": 105
+  },
+  {
+   "site_id": "S0205",
+   "scenario": "ho_site_resists",
+   "stall_date": "2025-10-07",
+   "first_flag": null,
+   "first_reasons": null,
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0285",
+   "scenario": "ho_bad_start",
+   "stall_date": "2025-12-10",
+   "first_flag": "2026-01-15",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": -36,
+   "seed": 105
+  },
+  {
+   "site_id": "S0361",
+   "scenario": "ho_site_resists",
+   "stall_date": "2026-02-04",
+   "first_flag": "2026-06-19",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": -135,
+   "seed": 105
+  }
+ ],
+ "detector_false_alarms": [
+  {
+   "site_id": "S0011",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-05-04",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0039",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2025-09-30",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0077",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2025-10-01",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0104",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-01-07",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0112",
+   "scenario": "ho_shared_login",
+   "stall_date": null,
+   "first_flag": "2026-01-13",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0113",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-01-13",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0114",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-01-13",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0115",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2026-01-12",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0120",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-01-06",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0136",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-04-02",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0139",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2025-12-28",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0153",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2025-12-10",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0170",
+   "scenario": "ho_refit",
+   "stall_date": null,
+   "first_flag": "2026-04-27",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0306",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-05-05",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0358",
+   "scenario": "ho_noisy_starter",
+   "stall_date": null,
+   "first_flag": "2026-03-24",
+   "first_reasons": [
+    "3+ high-severity tickets in 14 days"
+   ],
+   "warning_days": null,
+   "seed": 101
+  },
+  {
+   "site_id": "S0089",
+   "scenario": "ho_refit",
+   "stall_date": null,
+   "first_flag": "2025-11-19",
+   "first_reasons": [
+    "Logins in the last 14 days below 50% of the site's own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 102
+  },
+  {
+   "site_id": "S0103",
+   "scenario": "ho_shared_login",
+   "stall_date": null,
+   "first_flag": "2025-12-17",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 102
+  },
+  {
+   "site_id": "S0115",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2025-12-18",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 102
+  },
+  {
+   "site_id": "S0129",
+   "scenario": "ho_refit",
+   "stall_date": null,
+   "first_flag": "2026-03-20",
+   "first_reasons": [
+    "Logins in the last 14 days below 50% of the site's own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 102
+  },
+  {
+   "site_id": "S0158",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2026-02-26",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 102
+  },
+  {
+   "site_id": "S0237",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2026-05-05",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 102
+  },
+  {
+   "site_id": "S0006",
+   "scenario": "ho_refit",
+   "stall_date": null,
+   "first_flag": "2025-11-03",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0017",
+   "scenario": "ho_noisy_starter",
+   "stall_date": null,
+   "first_flag": "2025-07-06",
+   "first_reasons": [
+    "3+ high-severity tickets in 14 days"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0020",
+   "scenario": "ho_shared_login",
+   "stall_date": null,
+   "first_flag": "2025-07-09",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0021",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2025-07-09",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0022",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2025-07-09",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0023",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2025-07-09",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0036",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2026-02-20",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0062",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2025-08-30",
+   "first_reasons": [
+    "No onboarding progress for 28+ days"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0095",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2025-12-26",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0145",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2026-03-21",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0231",
+   "scenario": "ho_refit",
+   "stall_date": null,
+   "first_flag": "2026-03-12",
+   "first_reasons": [
+    "Logins in the last 14 days below 50% of the site's own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0234",
+   "scenario": "ho_refit",
+   "stall_date": null,
+   "first_flag": "2026-03-10",
+   "first_reasons": [
+    "Logins in the last 14 days below 50% of the site's own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0280",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-03-13",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0281",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-03-13",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0282",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-03-13",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0283",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-03-13",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0284",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-03-13",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0285",
+   "scenario": "ho_shared_login",
+   "stall_date": null,
+   "first_flag": "2026-03-13",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 103
+  },
+  {
+   "site_id": "S0014",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-01-04",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0032",
+   "scenario": "ho_shared_login",
+   "stall_date": null,
+   "first_flag": "2026-06-29",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0034",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2025-08-27",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0110",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-05-11",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0145",
+   "scenario": "ho_refit",
+   "stall_date": null,
+   "first_flag": "2026-01-01",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0155",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-04-29",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0191",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-05-12",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0222",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2026-05-09",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0243",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2026-03-20",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0275",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2026-04-14",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0290",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-06-10",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0305",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2026-03-16",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0334",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2026-05-09",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0377",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-06-17",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 104
+  },
+  {
+   "site_id": "S0007",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2025-09-01",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0021",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2025-11-24",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0023",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2025-07-31",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0026",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-06-01",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0032",
+   "scenario": "ho_champion_leaves",
+   "stall_date": null,
+   "first_flag": "2025-11-10",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0039",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2025-12-17",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0046",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2025-12-15",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0059",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2025-11-26",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0096",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-01-04",
+   "first_reasons": [
+    "Logins in the last 14 days below 50% of the site's own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0111",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-01-27",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0113",
+   "scenario": "ho_refit",
+   "stall_date": null,
+   "first_flag": "2026-03-24",
+   "first_reasons": [
+    "Logins in the last 14 days below 50% of the site's own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0140",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2026-02-22",
+   "first_reasons": [
+    "Ordering below 50% of the usual level for its size, allowing for season over 28 days, and below 60% of its own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0153",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2025-09-04",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0154",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2025-09-04",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0155",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2025-09-04",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0156",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2025-09-04",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0157",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2025-09-04",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0158",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2025-09-04",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0159",
+   "scenario": "ho_noisy_starter",
+   "stall_date": null,
+   "first_flag": "2025-09-04",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0160",
+   "scenario": "healthy",
+   "stall_date": null,
+   "first_flag": "2025-09-04",
+   "first_reasons": [
+    "Billing tickets at 3+ sites of the same group in 14 days (at least 50% of its sites)"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0262",
+   "scenario": "ho_refit",
+   "stall_date": null,
+   "first_flag": "2026-03-19",
+   "first_reasons": [
+    "Most active user has not logged in for 14 days"
+   ],
+   "warning_days": null,
+   "seed": 105
+  },
+  {
+   "site_id": "S0333",
+   "scenario": "ho_refit",
+   "stall_date": null,
+   "first_flag": "2026-04-22",
+   "first_reasons": [
+    "Logins in the last 14 days below 50% of the site's own recent rate"
+   ],
+   "warning_days": null,
+   "seed": 105
+  }
+ ]
+}

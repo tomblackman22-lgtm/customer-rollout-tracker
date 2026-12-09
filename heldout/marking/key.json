@@ -1,0 +1,247 @@
+{
+ "3D4": {
+  "cutoff": "2026-02-23",
+  "cutoff_version": 1,
+  "pack": "trial",
+  "seed": 103,
+  "site_id": "S0053"
+ },
+ "3PT": {
+  "cutoff": "2026-01-09",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 103,
+  "site_id": "S0075"
+ },
+ "3VM": {
+  "cutoff": "2025-09-16",
+  "cutoff_version": 1,
+  "pack": "trial",
+  "seed": 105,
+  "site_id": "S0200"
+ },
+ "3VV": {
+  "cutoff": "2025-10-10",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 103,
+  "site_id": "S0104"
+ },
+ "74K": {
+  "cutoff": "2025-10-14",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 102,
+  "site_id": "S0113"
+ },
+ "7FP": {
+  "cutoff": "2025-06-08",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 104,
+  "site_id": "S0016"
+ },
+ "7TK": {
+  "cutoff": "2026-04-22",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0386"
+ },
+ "9CV": {
+  "cutoff": "2025-07-18",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 104,
+  "site_id": "S0026"
+ },
+ "AFH": {
+  "cutoff": "2026-04-22",
+  "cutoff_version": 1,
+  "pack": "trial",
+  "seed": 105,
+  "site_id": "S0096"
+ },
+ "AVK": {
+  "cutoff": "2025-08-28",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0031"
+ },
+ "CCE": {
+  "cutoff": "2026-02-22",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 104,
+  "site_id": "S0348"
+ },
+ "DVH": {
+  "cutoff": "2025-07-12",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 101,
+  "site_id": "S0043"
+ },
+ "E4C": {
+  "cutoff": "2025-09-07",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0007"
+ },
+ "ELN": {
+  "cutoff": "2026-01-04",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 102,
+  "site_id": "S0141"
+ },
+ "EWA": {
+  "cutoff": "2025-03-28",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 103,
+  "site_id": "S0002"
+ },
+ "FCR": {
+  "cutoff": "2025-06-25",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0038"
+ },
+ "FHN": {
+  "cutoff": "2026-02-24",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0361"
+ },
+ "FNA": {
+  "cutoff": "2025-11-09",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0231"
+ },
+ "FT9": {
+  "cutoff": "2026-04-29",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 102,
+  "site_id": "S0240"
+ },
+ "HAK": {
+  "cutoff": "2026-01-07",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 104,
+  "site_id": "S0260"
+ },
+ "JL7": {
+  "cutoff": "2025-09-11",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 103,
+  "site_id": "S0051"
+ },
+ "LNY": {
+  "cutoff": "2026-01-20",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 103,
+  "site_id": "S0072"
+ },
+ "MWD": {
+  "cutoff": "2025-10-17",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 103,
+  "site_id": "S0093"
+ },
+ "MWV": {
+  "cutoff": "2025-09-28",
+  "cutoff_version": 1,
+  "pack": "trial",
+  "seed": 101,
+  "site_id": "S0132"
+ },
+ "PAF": {
+  "cutoff": "2025-10-11",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 104,
+  "site_id": "S0138"
+ },
+ "PE9": {
+  "cutoff": "2025-11-06",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 102,
+  "site_id": "S0188"
+ },
+ "PUF": {
+  "cutoff": "2026-02-13",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 103,
+  "site_id": "S0247"
+ },
+ "U93": {
+  "cutoff": "2026-03-17",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 103,
+  "site_id": "S0229"
+ },
+ "VNM": {
+  "cutoff": "2026-06-02",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 104,
+  "site_id": "S0397"
+ },
+ "WCP": {
+  "cutoff": "2026-05-11",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 103,
+  "site_id": "S0240"
+ },
+ "WFP": {
+  "cutoff": "2026-05-02",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 105,
+  "site_id": "S0237"
+ },
+ "WKE": {
+  "cutoff": "2026-03-14",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 104,
+  "site_id": "S0243"
+ },
+ "WVK": {
+  "cutoff": "2025-12-27",
+  "cutoff_version": 1,
+  "pack": "trial",
+  "seed": 102,
+  "site_id": "S0243"
+ },
+ "YDL": {
+  "cutoff": "2026-03-24",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 102,
+  "site_id": "S0286"
+ },
+ "YJJ": {
+  "cutoff": "2026-03-26",
+  "cutoff_version": 2,
+  "pack": "main",
+  "seed": 102,
+  "site_id": "S0104"
+ }
+}

@@ -1,4 +1,4 @@
-.PHONY: check lint test scan emails numbers data models evaluate reproduce preflight costs
+.PHONY: check lint test scan emails numbers data models evaluate heldout reproduce preflight costs
 
 # Everything CI runs that needs no API key.
 check: lint test scan emails numbers
@@ -30,8 +30,12 @@ models:
 evaluate:
 	uv run --locked rollout evaluate-dev --all
 
+# The held-out test: generate the held-out seeds, run the frozen detector and the baseline once.
+heldout:
+	uv run --locked rollout evaluate-heldout
+
 # Rebuild everything from the seeds and fail if a committed results file changes.
-reproduce: data models evaluate
+reproduce: data models evaluate heldout
 	git diff --exit-code -- results/
 
 # Paid: one minimal model call. Needs an API key.

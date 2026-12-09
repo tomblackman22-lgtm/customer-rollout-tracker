@@ -1,0 +1,217 @@
+{
+ "pack": "main",
+ "marker": "owner",
+ "exported_at": "2026-12-09T15:55:10.574Z",
+ "marks": [
+  {
+   "label": "3PT",
+   "at_risk": false,
+   "marked_at": "2026-12-09T15:39:21.459Z",
+   "confidence": 2,
+   "note": "The order drop is the Christmas trough and tracks both the adjusted line and its group, with 9 of 9 users active and all tickets closed. User 6 going quiet and a group-wide billing ticket cluster keep it off a 3."
+  },
+  {
+   "label": "3VV",
+   "at_risk": true,
+   "marked_at": "2026-12-09T15:39:51.988Z",
+   "confidence": 3,
+   "note": "It is 12 days past planned go-live with no training, integration or go-live recorded, zero orders ever and zero logins in the last 2 weeks. An integration ticket open for 23 days is the likely blocker."
+  },
+  {
+   "label": "74K",
+   "at_risk": true,
+   "marked_at": "2026-12-09T15:41:09.387Z",
+   "confidence": 2,
+   "note": "It ramped to only 3 orders a week and then fell back to 1 order in the last 2 weeks against 8 expected, while its group is ordering at 97% of expected, so this isn't seasonal. All 5 users are still logging in (though lighter in the latest week), which makes it worth chasing now, but small-site numbers are noisy enough to keep it off a 3."
+  },
+  {
+   "label": "7FP",
+   "at_risk": true,
+   "marked_at": "2026-12-09T15:41:29.855Z",
+   "confidence": 3,
+   "note": "It went live 8 days early but took 3 orders in its first week and none since, against 10 a week expected and a group running at 114%. Three high-severity bugs landed within 5 days of go-live and one is still open after 15 days. With 8 of 9 users still logging in, this looks like a team that wants to order and is blocked, so it's the one to chase now."
+  },
+  {
+   "label": "7TK",
+   "at_risk": false,
+   "marked_at": "2026-12-09T15:41:50.827Z",
+   "confidence": 2,
+   "note": "Orders average about 3.6 a week over 5 full weeks against 4 expected; the 1-order week was followed by a 4, and the last bar is a part week. The whole site runs on the Admin, who logs in heavily every week, while Users 2 and 3 have never logged in. That single-person dependency keeps it off a 3."
+  },
+  {
+   "label": "9CV",
+   "note": "Six weeks after going live it has never reached its expected 12 a week: it peaked at 9 and has slid to 3–4, with 8 orders in the last 2 weeks against 24 expected while its group runs at 80%. Logins are still strong, apart from User 3 dropping out, and there are no tickets. So they're using the platform but not ordering through it, which keeps it at a 2.",
+   "at_risk": true,
+   "marked_at": "2026-12-09T15:42:13.462Z",
+   "confidence": 2
+  },
+  {
+   "label": "AVK",
+   "note": "The Admin, who logged in heavily every week since May, has been completely absent for the last 4 weeks, and orders have fallen to 1 in the last 2 weeks against 8 expected, while all 7 group sites are ordering at 93%. Users 2 and 3 are still logging in lightly but aren't replacing the Admin's ordering, so I'd chase now to find out whether the Admin has left or been reassigned.",
+   "at_risk": false,
+   "marked_at": "2026-12-09T15:54:53.270Z",
+   "confidence": 3
+  },
+  {
+   "label": "CCE",
+   "note": "It went live 8 days late, but orders have run 3, 3, 4 in its first three weeks against 5 expected, a rising ramp at about 70% while its group is at 86%, and both tickets are closed. The Admin logs in heavily every week, but Users 2–5 have never logged in since being invited on 5 Jan, so the site depends on one person, which keeps it off a 3.",
+   "at_risk": false,
+   "marked_at": "2026-12-09T15:42:59.541Z",
+   "confidence": 2
+  },
+  {
+   "label": "DVH",
+   "note": "It had a slow first month (1, 1, 0, 1 against 4 expected), but orders are now rising: 2, then 3 in a part week, putting the last 2 weeks at about 62% of expected, the same as its group median. The Admin logs in heavily every week, but Users 2–5 have never logged in, and the recovery is only two weeks old, so it isn't a 3.",
+   "at_risk": false,
+   "marked_at": "2026-12-09T15:43:15.220Z",
+   "confidence": 2
+  },
+  {
+   "label": "E4C",
+   "at_risk": false,
+   "marked_at": "2026-12-09T15:44:08.000Z",
+   "confidence": 2,
+   "note": "Orders have been lumpy but steady around expected for 5 months, and the last 2 weeks (6 against 8 expected) match its group's 75%. The Admin has gone blank for the last 2 weeks after a light week, but User 2 has ramped up heavily over the same period, so it reads as a handover and not a drop-off. That, and a recent billing ticket alongside 3 others in the group, keep it off a 3."
+  },
+  {
+   "label": "ELN",
+   "note": "This is a borderline call. Orders fell to 2 in the week before the Christmas dip began (against about 8.5 adjusted) and have stayed at 2–3 since, putting the last 4 weeks at roughly 42% of expected against a group median of 72%. Against that, all 6 users are still logging in and earlier one-week dips recovered, so it could just be a longer holiday shutdown; if you read it that way, flip it to Not at risk at 1.",
+   "at_risk": true,
+   "marked_at": "2026-12-09T15:44:33.638Z",
+   "confidence": 1
+  },
+  {
+   "label": "EWA",
+   "at_risk": true,
+   "marked_at": "2026-12-09T15:44:54.023Z",
+   "confidence": 1,
+   "note": "It has been live for only 13 days, so this is thin evidence, but it has placed 2 orders against about 10 expected, no training completion was ever recorded, and Users 2–4 have never logged in. The Admin is logging in heavily and it went live on time, so it may simply be a slow ramp; I'd chase mainly to get the skipped training done."
+  },
+  {
+   "label": "FCR",
+   "note": "Nearly 4 weeks after going live it is stuck at 7–8 orders a week against 25 expected (12 of 50 in the last 2 weeks) while its group runs at 100%, and a high-severity billing ticket has been open for 12 days. Logins were broad but thinned in the latest week, with Users 4, 5, 9 and 12 dropping out. It's a 2 because the site is still young and the latest week is partial.",
+   "at_risk": true,
+   "marked_at": "2026-12-09T15:45:24.028Z",
+   "confidence": 2
+  },
+  {
+   "label": "FHN",
+   "note": "Three weeks after going live it has managed 2 orders a week and then none in the latest week, giving 2 against 22 expected in the last 2 weeks while its group runs at 94%. An integration ticket opened the day before cut-off suggests a fresh blocker, and logins thinned in the latest week. It's a 2 because the site is young and the ticket is only a day old.",
+   "at_risk": true,
+   "marked_at": "2026-12-09T15:45:46.393Z",
+   "confidence": 2
+  },
+  {
+   "label": "FNA",
+   "at_risk": false,
+   "marked_at": "2026-12-09T15:46:57.166Z",
+   "confidence": 2,
+   "note": "It went live 10 days early and orders have held steady at 5–7 a week for a month (11 against 18 expected in the last 2 weeks, about 61%), with six users logging in consistently and both tickets closed. It's a 2 because it has plateaued below its group's 90% rather than still climbing, and Users 2 and 3 have never logged in."
+  },
+  {
+   "label": "FT9",
+   "note": "It has ordered at or above its expected 3 a week for nearly four months, and although it has eased from 4–5 a week to 2–3 since mid-March, that is still about on target. The Admin logs in heavily every week. It's a 2 because Users 2–5 have never logged in, the latest week shows no orders yet (3 in the last 2 weeks against 6 expected, with a group at 100%), and no go-live milestone was ever recorded.",
+   "at_risk": false,
+   "marked_at": "2026-12-09T15:47:22.832Z",
+   "confidence": 2
+  },
+  {
+   "label": "HAK",
+   "at_risk": true,
+   "marked_at": "2026-12-09T15:47:42.788Z",
+   "confidence": 2,
+   "note": "It only reached 4 orders a week in its first fortnight against 11 expected, then dropped to 1 a week over Christmas, which is well below even the seasonally adjusted 4–5 and far behind its group's 73%. Logins are still reasonable at 4 of 5 and both tickets are closed. It's a 2 because the holiday period and a site that only went live on 9 Dec make the trend hard to read."
+  },
+  {
+   "label": "JL7",
+   "note": "Two weeks after going live on schedule it has placed a single order against about 8 expected, with none at all in its first full week, and Users 2 and 3 have never logged in. The Admin is logging in steadily and there are no tickets, so it may just be a slow starter like DVH was; it's worth a light check-in, but the evidence is thin.",
+   "at_risk": true,
+   "marked_at": "2026-12-09T15:48:47.488Z",
+   "confidence": 1
+  },
+  {
+   "label": "LNY",
+   "at_risk": false,
+   "marked_at": "2026-12-09T15:49:20.769Z",
+   "confidence": 2,
+   "note": "It is an established site with all 7 users active and every ticket closed, and it held up through Christmas at or above the adjusted line, with orders running 7–8 a week since. It's a 2 because it hasn't got back to the 10–11 it was doing in November, and the last 2 weeks (11 against 22 expected, including a part week) sit below its group's 73%."
+  },
+  {
+   "label": "MWD",
+   "at_risk": false,
+   "marked_at": "2026-12-09T15:49:43.279Z",
+   "confidence": 3,
+   "note": "It went live 9 days early and orders have climbed from 5 to 10 to 25 in a part week, already above its expected 22, with 9 of 10 users logging in and activity deepening. The 8 tickets visible in three weeks look like a busy, engaged launch and every one is closed. The group panel is cut off in this screenshot, so I haven't factored that in."
+  },
+  {
+   "label": "PAF",
+   "at_risk": false,
+   "marked_at": "2026-12-09T15:50:02.122Z",
+   "confidence": 2,
+   "note": "It went live a day early under three weeks ago and orders have gone 2, 5, then 3 in a part week, a rising ramp with all 4 users logging in more each week and its only ticket closed. It's a 2 because it is still at roughly half its expected 9 a week (8 against 18 in the last 2 weeks) while its group runs at 97%, so the ramp needs to continue."
+  },
+  {
+   "label": "PE9",
+   "at_risk": true,
+   "marked_at": "2026-12-09T15:50:22.472Z",
+   "confidence": 2,
+   "note": "Planned go-live is 8 days away with neither training nor integration recorded, and an integration ticket has been open for 13 days. Logins are thin and fading: the Admin went blank in the latest week and four of the 8 users have never logged in. It's a 2 only because the deadline hasn't actually been missed yet, but I'd chase the integration ticket now."
+  },
+  {
+   "label": "PUF",
+   "note": "This is a borderline call. It ramped well to its expected 8 a week, then halved to 4 and has 2 so far in the part week, giving 6 against 16 expected in the last 2 weeks while its group runs at 85%. The drop coincides with a how-to ticket that took 8 days to close. Logins are steady at 6 of 8 and that ticket is now closed, so it may bounce straight back; if you weight the logins more, flip it to Not at risk at 1.",
+   "at_risk": true,
+   "marked_at": "2026-12-09T15:50:46.031Z",
+   "confidence": 1
+  },
+  {
+   "label": "U93",
+   "at_risk": true,
+   "marked_at": "2026-12-09T15:51:03.084Z",
+   "confidence": 3,
+   "note": "Orders have stopped completely, with none in the last 2 weeks against 8 expected, while all 8 group sites are ordering at 88%. The Admin, who logged in heavily every week since December, faded and then went blank for the last 3 weeks. Only User 3 is still logging in, lightly, so this looks like the main orderer has gone and nobody has picked up the ordering."
+  },
+  {
+   "label": "VNM",
+   "note": "After a slow first fortnight, orders have run 3, 3, 6, 4, 3 against 4 expected, so it has been on target for five weeks, with the Admin logging in heavily throughout and its one ticket closed. It's a 2 because the latest week shows no orders yet and lighter Admin logins (3 in the last 2 weeks against 8 expected), and Users 2 and 3 have never logged in.",
+   "at_risk": false,
+   "marked_at": "2026-12-09T15:51:21.651Z",
+   "confidence": 2
+  },
+  {
+   "label": "WCP",
+   "at_risk": true,
+   "marked_at": "2026-12-09T15:51:40.204Z",
+   "confidence": 1,
+   "note": "This is a borderline call. It has been a solid, lumpy performer for four months with all 8 users active, but the last three weeks have run 3, 5, 5 against 8 expected (about 63% against a group at 90%), a medium billing ticket has been open for 6 days, and there are 7 billing tickets across 6 other group sites. Earlier dips to 5 recovered on their own, so if you see this as normal lumpiness plus a routine billing query, flip it to Not at risk at 1."
+  },
+  {
+   "label": "WFP",
+   "at_risk": false,
+   "marked_at": "2026-12-09T15:52:23.647Z",
+   "confidence": 3,
+   "note": "It has ordered at or above its expected 12 a week for six months, with 23 against 24 expected in the last 2 weeks even though the final bar is a part week. Eight of 9 users are logging in consistently and every ticket is closed, the last one low severity and three weeks ago. The group panel is cut off in this screenshot, so I haven't factored that in."
+  },
+  {
+   "label": "WKE",
+   "note": "Orders have been at or above its expected 4 a week for two months and are running at 5 now (10 against 8 expected in the last 2 weeks), with all 4 users logging in and every ticket closed. The Admin is blank in the final week, but that is a part week in which the site has already placed 5 orders, and Users 2–4 are covering.",
+   "at_risk": false,
+   "marked_at": "2026-12-09T15:52:50.424Z",
+   "confidence": 3
+  },
+  {
+   "label": "YDL",
+   "at_risk": true,
+   "marked_at": "2026-12-09T15:53:05.904Z",
+   "confidence": 3,
+   "note": "It went live 9 days early but never got above 5 orders a week against 11 expected, and it has since slid 5, 2, 1 to nothing in the latest week, giving 1 order against 22 expected in the last 2 weeks while its group runs at 91%. All 7 users are still logging in, though fewer in the latest week, and a how-to ticket opened the day before cut-off, so they are looking but not ordering and it's worth chasing now."
+  },
+  {
+   "label": "YJJ",
+   "at_risk": false,
+   "marked_at": "2026-12-09T15:53:26.755Z",
+   "confidence": 3,
+   "note": "It has ordered around its expected 19 a week for six months and is running above that now, with 43 against 38 expected in the last 2 weeks compared with a group median of 95%. Eight of 9 users log in consistently and every ticket is closed. The 8 billing tickets across 8 other group sites are worth watching at account level, but nothing on this site points to a stall."
+  }
+ ]
+}

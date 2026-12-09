@@ -1,0 +1,39 @@
+{
+ "pack": "trial",
+ "marker": "owner",
+ "exported_at": "2026-12-09T12:59:49.709Z",
+ "marks": [
+  {
+   "label": "3D4",
+   "at_risk": false,
+   "marked_at": "2026-12-09T12:57:19.900Z",
+   "confidence": 2
+  },
+  {
+   "label": "3VM",
+   "at_risk": true,
+   "marked_at": "2026-12-09T12:57:43.371Z",
+   "confidence": 3
+  },
+  {
+   "label": "AFH",
+   "at_risk": false,
+   "marked_at": "2026-12-09T12:58:16.847Z",
+   "confidence": 2
+  },
+  {
+   "label": "MWV",
+   "at_risk": true,
+   "marked_at": "2026-12-09T12:58:53.076Z",
+   "confidence": 2,
+   "note": "Only 1 user (admin) is using the platform. So whilst his usage appears to be increasing, others users have not used the platform since onboarding."
+  },
+  {
+   "label": "WVK",
+   "at_risk": true,
+   "marked_at": "2026-12-09T12:59:34.164Z",
+   "confidence": 3,
+   "note": "Only 1 user (admin) is using the platform. So whilst his usage appears to be increasing, others users have not used the platform since onboarding."
+  }
+ ]
+}

@@ -1,0 +1,331 @@
+{
+ "pack": "main",
+ "marked_by": "assistant",
+ "timelines": 30,
+ "marked": 30,
+ "truly_at_risk": 12,
+ "assistant": {
+  "marked_at_risk": 15,
+  "correct_at_risk": 10,
+  "recall": 0.8333,
+  "precision": 0.6667,
+  "accuracy": 0.7667
+ },
+ "detector": {
+  "marked_at_risk": 5,
+  "correct_at_risk": 4,
+  "recall": 0.3333,
+  "precision": 0.8,
+  "accuracy": 0.7
+ },
+ "baseline": {
+  "marked_at_risk": 0,
+  "correct_at_risk": 0,
+  "recall": 0.0,
+  "precision": null,
+  "accuracy": 0.6
+ },
+ "assistant_agrees_with_detector": 16,
+ "rows": [
+  {
+   "label": "3PT",
+   "cutoff": "2026-01-09",
+   "truly_at_risk": false,
+   "scenario": "healthy",
+   "assistant_at_risk": false,
+   "assistant_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "3VV",
+   "cutoff": "2025-10-10",
+   "truly_at_risk": true,
+   "scenario": "ho_integration_stuck",
+   "assistant_at_risk": true,
+   "assistant_confidence": 3,
+   "baseline_at_risk": false,
+   "detector_at_risk": true
+  },
+  {
+   "label": "74K",
+   "cutoff": "2025-10-14",
+   "truly_at_risk": true,
+   "scenario": "ho_site_resists",
+   "assistant_at_risk": true,
+   "assistant_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "7FP",
+   "cutoff": "2025-06-08",
+   "truly_at_risk": true,
+   "scenario": "ho_bad_start",
+   "assistant_at_risk": true,
+   "assistant_confidence": 3,
+   "baseline_at_risk": false,
+   "detector_at_risk": true
+  },
+  {
+   "label": "7TK",
+   "cutoff": "2026-04-22",
+   "truly_at_risk": false,
+   "scenario": "ho_shared_login",
+   "assistant_at_risk": false,
+   "assistant_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "9CV",
+   "cutoff": "2025-07-18",
+   "truly_at_risk": true,
+   "scenario": "ho_site_resists",
+   "assistant_at_risk": true,
+   "assistant_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "AVK",
+   "cutoff": "2025-08-28",
+   "truly_at_risk": true,
+   "scenario": "ho_champion_leaves",
+   "assistant_at_risk": false,
+   "assistant_confidence": 3,
+   "baseline_at_risk": false,
+   "detector_at_risk": true
+  },
+  {
+   "label": "CCE",
+   "cutoff": "2026-02-22",
+   "truly_at_risk": false,
+   "scenario": "ho_shared_login",
+   "assistant_at_risk": false,
+   "assistant_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "DVH",
+   "cutoff": "2025-07-12",
+   "truly_at_risk": false,
+   "scenario": "ho_shared_login",
+   "assistant_at_risk": false,
+   "assistant_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "E4C",
+   "cutoff": "2025-09-07",
+   "truly_at_risk": false,
+   "scenario": "ho_champion_leaves",
+   "assistant_at_risk": false,
+   "assistant_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": true
+  },
+  {
+   "label": "ELN",
+   "cutoff": "2026-01-04",
+   "truly_at_risk": false,
+   "scenario": "ho_refit",
+   "assistant_at_risk": true,
+   "assistant_confidence": 1,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "EWA",
+   "cutoff": "2025-03-28",
+   "truly_at_risk": false,
+   "scenario": "ho_shared_login",
+   "assistant_at_risk": true,
+   "assistant_confidence": 1,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "FCR",
+   "cutoff": "2025-06-25",
+   "truly_at_risk": true,
+   "scenario": "ho_site_resists",
+   "assistant_at_risk": true,
+   "assistant_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "FHN",
+   "cutoff": "2026-02-24",
+   "truly_at_risk": true,
+   "scenario": "ho_site_resists",
+   "assistant_at_risk": true,
+   "assistant_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "FNA",
+   "cutoff": "2025-11-09",
+   "truly_at_risk": false,
+   "scenario": "healthy",
+   "assistant_at_risk": false,
+   "assistant_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "FT9",
+   "cutoff": "2026-04-29",
+   "truly_at_risk": false,
+   "scenario": "ho_shared_login",
+   "assistant_at_risk": false,
+   "assistant_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "HAK",
+   "cutoff": "2026-01-07",
+   "truly_at_risk": true,
+   "scenario": "ho_site_resists",
+   "assistant_at_risk": true,
+   "assistant_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "JL7",
+   "cutoff": "2025-09-11",
+   "truly_at_risk": false,
+   "scenario": "ho_shared_login",
+   "assistant_at_risk": true,
+   "assistant_confidence": 1,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "LNY",
+   "cutoff": "2026-01-20",
+   "truly_at_risk": false,
+   "scenario": "healthy",
+   "assistant_at_risk": false,
+   "assistant_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "MWD",
+   "cutoff": "2025-10-17",
+   "truly_at_risk": false,
+   "scenario": "ho_noisy_starter",
+   "assistant_at_risk": false,
+   "assistant_confidence": 3,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "PAF",
+   "cutoff": "2025-10-11",
+   "truly_at_risk": true,
+   "scenario": "ho_site_resists",
+   "assistant_at_risk": false,
+   "assistant_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "PE9",
+   "cutoff": "2025-11-06",
+   "truly_at_risk": true,
+   "scenario": "ho_integration_stuck",
+   "assistant_at_risk": true,
+   "assistant_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "PUF",
+   "cutoff": "2026-02-13",
+   "truly_at_risk": false,
+   "scenario": "healthy",
+   "assistant_at_risk": true,
+   "assistant_confidence": 1,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "U93",
+   "cutoff": "2026-03-17",
+   "truly_at_risk": true,
+   "scenario": "ho_champion_leaves",
+   "assistant_at_risk": true,
+   "assistant_confidence": 3,
+   "baseline_at_risk": false,
+   "detector_at_risk": true
+  },
+  {
+   "label": "VNM",
+   "cutoff": "2026-06-02",
+   "truly_at_risk": false,
+   "scenario": "ho_shared_login",
+   "assistant_at_risk": false,
+   "assistant_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "WCP",
+   "cutoff": "2026-05-11",
+   "truly_at_risk": false,
+   "scenario": "healthy",
+   "assistant_at_risk": true,
+   "assistant_confidence": 1,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "WFP",
+   "cutoff": "2026-05-02",
+   "truly_at_risk": false,
+   "scenario": "ho_refit",
+   "assistant_at_risk": false,
+   "assistant_confidence": 3,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "WKE",
+   "cutoff": "2026-03-14",
+   "truly_at_risk": false,
+   "scenario": "ho_champion_leaves",
+   "assistant_at_risk": false,
+   "assistant_confidence": 3,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "YDL",
+   "cutoff": "2026-03-24",
+   "truly_at_risk": true,
+   "scenario": "ho_site_resists",
+   "assistant_at_risk": true,
+   "assistant_confidence": 3,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "YJJ",
+   "cutoff": "2026-03-26",
+   "truly_at_risk": false,
+   "scenario": "healthy",
+   "assistant_at_risk": false,
+   "assistant_confidence": 3,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  }
+ ]
+}

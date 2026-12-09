@@ -200,3 +200,39 @@ results; r19 reverts r18, and r21 reshapes r20.
 
 **`detector-v1` is run r21.** `config.yaml` names it as the frozen run. The git tag
 `detector-v1` goes on the merge commit in `main`, before any held-out data exists.
+
+## Phase 4: held-out evaluation
+
+**The owner wrote the eight held-out stories; Claude chose the numbers.** The stories use
+rough words ("a few weeks", "common"). Claude's reading, with every number it chose, is in
+`heldout/READING.md`, written and committed before any held-out data was generated.
+
+**Real-world context was used in general terms only.** The owner reviewed the first
+reading against what he has seen of real rollouts. Claude revised three readings from that
+context (Stories 1, 2 and 6) and recorded each change. The brief forbids anything from a
+real employer or customer, so no real names, records, definitions or figures went into
+the repo: the numbers are Claude's, rounded and invented. Claude built the detector, so it
+changed the readings only where the context pointed, not towards what the detector would
+catch.
+
+**The held-out test was run once, then rerun twice to add explanations.** After the first
+run Claude added a "why missed" summary to the results file and the held-out step to
+`make reproduce`. Each rerun gave the same headline figures; the generator, detector and
+settings did not change between runs. Nothing was tuned on the held-out results.
+
+**The held-out result is a fail on H1 and H2, and stays reported as such.** Fixes for the
+gaps it found (the 56-day wait on the ordering rule, small sites that stop dead, the group
+billing rule) belong to a later detector version, judged on fresh held-out seeds.
+
+**Blind-marking cut-offs moved after the trial.** The trial showed that a cut-off placed
+before a stall could leave nothing to see, so such sites measured luck rather than
+judgement. With the owner's approval the main pack's cut-offs now fall after the stall
+date (7 to 28 days) or during the false-alarm event, and the main pack was redrawn from
+sites nobody had seen. The scoring rules are unchanged. Details in `heldout/MARKING.md`.
+
+**Main-pack marks are filed as an assistant marker.** The owner used an AI assistant to mark the main pack from screenshots, reviewing each
+call and changing the ones he disagreed with. He said so when asked, before seeing any
+main result, and chose to keep the marks and report them as an assistant marker rather
+than re-mark. The marks file is kept byte-for-byte; the score is filed under `assistant`,
+and the write-ups say the main result is not the owner's own judgement. The trial stays
+the owner's.

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind marking: site timelines</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a66; --line: #e3e0d8;
+    --orders: #3d6fb6; --expected: #1d1d1b; --market: #b0892f; --login: #2f7d5b;
+    --low: #9aa3ad; --medium: #d08a2e; --high: #c0392b; --accent: #1d1d1b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: var(--bg); color: var(--ink); }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 24px;
+           border-bottom: 1px solid var(--line); background: var(--panel);
+           position: sticky; top: 0; z-index: 2; }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  header .progress { color: var(--muted); }
+  header .spacer { flex: 1; }
+  button { font: inherit; border: 1px solid var(--line); background: var(--panel);
+           border-radius: 6px; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+  button:hover { border-color: var(--muted); }
+  button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:disabled { opacity: .4; cursor: default; }
+  main { max-width: 1080px; margin: 0 auto; padding: 20px 24px 120px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 16px; }
+  .facts div span { color: var(--muted); }
+  .label { font-size: 22px; font-weight: 650; letter-spacing: .04em; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+            padding: 14px 16px; margin-bottom: 14px; }
+  section h2 { font-size: 13px; margin: 0 0 8px; font-weight: 600; }
+  section p.note { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-size: 11px; fill: var(--muted); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  .sev { display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+         margin-right: 6px; vertical-align: middle; }
+  .legend { display: flex; gap: 16px; color: var(--muted); font-size: 12px; margin-top: 6px; }
+  .legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle;
+              margin-right: 5px; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--panel);
+           border-top: 1px solid var(--line); padding: 12px 24px; }
+  footer .row { max-width: 1080px; margin: 0 auto; display: flex; gap: 10px;
+                align-items: center; flex-wrap: wrap; }
+  footer .grp { display: flex; gap: 6px; align-items: center; }
+  footer .grp span { color: var(--muted); margin-right: 2px; }
+  footer input { font: inherit; flex: 1; min-width: 200px; padding: 6px 8px;
+                 border: 1px solid var(--line); border-radius: 6px; }
+  .intro { max-width: 720px; }
+  .intro li { margin-bottom: 4px; }
+  .done { color: var(--login); }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Blind marking</h1>
+  <span class="progress" id="progress"></span>
+  <span class="spacer"></span>
+  <button id="prev">← Previous</button>
+  <button id="next">Next →</button>
+  <button id="export">Export marks</button>
+</header>
+<main id="main"></main>
+<footer id="footer" hidden>
+  <div class="row">
+    <div class="grp"><span>Mark</span>
+      <button data-risk="true">At risk</button>
+      <button data-risk="false">Not at risk</button>
+    </div>
+    <div class="grp"><span>Confidence</span>
+      <button data-conf="1">1 guess</button>
+      <button data-conf="2">2 fairly sure</button>
+      <button data-conf="3">3 sure</button>
+    </div>
+    <input id="note" placeholder="Optional note: what made you decide">
+  </div>
+</footer>
+<script>
+const PACK = {"pack":"main","timelines":[{"label":"3PT","size_band":"L","expected_weekly_orders":26,"planned_go_live":"2025-09-25","window_start":"2025-08-11","cutoff":"2026-01-09","last_week_days":5,"milestones":[{"name":"contract_signed","date":"2025-08-14"},{"name":"account_setup","date":"2025-08-18"},{"name":"users_invited","date":"2025-08-21"},{"name":"training_completed","date":"2025-08-29"},{"name":"integration_connected","date":"2025-09-06"},{"name":"go_live","date":"2025-09-12"}],"orders_by_week":[0,0,0,0,0,11,12,17,16,29,28,31,32,31,24,24,24,17,29,8,10,16],"users":[{"role":"admin","invited":"2025-08-21","login_days":[0,0,0,2,2,6,5,6,4,5,6,3,5,6,6,4,4,6,5,3,2,5]},{"role":"staff","invited":"2025-08-21","login_days":[0,0,0,1,0,0,4,3,2,2,3,2,0,0,1,2,2,2,4,1,1,2]},{"role":"staff","invited":"2025-08-21","login_days":[0,0,0,4,0,3,3,1,2,1,2,2,2,2,2,4,2,3,2,3,1,3]},{"role":"staff","invited":"2025-08-21","login_days":[0,0,0,2,2,4,4,3,3,4,3,4,4,6,3,4,4,3,2,3,3,3]},{"role":"staff","invited":"2025-08-21","login_days":[0,0,2,1,0,1,2,3,3,2,2,2,2,1,1,2,2,2,2,2,0,2]},{"role":"staff","invited":"2025-08-21","login_days":[0,0,0,0,2,1,3,3,2,3,4,3,4,2,3,5,4,3,0,0,1,0]},{"role":"staff","invited":"2025-08-21","login_days":[0,0,0,1,2,3,3,3,1,2,5,3,1,2,1,2,3,2,5,1,2,2]},{"role":"staff","invited":"2025-08-21","login_days":[0,0,0,0,0,3,2,5,4,6,1,2,1,2,3,2,1,2,3,2,3,2]},{"role":"staff","invited":"2025-08-21","login_days":[0,0,0,0,0,4,3,3,1,2,2,3,4,3,4,3,3,1,3,1,3,3]}],"tickets":[{"opened":"2025-09-19","closed":"2025-09-23","category":"how_to","severity":"low"},{"opened":"2025-10-03","closed":"2025-10-09","category":"integration","severity":"medium"},{"opened":"2025-10-31","closed":"2025-11-05","category":"bug","severity":"medium"},{"opened":"2025-12-18","closed":"2025-12-20","category":"how_to","severity":"low"},{"opened":"2025-12-25","closed":"2025-12-29","category":"billing","severity":"low"}],"group":{"sister_sites":72,"sister_sites_live":57,"sister_median_orders_vs_expected_28d":0.67,"sister_billing_tickets_14d":6,"sister_sites_with_billing_tickets_14d":5},"market_orders_vs_expected_by_week":[0.73,0.75,0.7,0.93,0.78,1.05,1.0,1.0,1.0,1.0,1.0,0.92,1.0,0.91,0.91,0.98,0.9,0.91,0.92,0.4,0.48,null]},{"label":"3VV","size_band":"S","expected_weekly_orders":4,"planned_go_live":"2025-09-28","window_start":"2025-08-25","cutoff":"2025-10-10","last_week_days":5,"milestones":[{"name":"contract_signed","date":"2025-08-29"},{"name":"account_setup","date":"2025-09-06"},{"name":"users_invited","date":"2025-09-12"}],"orders_by_week":[0,0,0,0,0,0,0],"users":[{"role":"admin","invited":"2025-09-12","login_days":[0,0,1,1,0,0,0]},{"role":"staff","invited":"2025-09-12","login_days":[0,0,0,0,1,0,0]},{"role":"staff","invited":"2025-09-12","login_days":[0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-09-12","login_days":[0,0,0,0,0,0,0]}],"tickets":[{"opened":"2025-09-17","closed":null,"category":"integration","severity":"medium"},{"opened":"2025-09-26","closed":"2025-10-10","category":"how_to","severity":"high"}],"group":{"sister_sites":2,"sister_sites_live":0,"sister_median_orders_vs_expected_28d":null,"sister_billing_tickets_14d":0,"sister_sites_with_billing_tickets_14d":0},"market_orders_vs_expected_by_week":[0.7,0.93,0.78,1.05,1.0,1.0,null]},{"label":"74K","size_band":"S","expected_weekly_orders":4,"planned_go_live":"2025-09-10","window_start":"2025-08-11","cutoff":"2025-10-14","last_week_days":2,"milestones":[{"name":"contract_signed","date":"2025-08-11"},{"name":"account_setup","date":"2025-08-18"},{"name":"users_invited","date":"2025-08-22"},{"name":"training_completed","date":"2025-08-30"},{"name":"integration_connected","date":"2025-09-09"},{"name":"go_live","date":"2025-09-11"}],"orders_by_week":[0,0,0,0,0,1,2,3,1,0],"users":[{"role":"admin","invited":"2025-08-22","login_days":[0,0,1,1,2,6,4,6,6,2]},{"role":"staff","invited":"2025-08-22","login_days":[0,0,0,0,2,2,3,1,5,1]},{"role":"staff","invited":"2025-08-22","login_days":[0,0,0,1,0,1,1,1,2,1]},{"role":"staff","invited":"2025-08-30","login_days":[0,0,0,0,3,2,5,3,2,0]},{"role":"staff","invited":"2025-08-31","login_days":[0,0,0,0,0,3,3,3,3,1]}],"tickets":[{"opened":"2025-09-10","closed":"2025-09-15","category":"how_to","severity":"low"}],"group":{"sister_sites":7,"sister_sites_live":6,"sister_median_orders_vs_expected_28d":0.97,"sister_billing_tickets_14d":1,"sister_sites_with_billing_tickets_14d":1},"market_orders_vs_expected_by_week":[0.7,0.6,0.67,0.92,0.9,1.0,0.89,1.0,1.0,null]},{"label":"7FP","size_band":"M","expected_weekly_orders":10,"planned_go_live":"2025-05-31","window_start":"2025-04-21","cutoff":"2025-06-08","last_week_days":7,"milestones":[{"name":"contract_signed","date":"2025-04-26"},{"name":"account_setup","date":"2025-05-01"},{"name":"users_invited","date":"2025-05-07"},{"name":"training_completed","date":"2025-05-14"},{"name":"integration_connected","date":"2025-05-20"},{"name":"go_live","date":"2025-05-23"}],"orders_by_week":[0,0,0,0,0,3,0],"users":[{"role":"admin","invited":"2025-05-07","login_days":[0,0,0,3,2,5,2]},{"role":"staff","invited":"2025-05-07","login_days":[0,0,0,2,0,3,1]},{"role":"staff","invited":"2025-05-07","login_days":[0,0,0,0,0,2,1]},{"role":"staff","invited":"2025-05-07","login_days":[0,0,0,2,4,4,3]},{"role":"staff","invited":"2025-05-07","login_days":[0,0,0,0,2,4,0]},{"role":"staff","invited":"2025-05-07","login_days":[0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-05-07","login_days":[0,0,0,1,2,2,3]},{"role":"staff","invited":"2025-05-07","login_days":[0,0,0,2,2,5,5]},{"role":"staff","invited":"2025-05-15","login_days":[0,0,0,0,2,3,3]}],"tickets":[{"opened":"2025-05-24","closed":null,"category":"bug","severity":"high"},{"opened":"2025-05-27","closed":"2025-06-06","category":"bug","severity":"high"},{"opened":"2025-05-28","closed":"2025-06-04","category":"bug","severity":"high"}],"group":{"sister_sites":85,"sister_sites_live":1,"sister_median_orders_vs_expected_28d":1.14,"sister_billing_tickets_14d":1,"sister_sites_with_billing_tickets_14d":1},"market_orders_vs_expected_by_week":[1.44,1.11,0.89,0.94,1.0,1.28,1.22]},{"label":"7TK","size_band":"S","expected_weekly_orders":4,"planned_go_live":"2026-03-09","window_start":"2026-02-02","cutoff":"2026-04-22","last_week_days":3,"milestones":[{"name":"contract_signed","date":"2026-02-07"},{"name":"account_setup","date":"2026-02-14"},{"name":"users_invited","date":"2026-02-20"},{"name":"training_completed","date":"2026-03-04"},{"name":"integration_connected","date":"2026-03-08"},{"name":"go_live","date":"2026-03-13"}],"orders_by_week":[0,0,0,0,0,0,2,7,4,1,4,1],"users":[{"role":"admin","invited":"2026-02-20","login_days":[0,0,0,0,0,4,6,6,4,5,6,3]},{"role":"staff","invited":"2026-02-20","login_days":[0,0,0,0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2026-02-20","login_days":[0,0,0,0,0,0,0,0,0,0,0,0]}],"tickets":[{"opened":"2026-03-12","closed":"2026-03-16","category":"how_to","severity":"medium"}],"group":{"sister_sites":8,"sister_sites_live":8,"sister_median_orders_vs_expected_28d":0.9,"sister_billing_tickets_14d":0,"sister_sites_with_billing_tickets_14d":0},"market_orders_vs_expected_by_week":[1.0,0.92,1.0,1.0,0.92,0.94,1.0,1.0,1.0,0.83,0.81,null]},{"label":"9CV","size_band":"M","expected_weekly_orders":12,"planned_go_live":"2025-06-11","window_start":"2025-05-05","cutoff":"2025-07-18","last_week_days":5,"milestones":[{"name":"contract_signed","date":"2025-05-07"},{"name":"account_setup","date":"2025-05-12"},{"name":"users_invited","date":"2025-05-14"},{"name":"training_completed","date":"2025-05-23"},{"name":"integration_connected","date":"2025-05-30"},{"name":"go_live","date":"2025-06-02"}],"orders_by_week":[0,0,0,0,0,7,5,9,3,4,4],"users":[{"role":"admin","invited":"2025-05-14","login_days":[0,0,1,1,5,5,4,5,5,5,5]},{"role":"staff","invited":"2025-05-14","login_days":[0,0,0,0,2,2,3,4,2,3,2]},{"role":"staff","invited":"2025-05-14","login_days":[0,0,0,0,2,1,0,3,1,0,0]},{"role":"staff","invited":"2025-06-12","login_days":[0,0,0,0,0,1,3,4,3,4,3]},{"role":"staff","invited":"2025-07-05","login_days":[0,0,0,0,0,0,0,0,0,2,1]}],"tickets":[],"group":{"sister_sites":83,"sister_sites_live":7,"sister_median_orders_vs_expected_28d":0.8,"sister_billing_tickets_14d":3,"sister_sites_with_billing_tickets_14d":2},"market_orders_vs_expected_by_week":[0.89,0.94,1.0,1.28,1.22,0.78,1.22,1.0,1.0,0.96,null]},{"label":"AVK","size_band":"S","expected_weekly_orders":4,"planned_go_live":"2025-05-18","window_start":"2025-04-14","cutoff":"2025-08-28","last_week_days":4,"milestones":[{"name":"contract_signed","date":"2025-04-18"},{"name":"account_setup","date":"2025-04-25"},{"name":"users_invited","date":"2025-05-01"},{"name":"training_completed","date":"2025-05-13"},{"name":"integration_connected","date":"2025-05-17"},{"name":"go_live","date":"2025-05-19"}],"orders_by_week":[0,0,0,0,0,1,3,1,1,1,4,7,4,1,2,1,4,0,1,0],"users":[{"role":"admin","invited":"2025-05-01","login_days":[0,0,0,0,1,6,5,5,3,5,5,5,6,3,5,4,0,0,0,0]},{"role":"staff","invited":"2025-06-26","login_days":[0,0,0,0,0,0,0,0,0,0,0,1,2,0,2,2,2,3,0,1]},{"role":"staff","invited":"2025-06-27","login_days":[0,0,0,0,0,0,0,0,0,0,0,0,1,3,1,2,4,2,1,0]}],"tickets":[{"opened":"2025-06-10","closed":"2025-06-12","category":"bug","severity":"low"},{"opened":"2025-08-14","closed":"2025-08-17","category":"how_to","severity":"medium"}],"group":{"sister_sites":7,"sister_sites_live":7,"sister_median_orders_vs_expected_28d":0.93,"sister_billing_tickets_14d":0,"sister_sites_with_billing_tickets_14d":0},"market_orders_vs_expected_by_week":[0.61,0.95,1.24,0.77,1.0,1.0,1.0,0.95,0.82,1.0,1.0,0.98,1.0,0.91,1.0,1.0,0.7,0.65,0.75,null]},{"label":"CCE","size_band":"S","expected_weekly_orders":5,"planned_go_live":"2026-01-25","window_start":"2025-12-22","cutoff":"2026-02-22","last_week_days":7,"milestones":[{"name":"contract_signed","date":"2025-12-26"},{"name":"account_setup","date":"2026-01-01"},{"name":"users_invited","date":"2026-01-05"},{"name":"training_completed","date":"2026-01-15"},{"name":"integration_connected","date":"2026-01-28"},{"name":"go_live","date":"2026-02-02"}],"orders_by_week":[0,0,0,0,0,0,3,3,4],"users":[{"role":"admin","invited":"2026-01-05","login_days":[0,0,0,0,2,1,6,6,6]},{"role":"staff","invited":"2026-01-05","login_days":[0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2026-01-05","login_days":[0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2026-01-05","login_days":[0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2026-01-05","login_days":[0,0,0,0,0,0,0,0,0]}],"tickets":[{"opened":"2026-02-02","closed":"2026-02-03","category":"how_to","severity":"low"},{"opened":"2026-02-05","closed":"2026-02-11","category":"how_to","severity":"high"}],"group":{"sister_sites":13,"sister_sites_live":4,"sister_median_orders_vs_expected_28d":0.86,"sister_billing_tickets_14d":2,"sister_sites_with_billing_tickets_14d":2},"market_orders_vs_expected_by_week":[0.39,0.5,1.0,0.94,1.0,0.96,0.94,1.0,1.0]},{"label":"DVH","size_band":"S","expected_weekly_orders":4,"planned_go_live":"2025-06-07","window_start":"2025-05-05","cutoff":"2025-07-12","last_week_days":6,"milestones":[{"name":"contract_signed","date":"2025-05-08"},{"name":"account_setup","date":"2025-05-15"},{"name":"users_invited","date":"2025-05-18"},{"name":"training_completed","date":"2025-05-25"},{"name":"integration_connected","date":"2025-05-30"},{"name":"go_live","date":"2025-06-01"}],"orders_by_week":[0,0,0,0,1,1,0,1,2,3],"users":[{"role":"admin","invited":"2025-05-18","login_days":[0,0,0,2,4,5,5,5,5,5]},{"role":"staff","invited":"2025-05-18","login_days":[0,0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-05-18","login_days":[0,0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-05-18","login_days":[0,0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-05-18","login_days":[0,0,0,0,0,0,0,0,0,0]}],"tickets":[],"group":{"sister_sites":13,"sister_sites_live":3,"sister_median_orders_vs_expected_28d":0.62,"sister_billing_tickets_14d":0,"sister_sites_with_billing_tickets_14d":0},"market_orders_vs_expected_by_week":[1.12,0.59,1.11,1.0,1.0,0.89,0.81,0.79,0.94,null]},{"label":"E4C","size_band":"S","expected_weekly_orders":4,"planned_go_live":"2025-04-07","window_start":"2025-03-03","cutoff":"2025-09-07","last_week_days":7,"milestones":[{"name":"contract_signed","date":"2025-03-08"},{"name":"account_setup","date":"2025-03-12"},{"name":"users_invited","date":"2025-03-17"},{"name":"training_completed","date":"2025-03-28"},{"name":"integration_connected","date":"2025-04-01"},{"name":"go_live","date":"2025-04-05"}],"orders_by_week":[0,0,0,0,0,2,1,4,5,2,4,4,4,0,2,0,4,3,6,3,8,2,2,8,1,4,2],"users":[{"role":"admin","invited":"2025-03-17","login_days":[0,0,0,2,2,6,4,5,6,3,6,4,6,4,4,4,6,6,5,5,5,4,6,6,1,0,0]},{"role":"staff","invited":"2025-03-17","login_days":[0,0,0,0,0,1,0,0,0,1,0,1,1,2,2,1,2,0,2,1,0,2,1,1,2,4,5]},{"role":"staff","invited":"2025-03-17","login_days":[0,0,0,0,0,0,1,0,1,4,0,0,3,1,1,0,0,1,1,2,1,3,1,2,1,0,1]},{"role":"staff","invited":"2025-04-08","login_days":[0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,1,2,1,1,2]}],"tickets":[{"opened":"2025-07-14","closed":"2025-07-16","category":"integration","severity":"medium"},{"opened":"2025-08-27","closed":"2025-09-02","category":"billing","severity":"medium"}],"group":{"sister_sites":9,"sister_sites_live":9,"sister_median_orders_vs_expected_28d":0.75,"sister_billing_tickets_14d":3,"sister_sites_with_billing_tickets_14d":2},"market_orders_vs_expected_by_week":[null,0.45,1.27,1.73,0.82,0.64,0.61,0.95,1.24,0.77,1.0,1.0,1.0,0.95,0.82,1.0,1.0,0.98,1.0,0.91,1.0,1.0,0.7,0.65,0.75,0.74,1.0]},{"label":"ELN","size_band":"M","expected_weekly_orders":9,"planned_go_live":"2025-10-15","window_start":"2025-09-08","cutoff":"2026-01-04","last_week_days":7,"milestones":[{"name":"contract_signed","date":"2025-09-10"},{"name":"account_setup","date":"2025-09-13"},{"name":"users_invited","date":"2025-09-15"},{"name":"training_completed","date":"2025-09-27"},{"name":"integration_connected","date":"2025-10-03"},{"name":"go_live","date":"2025-10-05"}],"orders_by_week":[0,0,0,0,3,3,5,7,8,4,9,2,9,8,2,2,3],"users":[{"role":"admin","invited":"2025-09-15","login_days":[0,0,2,2,6,6,7,5,5,5,4,5,5,5,0,2,3]},{"role":"staff","invited":"2025-09-15","login_days":[0,0,0,0,1,1,1,1,1,2,0,1,2,2,0,0,2]},{"role":"staff","invited":"2025-09-15","login_days":[0,0,0,3,3,3,2,4,1,1,1,5,0,3,0,3,1]},{"role":"staff","invited":"2025-09-27","login_days":[0,0,0,0,2,1,0,1,3,1,1,3,0,2,1,1,3]},{"role":"staff","invited":"2025-10-23","login_days":[0,0,0,0,0,0,0,0,3,0,2,1,2,1,1,0,2]},{"role":"staff","invited":"2025-11-12","login_days":[0,0,0,0,0,0,0,0,0,1,3,1,2,1,1,0,1]}],"tickets":[{"opened":"2025-09-15","closed":"2025-09-16","category":"bug","severity":"low"},{"opened":"2025-09-29","closed":"2025-10-02","category":"integration","severity":"low"},{"opened":"2025-10-17","closed":"2025-10-26","category":"billing","severity":"medium"},{"opened":"2025-10-21","closed":"2025-10-22","category":"integration","severity":"low"},{"opened":"2025-10-22","closed":"2025-10-25","category":"how_to","severity":"high"}],"group":{"sister_sites":63,"sister_sites_live":63,"sister_median_orders_vs_expected_28d":0.72,"sister_billing_tickets_14d":9,"sister_sites_with_billing_tickets_14d":9},"market_orders_vs_expected_by_week":[0.9,1.0,0.89,1.0,1.0,0.88,1.0,0.98,0.98,1.0,1.0,0.96,0.92,0.91,0.96,0.46,0.5]},{"label":"EWA","size_band":"S","expected_weekly_orders":5,"planned_go_live":"2025-03-14","window_start":"2025-02-10","cutoff":"2025-03-28","last_week_days":5,"milestones":[{"name":"contract_signed","date":"2025-02-12"},{"name":"account_setup","date":"2025-02-20"},{"name":"users_invited","date":"2025-02-22"},{"name":"integration_connected","date":"2025-03-12"},{"name":"go_live","date":"2025-03-15"}],"orders_by_week":[0,0,0,0,0,1,1],"users":[{"role":"admin","invited":"2025-02-22","login_days":[0,0,0,1,1,6,5]},{"role":"staff","invited":"2025-02-22","login_days":[0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-02-22","login_days":[0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-02-22","login_days":[0,0,0,0,0,0,0]}],"tickets":[],"group":{"sister_sites":0,"sister_sites_live":0,"sister_median_orders_vs_expected_28d":null,"sister_billing_tickets_14d":0,"sister_sites_with_billing_tickets_14d":0},"market_orders_vs_expected_by_week":[null,null,null,null,0.86,0.77,null]},{"label":"FCR","size_band":"L","expected_weekly_orders":25,"planned_go_live":"2025-06-07","window_start":"2025-04-21","cutoff":"2025-06-25","last_week_days":3,"milestones":[{"name":"contract_signed","date":"2025-04-26"},{"name":"users_invited","date":"2025-05-08"},{"name":"training_completed","date":"2025-05-17"},{"name":"integration_connected","date":"2025-05-27"},{"name":"go_live","date":"2025-05-31"}],"orders_by_week":[0,0,0,0,0,0,1,7,8,4],"users":[{"role":"admin","invited":"2025-05-08","login_days":[0,0,0,0,1,2,4,6,5,2]},{"role":"staff","invited":"2025-05-08","login_days":[0,0,0,0,1,0,3,2,1,3]},{"role":"staff","invited":"2025-05-08","login_days":[0,0,0,0,0,1,3,2,1,2]},{"role":"staff","invited":"2025-05-08","login_days":[0,0,0,0,0,0,3,2,1,0]},{"role":"staff","invited":"2025-05-08","login_days":[0,0,0,1,0,0,1,4,2,0]},{"role":"staff","invited":"2025-05-08","login_days":[0,0,0,1,0,3,4,1,1,2]},{"role":"staff","invited":"2025-05-08","login_days":[0,0,0,1,1,1,1,2,3,1]},{"role":"staff","invited":"2025-05-08","login_days":[0,0,0,0,1,1,1,5,2,2]},{"role":"staff","invited":"2025-05-08","login_days":[0,0,0,2,1,0,1,2,1,0]},{"role":"staff","invited":"2025-05-08","login_days":[0,0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-05-29","login_days":[0,0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-05-29","login_days":[0,0,0,0,0,0,2,1,2,0]},{"role":"staff","invited":"2025-06-23","login_days":[0,0,0,0,0,0,0,0,0,0]}],"tickets":[{"opened":"2025-06-03","closed":"2025-06-09","category":"bug","severity":"medium"},{"opened":"2025-06-05","closed":"2025-06-09","category":"integration","severity":"low"},{"opened":"2025-06-13","closed":null,"category":"billing","severity":"high"}],"group":{"sister_sites":90,"sister_sites_live":1,"sister_median_orders_vs_expected_28d":1.0,"sister_billing_tickets_14d":3,"sister_sites_with_billing_tickets_14d":3},"market_orders_vs_expected_by_week":[0.95,1.24,0.77,1.0,1.0,1.0,0.95,0.82,1.0,null]},{"label":"FHN","size_band":"M","expected_weekly_orders":11,"planned_go_live":"2026-02-10","window_start":"2026-01-05","cutoff":"2026-02-24","last_week_days":2,"milestones":[{"name":"contract_signed","date":"2026-01-06"},{"name":"account_setup","date":"2026-01-10"},{"name":"users_invited","date":"2026-01-15"},{"name":"training_completed","date":"2026-01-20"},{"name":"integration_connected","date":"2026-01-29"},{"name":"go_live","date":"2026-02-04"}],"orders_by_week":[0,0,0,0,0,2,2,0],"users":[{"role":"admin","invited":"2026-01-15","login_days":[0,0,1,1,5,4,6,2]},{"role":"staff","invited":"2026-01-15","login_days":[0,0,1,1,2,2,3,1]},{"role":"staff","invited":"2026-01-15","login_days":[0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2026-01-15","login_days":[0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2026-01-15","login_days":[0,0,2,0,1,1,1,0]},{"role":"staff","invited":"2026-01-15","login_days":[0,0,0,1,0,1,2,0]},{"role":"staff","invited":"2026-01-15","login_days":[0,0,0,0,2,2,3,1]},{"role":"staff","invited":"2026-01-15","login_days":[0,0,0,0,2,2,1,2]}],"tickets":[{"opened":"2026-02-23","closed":null,"category":"integration","severity":"medium"}],"group":{"sister_sites":79,"sister_sites_live":58,"sister_median_orders_vs_expected_28d":0.94,"sister_billing_tickets_14d":3,"sister_sites_with_billing_tickets_14d":3},"market_orders_vs_expected_by_week":[0.95,1.0,1.0,0.96,1.0,0.92,1.0,null]},{"label":"FNA","size_band":"M","expected_weekly_orders":9,"planned_go_live":"2025-10-16","window_start":"2025-09-08","cutoff":"2025-11-09","last_week_days":7,"milestones":[{"name":"contract_signed","date":"2025-09-11"},{"name":"account_setup","date":"2025-09-18"},{"name":"users_invited","date":"2025-09-21"},{"name":"training_completed","date":"2025-09-28"},{"name":"integration_connected","date":"2025-10-03"},{"name":"go_live","date":"2025-10-06"}],"orders_by_week":[0,0,0,0,3,6,7,5,6],"users":[{"role":"admin","invited":"2025-09-21","login_days":[0,0,1,2,5,4,5,4,6]},{"role":"staff","invited":"2025-09-21","login_days":[0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-09-21","login_days":[0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-09-21","login_days":[0,0,0,1,3,4,3,3,4]},{"role":"staff","invited":"2025-10-05","login_days":[0,0,0,0,2,2,3,2,2]},{"role":"staff","invited":"2025-10-09","login_days":[0,0,0,0,2,3,2,2,1]},{"role":"staff","invited":"2025-10-12","login_days":[0,0,0,0,0,1,2,2,5]},{"role":"staff","invited":"2025-10-25","login_days":[0,0,0,0,0,0,0,2,2]}],"tickets":[{"opened":"2025-10-14","closed":"2025-10-20","category":"bug","severity":"high"},{"opened":"2025-10-21","closed":"2025-10-22","category":"how_to","severity":"low"}],"group":{"sister_sites":79,"sister_sites_live":17,"sister_median_orders_vs_expected_28d":0.9,"sister_billing_tickets_14d":4,"sister_sites_with_billing_tickets_14d":4},"market_orders_vs_expected_by_week":[1.0,0.98,0.96,1.0,0.93,0.93,0.98,0.98,1.0]},{"label":"FT9","size_band":"S","expected_weekly_orders":3,"planned_go_live":"2025-12-24","window_start":"2025-11-24","cutoff":"2026-04-29","last_week_days":3,"milestones":[{"name":"contract_signed","date":"2025-11-24"},{"name":"account_setup","date":"2025-11-28"},{"name":"users_invited","date":"2025-12-03"},{"name":"training_completed","date":"2025-12-08"},{"name":"integration_connected","date":"2025-12-20"}],"orders_by_week":[0,0,0,0,0,0,4,4,4,5,5,4,4,4,5,2,0,6,2,2,3,3,0],"users":[{"role":"admin","invited":"2025-12-03","login_days":[0,1,3,2,3,3,5,6,6,6,6,5,5,6,6,5,4,5,5,6,6,4,3]},{"role":"staff","invited":"2025-12-03","login_days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-12-03","login_days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-12-03","login_days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2026-01-28","login_days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}],"tickets":[{"opened":"2025-12-04","closed":"2025-12-06","category":"how_to","severity":"low"},{"opened":"2026-02-23","closed":"2026-02-24","category":"how_to","severity":"low"}],"group":{"sister_sites":7,"sister_sites_live":7,"sister_median_orders_vs_expected_28d":1.0,"sister_billing_tickets_14d":0,"sister_sites_with_billing_tickets_14d":0},"market_orders_vs_expected_by_week":[0.96,0.92,0.91,0.96,0.46,0.5,0.96,1.0,1.0,0.92,1.0,1.0,0.95,0.91,0.91,1.0,0.94,0.92,0.96,0.83,0.82,0.91,null]},{"label":"HAK","size_band":"M","expected_weekly_orders":11,"planned_go_live":"2025-12-11","window_start":"2025-11-03","cutoff":"2026-01-07","last_week_days":3,"milestones":[{"name":"contract_signed","date":"2025-11-06"},{"name":"account_setup","date":"2025-11-13"},{"name":"users_invited","date":"2025-11-15"},{"name":"training_completed","date":"2025-11-24"},{"name":"integration_connected","date":"2025-12-04"},{"name":"go_live","date":"2025-12-09"}],"orders_by_week":[0,0,0,0,0,4,4,1,1,1],"users":[{"role":"admin","invited":"2025-11-15","login_days":[0,0,1,2,1,5,4,4,5,3]},{"role":"staff","invited":"2025-11-15","login_days":[0,0,0,0,1,2,2,4,1,0]},{"role":"staff","invited":"2025-11-15","login_days":[0,0,0,1,2,3,4,1,2,1]},{"role":"staff","invited":"2025-11-15","login_days":[0,0,0,0,0,1,3,1,2,1]},{"role":"staff","invited":"2025-12-26","login_days":[0,0,0,0,0,0,0,0,0,0]}],"tickets":[{"opened":"2025-12-25","closed":"2025-12-27","category":"integration","severity":"low"},{"opened":"2025-12-30","closed":"2026-01-04","category":"how_to","severity":"low"}],"group":{"sister_sites":69,"sister_sites_live":52,"sister_median_orders_vs_expected_28d":0.73,"sister_billing_tickets_14d":4,"sister_sites_with_billing_tickets_14d":4},"market_orders_vs_expected_by_week":[0.91,0.91,0.9,1.0,0.93,0.92,1.0,0.39,0.5,null]},{"label":"JL7","size_band":"S","expected_weekly_orders":4,"planned_go_live":"2025-08-26","window_start":"2025-07-21","cutoff":"2025-09-11","last_week_days":4,"milestones":[{"name":"contract_signed","date":"2025-07-27"},{"name":"account_setup","date":"2025-08-03"},{"name":"users_invited","date":"2025-08-07"},{"name":"training_completed","date":"2025-08-19"},{"name":"integration_connected","date":"2025-08-25"},{"name":"go_live","date":"2025-08-27"}],"orders_by_week":[0,0,0,0,0,0,0,1],"users":[{"role":"admin","invited":"2025-08-07","login_days":[0,0,0,0,1,4,5,4]},{"role":"staff","invited":"2025-08-07","login_days":[0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-08-07","login_days":[0,0,0,0,0,0,0,0]}],"tickets":[],"group":{"sister_sites":15,"sister_sites_live":7,"sister_median_orders_vs_expected_28d":0.75,"sister_billing_tickets_14d":1,"sister_sites_with_billing_tickets_14d":1},"market_orders_vs_expected_by_week":[1.02,0.67,0.64,0.73,0.75,0.7,0.93,null]},{"label":"LNY","size_band":"M","expected_weekly_orders":11,"planned_go_live":"2025-09-06","window_start":"2025-07-28","cutoff":"2026-01-20","last_week_days":2,"milestones":[{"name":"contract_signed","date":"2025-08-02"},{"name":"account_setup","date":"2025-08-05"},{"name":"users_invited","date":"2025-08-10"},{"name":"training_completed","date":"2025-08-17"},{"name":"integration_connected","date":"2025-08-28"},{"name":"go_live","date":"2025-09-01"}],"orders_by_week":[0,0,0,0,0,1,0,3,5,9,9,7,4,11,11,10,10,4,10,6,5,6,8,7,8,3],"users":[{"role":"admin","invited":"2025-08-10","login_days":[0,0,2,2,1,6,6,4,5,4,5,6,4,5,5,5,5,6,4,5,5,2,3,5,5,2]},{"role":"staff","invited":"2025-08-10","login_days":[0,0,0,0,1,0,1,2,0,0,0,1,3,2,1,2,0,1,1,0,1,2,2,1,1,0]},{"role":"staff","invited":"2025-08-10","login_days":[0,0,0,0,0,4,2,1,2,3,2,1,2,2,1,0,1,1,4,3,1,2,1,0,1,0]},{"role":"staff","invited":"2025-08-10","login_days":[0,0,0,0,1,3,0,2,1,2,1,1,4,2,1,3,2,2,1,3,0,1,0,0,2,1]},{"role":"staff","invited":"2025-08-10","login_days":[0,0,1,2,0,3,3,3,1,3,3,1,3,1,3,2,0,3,3,3,4,3,1,4,3,0]},{"role":"staff","invited":"2025-08-10","login_days":[0,0,1,0,0,3,3,0,2,2,1,0,1,3,1,0,0,1,2,1,2,1,2,2,1,1]},{"role":"staff","invited":"2025-10-08","login_days":[0,0,0,0,0,0,0,0,0,0,0,2,1,1,1,2,3,4,0,2,1,1,1,0,1,1]}],"tickets":[{"opened":"2025-10-15","closed":"2025-10-23","category":"billing","severity":"high"},{"opened":"2025-11-17","closed":"2025-11-21","category":"integration","severity":"medium"},{"opened":"2025-11-24","closed":"2025-11-26","category":"billing","severity":"low"},{"opened":"2025-12-26","closed":"2025-12-27","category":"integration","severity":"low"}],"group":{"sister_sites":52,"sister_sites_live":38,"sister_median_orders_vs_expected_28d":0.73,"sister_billing_tickets_14d":0,"sister_sites_with_billing_tickets_14d":0},"market_orders_vs_expected_by_week":[0.67,0.64,0.73,0.75,0.7,0.93,0.78,1.05,1.0,1.0,1.0,1.0,1.0,0.92,1.0,0.91,0.91,0.98,0.9,0.91,0.92,0.4,0.48,0.91,0.92,null]},{"label":"MWD","size_band":"L","expected_weekly_orders":22,"planned_go_live":"2025-10-03","window_start":"2025-08-18","cutoff":"2025-10-17","last_week_days":5,"milestones":[{"name":"contract_signed","date":"2025-08-22"},{"name":"account_setup","date":"2025-08-26"},{"name":"users_invited","date":"2025-09-01"},{"name":"training_completed","date":"2025-09-11"},{"name":"integration_connected","date":"2025-09-21"},{"name":"go_live","date":"2025-09-24"}],"orders_by_week":[0,0,0,0,0,0,5,10,25],"users":[{"role":"admin","invited":"2025-09-01","login_days":[0,0,0,0,1,3,5,3,5]},{"role":"staff","invited":"2025-09-01","login_days":[0,0,0,0,1,3,2,4,3]},{"role":"staff","invited":"2025-09-01","login_days":[0,0,0,0,1,1,2,0,2]},{"role":"staff","invited":"2025-09-01","login_days":[0,0,0,1,2,3,6,3,4]},{"role":"staff","invited":"2025-09-01","login_days":[0,0,0,0,1,2,2,4,4]},{"role":"staff","invited":"2025-09-01","login_days":[0,0,0,1,1,1,1,3,2]},{"role":"staff","invited":"2025-09-01","login_days":[0,0,0,0,2,1,2,1,1]},{"role":"staff","invited":"2025-09-01","login_days":[0,0,0,1,0,1,1,2,1]},{"role":"staff","invited":"2025-09-01","login_days":[0,0,0,1,1,1,1,2,1]},{"role":"staff","invited":"2025-09-12","login_days":[0,0,0,0,0,0,0,0,0]}],"tickets":[{"opened":"2025-09-24","closed":"2025-09-29","category":"how_to","severity":"low"},{"opened":"2025-09-24","closed":"2025-10-01","category":"bug","severity":"low"},{"opened":"2025-09-25","closed":"2025-10-02","category":"billing","severity":"medium"},{"opened":"2025-09-25","closed":"2025-09-26","category":"billing","severity":"low"},{"opened":"2025-09-28","closed":"2025-10-02","category":"bug","severity":"low"},{"opened":"2025-10-02","closed":"2025-10-07","category":"how_to","severity":"medium"},{"opened":"2025-10-04","closed":"2025-10-09","category":"how_to","severity":"high"},{"opened":"2025-10-06","closed":"2025-10-09","category":"how_to","severity":"low"},{"opened":"2025-10-07","closed":"2025-10-13","category":"how_to","severity":"low"},{"opened":"2025-10-09","closed":"2025-10-12","category":"how_to","severity":"low"},{"opened":"2025-10-12","closed":"2025-10-15","category":"how_to","severity":"low"},{"opened":"2025-10-13","closed":null,"category":"billing","severity":"medium"}],"group":{"sister_sites":54,"sister_sites_live":6,"sister_median_orders_vs_expected_28d":0.77,"sister_billing_tickets_14d":2,"sister_sites_with_billing_tickets_14d":2},"market_orders_vs_expected_by_week":[0.75,0.7,0.93,0.78,1.05,1.0,1.0,1.0,null]},{"label":"PAF","size_band":"M","expected_weekly_orders":9,"planned_go_live":"2025-09-23","window_start":"2025-08-18","cutoff":"2025-10-11","last_week_days":6,"milestones":[{"name":"contract_signed","date":"2025-08-19"},{"name":"account_setup","date":"2025-08-24"},{"name":"users_invited","date":"2025-08-30"},{"name":"training_completed","date":"2025-09-08"},{"name":"integration_connected","date":"2025-09-19"},{"name":"go_live","date":"2025-09-22"}],"orders_by_week":[0,0,0,0,0,2,5,3],"users":[{"role":"admin","invited":"2025-08-30","login_days":[0,0,1,0,2,3,5,5]},{"role":"staff","invited":"2025-08-30","login_days":[0,0,1,0,1,3,1,2]},{"role":"staff","invited":"2025-08-30","login_days":[0,0,0,0,1,2,3,2]},{"role":"staff","invited":"2025-08-30","login_days":[0,0,0,0,1,1,1,1]}],"tickets":[{"opened":"2025-09-11","closed":"2025-09-16","category":"how_to","severity":"medium"}],"group":{"sister_sites":83,"sister_sites_live":30,"sister_median_orders_vs_expected_28d":0.97,"sister_billing_tickets_14d":4,"sister_sites_with_billing_tickets_14d":4},"market_orders_vs_expected_by_week":[0.7,0.74,1.0,0.89,1.0,1.0,0.91,null]},{"label":"PE9","size_band":"M","expected_weekly_orders":12,"planned_go_live":"2025-11-14","window_start":"2025-10-06","cutoff":"2025-11-06","last_week_days":4,"milestones":[{"name":"contract_signed","date":"2025-10-10"},{"name":"account_setup","date":"2025-10-16"},{"name":"users_invited","date":"2025-10-21"}],"orders_by_week":[0,0,0,0,0],"users":[{"role":"admin","invited":"2025-10-21","login_days":[0,0,1,2,0]},{"role":"staff","invited":"2025-10-21","login_days":[0,0,0,0,1]},{"role":"staff","invited":"2025-10-21","login_days":[0,0,0,1,0]},{"role":"staff","invited":"2025-10-21","login_days":[0,0,0,0,0]},{"role":"staff","invited":"2025-10-21","login_days":[0,0,0,0,0]},{"role":"staff","invited":"2025-10-21","login_days":[0,0,0,1,0]},{"role":"staff","invited":"2025-10-21","login_days":[0,0,0,0,0]},{"role":"staff","invited":"2025-10-21","login_days":[0,0,0,0,0]}],"tickets":[{"opened":"2025-10-24","closed":null,"category":"integration","severity":"medium"}],"group":{"sister_sites":0,"sister_sites_live":0,"sister_median_orders_vs_expected_28d":null,"sister_billing_tickets_14d":0,"sister_sites_with_billing_tickets_14d":0},"market_orders_vs_expected_by_week":[1.0,0.88,1.0,0.98,null]},{"label":"PUF","size_band":"M","expected_weekly_orders":8,"planned_go_live":"2026-01-10","window_start":"2025-12-01","cutoff":"2026-02-13","last_week_days":5,"milestones":[{"name":"contract_signed","date":"2025-12-06"},{"name":"account_setup","date":"2025-12-13"},{"name":"users_invited","date":"2025-12-15"},{"name":"training_completed","date":"2025-12-23"},{"name":"integration_connected","date":"2026-01-03"},{"name":"go_live","date":"2026-01-06"}],"orders_by_week":[0,0,0,0,0,0,2,5,8,4,2],"users":[{"role":"admin","invited":"2025-12-15","login_days":[0,0,0,2,1,3,5,4,5,5,3]},{"role":"staff","invited":"2025-12-15","login_days":[0,0,0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-12-15","login_days":[0,0,0,2,1,1,4,1,3,2,3]},{"role":"staff","invited":"2025-12-15","login_days":[0,0,0,0,1,2,2,1,2,3,2]},{"role":"staff","invited":"2025-12-15","login_days":[0,0,0,0,3,1,1,2,2,0,1]},{"role":"staff","invited":"2025-12-15","login_days":[0,0,0,1,1,0,0,4,0,1,2]},{"role":"staff","invited":"2025-12-15","login_days":[0,0,0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-12-15","login_days":[0,0,0,0,1,3,2,2,2,4,2]}],"tickets":[{"opened":"2026-02-03","closed":"2026-02-11","category":"how_to","severity":"medium"}],"group":{"sister_sites":54,"sister_sites_live":51,"sister_median_orders_vs_expected_28d":0.85,"sister_billing_tickets_14d":3,"sister_sites_with_billing_tickets_14d":3},"market_orders_vs_expected_by_week":[0.9,0.91,0.92,0.4,0.48,0.91,0.92,0.88,0.9,0.9,null]},{"label":"U93","size_band":"S","expected_weekly_orders":4,"planned_go_live":"2025-12-26","window_start":"2025-11-24","cutoff":"2026-03-17","last_week_days":2,"milestones":[{"name":"contract_signed","date":"2025-11-26"},{"name":"account_setup","date":"2025-12-03"},{"name":"users_invited","date":"2025-12-05"},{"name":"training_completed","date":"2025-12-11"},{"name":"integration_connected","date":"2025-12-16"},{"name":"go_live","date":"2025-12-18"}],"orders_by_week":[0,0,0,0,0,1,2,1,3,1,5,2,6,2,1,0,0],"users":[{"role":"admin","invited":"2025-12-05","login_days":[0,0,3,5,2,2,6,6,4,5,6,6,6,1,0,0,0]},{"role":"staff","invited":"2025-12-05","login_days":[0,0,0,0,0,1,2,1,2,0,1,1,1,0,3,0,0]},{"role":"staff","invited":"2025-12-05","login_days":[0,0,0,1,0,0,1,3,0,1,2,2,1,2,3,1,1]}],"tickets":[{"opened":"2026-01-22","closed":"2026-01-26","category":"integration","severity":"low"}],"group":{"sister_sites":8,"sister_sites_live":8,"sister_median_orders_vs_expected_28d":0.88,"sister_billing_tickets_14d":0,"sister_sites_with_billing_tickets_14d":0},"market_orders_vs_expected_by_week":[0.98,0.9,0.91,0.92,0.4,0.48,0.91,0.92,0.88,0.9,0.9,0.91,0.9,0.9,0.91,0.92,null]},{"label":"VNM","size_band":"S","expected_weekly_orders":4,"planned_go_live":"2026-04-03","window_start":"2026-03-02","cutoff":"2026-06-02","last_week_days":2,"milestones":[{"name":"contract_signed","date":"2026-03-04"},{"name":"account_setup","date":"2026-03-11"},{"name":"users_invited","date":"2026-03-15"},{"name":"training_completed","date":"2026-03-25"},{"name":"integration_connected","date":"2026-04-05"},{"name":"go_live","date":"2026-04-08"}],"orders_by_week":[0,0,0,0,0,0,2,0,3,3,6,4,3,0],"users":[{"role":"admin","invited":"2026-03-15","login_days":[0,0,0,2,1,4,6,5,6,4,5,6,6,2]},{"role":"staff","invited":"2026-03-15","login_days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2026-03-15","login_days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0]}],"tickets":[{"opened":"2026-03-27","closed":"2026-03-29","category":"integration","severity":"low"}],"group":{"sister_sites":2,"sister_sites_live":2,"sister_median_orders_vs_expected_28d":0.94,"sister_billing_tickets_14d":0,"sister_sites_with_billing_tickets_14d":0},"market_orders_vs_expected_by_week":[1.0,0.95,0.93,0.96,0.98,0.83,0.82,0.92,0.93,0.95,0.95,1.0,1.0,null]},{"label":"WCP","size_band":"M","expected_weekly_orders":8,"planned_go_live":"2026-01-09","window_start":"2025-12-01","cutoff":"2026-05-11","last_week_days":1,"milestones":[{"name":"contract_signed","date":"2025-12-05"},{"name":"account_setup","date":"2025-12-12"},{"name":"users_invited","date":"2025-12-15"},{"name":"training_completed","date":"2025-12-27"},{"name":"integration_connected","date":"2026-01-08"},{"name":"go_live","date":"2026-01-14"}],"orders_by_week":[0,0,0,0,0,0,0,4,9,7,12,5,10,9,5,11,14,7,6,5,11,3,5,5],"users":[{"role":"admin","invited":"2025-12-15","login_days":[0,0,0,1,0,3,4,5,5,5,5,5,5,6,6,5,5,6,5,4,5,5,6,1]},{"role":"staff","invited":"2025-12-15","login_days":[0,0,0,0,0,1,2,2,1,1,0,1,2,2,2,1,0,0,0,1,1,1,1,1]},{"role":"staff","invited":"2025-12-15","login_days":[0,0,0,0,1,1,3,2,4,3,3,2,2,1,3,0,1,0,3,1,1,2,1,0]},{"role":"staff","invited":"2025-12-15","login_days":[0,0,0,0,0,0,1,2,0,1,3,3,2,1,3,0,2,2,2,3,4,1,1,1]},{"role":"staff","invited":"2025-12-15","login_days":[0,0,0,0,0,0,3,3,3,2,3,1,4,4,2,4,3,6,3,1,4,3,3,0]},{"role":"staff","invited":"2025-12-15","login_days":[0,0,0,1,0,0,2,3,3,2,3,6,4,3,2,2,2,3,3,3,5,3,2,0]},{"role":"staff","invited":"2025-12-15","login_days":[0,0,0,0,0,0,1,1,0,1,1,1,3,1,2,1,2,0,2,0,1,3,1,0]},{"role":"staff","invited":"2025-12-15","login_days":[0,0,0,1,1,2,3,4,4,3,1,2,3,1,3,3,3,2,2,2,3,4,3,1]}],"tickets":[{"opened":"2026-04-02","closed":"2026-04-03","category":"billing","severity":"low"},{"opened":"2026-05-05","closed":null,"category":"billing","severity":"medium"}],"group":{"sister_sites":72,"sister_sites_live":72,"sister_median_orders_vs_expected_28d":0.9,"sister_billing_tickets_14d":7,"sister_sites_with_billing_tickets_14d":6},"market_orders_vs_expected_by_week":[0.9,0.91,0.92,0.4,0.48,0.91,0.92,0.88,0.9,0.9,0.91,0.9,0.9,0.91,0.92,0.92,0.89,0.9,0.79,0.75,0.89,0.91,0.92,null]},{"label":"WFP","size_band":"M","expected_weekly_orders":12,"planned_go_live":"2025-10-29","window_start":"2025-09-22","cutoff":"2026-05-02","last_week_days":6,"milestones":[{"name":"contract_signed","date":"2025-09-24"},{"name":"account_setup","date":"2025-09-29"},{"name":"users_invited","date":"2025-10-01"},{"name":"integration_connected","date":"2025-10-20"},{"name":"go_live","date":"2025-10-25"}],"orders_by_week":[0,0,0,0,0,4,8,3,14,13,15,13,19,9,6,15,11,10,10,9,14,15,16,18,13,10,23,14,6,12,18,5],"users":[{"role":"admin","invited":"2025-10-01","login_days":[0,0,2,2,1,6,5,3,4,6,3,5,4,4,5,4,4,5,4,5,6,5,3,4,5,5,3,4,4,6,5,2]},{"role":"staff","invited":"2025-10-01","login_days":[0,0,1,0,0,2,1,1,2,2,2,1,2,1,1,1,3,1,2,2,3,3,2,3,0,3,3,5,3,5,1,0]},{"role":"staff","invited":"2025-10-01","login_days":[0,0,0,1,1,5,2,1,5,2,1,4,4,0,3,1,1,1,5,3,3,0,4,3,4,3,4,3,4,2,1,1]},{"role":"staff","invited":"2025-10-01","login_days":[0,0,0,0,0,3,4,4,0,3,2,1,0,1,2,2,2,2,3,0,4,3,1,1,2,2,3,1,2,1,1,0]},{"role":"staff","invited":"2025-10-01","login_days":[0,0,1,0,1,4,2,2,2,1,2,1,1,0,1,1,4,1,1,2,0,2,2,4,0,0,1,1,0,1,0,1]},{"role":"staff","invited":"2025-10-01","login_days":[0,0,1,2,0,1,3,4,3,2,4,4,4,1,2,5,3,2,1,2,3,3,3,3,3,4,3,1,2,2,4,0]},{"role":"staff","invited":"2025-10-01","login_days":[0,0,0,1,2,3,2,4,3,2,4,3,4,4,4,5,2,5,5,2,3,2,0,5,3,3,2,4,2,2,3,1]},{"role":"staff","invited":"2025-10-20","login_days":[0,0,0,0,0,2,4,3,2,2,2,2,4,0,1,3,4,2,2,2,2,1,3,2,2,2,1,3,4,1,0,0]},{"role":"staff","invited":"2025-11-24","login_days":[0,0,0,0,0,0,0,0,0,3,1,1,4,3,2,2,2,4,2,3,2,1,3,2,3,4,2,5,2,1,5,0]}],"tickets":[{"opened":"2025-11-05","closed":"2025-11-08","category":"how_to","severity":"medium"},{"opened":"2025-11-11","closed":"2025-11-23","category":"how_to","severity":"high"},{"opened":"2025-11-12","closed":"2025-11-13","category":"how_to","severity":"low"},{"opened":"2025-12-09","closed":"2025-12-14","category":"billing","severity":"low"},{"opened":"2025-12-10","closed":"2025-12-20","category":"how_to","severity":"medium"},{"opened":"2026-03-18","closed":"2026-03-21","category":"how_to","severity":"low"},{"opened":"2026-03-24","closed":"2026-03-28","category":"how_to","severity":"low"},{"opened":"2026-04-08","closed":"2026-04-09","category":"bug","severity":"low"}],"group":{"sister_sites":50,"sister_sites_live":50,"sister_median_orders_vs_expected_28d":0.83,"sister_billing_tickets_14d":3,"sister_sites_with_billing_tickets_14d":3},"market_orders_vs_expected_by_week":[0.96,1.0,0.93,0.93,0.98,0.98,1.0,0.94,0.98,0.95,0.92,1.0,0.96,0.42,0.5,0.95,1.0,1.0,0.96,1.0,0.92,1.0,1.0,0.92,0.94,1.0,1.0,1.0,0.83,0.81,0.92,null]},{"label":"WKE","size_band":"S","expected_weekly_orders":4,"planned_go_live":"2025-11-27","window_start":"2025-10-27","cutoff":"2026-03-14","last_week_days":6,"milestones":[{"name":"contract_signed","date":"2025-10-28"},{"name":"account_setup","date":"2025-11-02"},{"name":"training_completed","date":"2025-11-18"},{"name":"integration_connected","date":"2025-12-02"},{"name":"go_live","date":"2025-12-06"}],"orders_by_week":[0,0,0,0,0,0,0,2,2,1,3,4,3,6,5,7,4,4,5,5],"users":[{"role":"admin","invited":"2025-11-08","login_days":[0,0,0,1,2,1,4,5,2,4,5,5,6,5,7,6,7,5,5,0]},{"role":"staff","invited":"2025-11-08","login_days":[0,0,0,0,0,0,0,1,2,0,0,1,2,2,2,0,4,3,1,3]},{"role":"staff","invited":"2025-11-08","login_days":[0,0,0,1,0,0,1,1,2,1,0,3,1,0,2,1,3,0,2,1]},{"role":"staff","invited":"2025-11-08","login_days":[0,0,0,0,1,0,1,1,1,1,0,0,1,0,1,0,2,1,2,1]}],"tickets":[{"opened":"2025-11-27","closed":"2025-12-02","category":"bug","severity":"low"},{"opened":"2025-12-04","closed":"2025-12-10","category":"integration","severity":"medium"},{"opened":"2026-01-01","closed":"2026-01-04","category":"bug","severity":"low"},{"opened":"2026-02-19","closed":"2026-02-24","category":"how_to","severity":"low"},{"opened":"2026-03-12","closed":"2026-03-14","category":"how_to","severity":"low"}],"group":{"sister_sites":13,"sister_sites_live":13,"sister_median_orders_vs_expected_28d":1.15,"sister_billing_tickets_14d":0,"sister_sites_with_billing_tickets_14d":0},"market_orders_vs_expected_by_week":[1.0,0.91,0.91,0.9,1.0,0.93,0.92,1.0,0.39,0.5,1.0,0.94,1.0,0.96,0.94,1.0,1.0,0.96,1.0,null]},{"label":"YDL","size_band":"M","expected_weekly_orders":11,"planned_go_live":"2026-02-23","window_start":"2026-01-19","cutoff":"2026-03-24","last_week_days":2,"milestones":[{"name":"contract_signed","date":"2026-01-19"},{"name":"account_setup","date":"2026-01-23"},{"name":"users_invited","date":"2026-01-25"},{"name":"training_completed","date":"2026-01-30"},{"name":"integration_connected","date":"2026-02-12"},{"name":"go_live","date":"2026-02-14"}],"orders_by_week":[0,0,0,0,3,3,5,2,1,0],"users":[{"role":"admin","invited":"2026-01-25","login_days":[0,2,1,1,4,5,5,5,4,2]},{"role":"staff","invited":"2026-01-25","login_days":[0,0,0,0,4,1,2,1,2,2]},{"role":"staff","invited":"2026-01-25","login_days":[0,0,1,1,1,2,1,3,2,0]},{"role":"staff","invited":"2026-01-25","login_days":[0,1,0,1,4,3,1,2,4,0]},{"role":"staff","invited":"2026-01-25","login_days":[0,0,2,1,1,0,2,1,2,0]},{"role":"staff","invited":"2026-01-25","login_days":[0,1,0,0,3,2,2,3,2,0]},{"role":"staff","invited":"2026-03-09","login_days":[0,0,0,0,0,0,0,4,2,1]}],"tickets":[{"opened":"2026-02-24","closed":"2026-02-26","category":"how_to","severity":"low"},{"opened":"2026-03-23","closed":null,"category":"how_to","severity":"medium"}],"group":{"sister_sites":60,"sister_sites_live":36,"sister_median_orders_vs_expected_28d":0.91,"sister_billing_tickets_14d":5,"sister_sites_with_billing_tickets_14d":4},"market_orders_vs_expected_by_week":[1.0,0.92,1.0,1.0,0.95,0.91,0.91,1.0,0.94,null]},{"label":"YJJ","size_band":"L","expected_weekly_orders":19,"planned_go_live":"2025-09-20","window_start":"2025-08-04","cutoff":"2026-03-26","last_week_days":4,"milestones":[{"name":"contract_signed","date":"2025-08-09"},{"name":"users_invited","date":"2025-08-22"},{"name":"training_completed","date":"2025-08-30"},{"name":"integration_connected","date":"2025-09-10"},{"name":"go_live","date":"2025-09-12"}],"orders_by_week":[0,0,0,0,0,0,1,15,10,16,24,17,12,18,16,18,23,26,18,17,11,10,25,23,23,19,16,23,18,15,17,14,26,17],"users":[{"role":"admin","invited":"2025-08-22","login_days":[0,0,0,1,1,4,3,5,6,3,5,6,5,5,5,5,5,3,5,2,2,4,5,4,3,4,5,5,4,4,4,5,6,3]},{"role":"staff","invited":"2025-08-22","login_days":[0,0,0,0,1,2,1,3,4,4,2,2,2,2,4,2,1,3,1,3,0,2,4,3,3,3,3,1,1,4,1,2,3,3]},{"role":"staff","invited":"2025-08-22","login_days":[0,0,0,1,1,0,2,2,3,3,4,2,3,3,2,4,4,2,4,4,2,2,1,3,2,4,3,2,3,1,4,2,3,1]},{"role":"staff","invited":"2025-08-22","login_days":[0,0,0,0,2,2,0,1,2,1,0,1,0,2,3,1,1,1,0,1,0,0,1,1,2,3,0,2,2,2,2,1,2,0]},{"role":"staff","invited":"2025-08-22","login_days":[0,0,0,0,0,2,3,4,2,1,4,5,3,2,4,2,3,3,2,1,2,2,3,3,3,3,2,2,5,4,3,2,2,1]},{"role":"staff","invited":"2025-08-22","login_days":[0,0,0,0,0,0,0,2,1,2,0,1,2,0,1,1,1,3,2,1,1,0,2,2,3,0,2,2,0,1,2,0,4,3]},{"role":"staff","invited":"2025-08-22","login_days":[0,0,0,0,1,1,3,3,6,1,1,2,0,3,1,1,4,1,3,1,0,0,2,4,2,1,4,2,2,3,2,3,0,2]},{"role":"staff","invited":"2025-08-22","login_days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"role":"staff","invited":"2025-10-08","login_days":[0,0,0,0,0,0,0,0,0,3,3,2,2,1,1,3,4,2,3,5,4,2,4,2,3,3,3,2,5,2,3,2,1,2]}],"tickets":[{"opened":"2025-09-01","closed":"2025-09-16","category":"integration","severity":"high"},{"opened":"2025-09-11","closed":"2025-09-12","category":"bug","severity":"low"},{"opened":"2025-09-12","closed":"2025-09-16","category":"how_to","severity":"medium"},{"opened":"2025-10-07","closed":"2025-10-08","category":"bug","severity":"low"},{"opened":"2025-10-21","closed":"2025-10-24","category":"bug","severity":"low"},{"opened":"2025-10-22","closed":"2025-10-27","category":"how_to","severity":"low"},{"opened":"2026-02-06","closed":"2026-02-10","category":"integration","severity":"high"}],"group":{"sister_sites":63,"sister_sites_live":63,"sister_median_orders_vs_expected_28d":0.95,"sister_billing_tickets_14d":8,"sister_sites_with_billing_tickets_14d":8},"market_orders_vs_expected_by_week":[0.59,0.7,0.6,0.67,0.92,0.9,1.0,0.89,1.0,1.0,0.88,1.0,0.98,0.98,1.0,1.0,0.96,0.92,0.91,0.96,0.46,0.5,0.96,1.0,1.0,0.92,1.0,1.0,0.95,0.91,0.91,1.0,0.94,null]}]};
+const KEY = PACK ? "rollout-marks-" + PACK.pack : "";
+// Marks are kept in the browser's storage; if the browser blocks it, they are kept only
+// while the page is open, and the page says so.
+let canStore = true;
+try { localStorage.getItem(KEY); } catch (e) { canStore = false; }
+const store = PACK && canStore ? JSON.parse(localStorage.getItem(KEY) || "{}") : {};
+let pos = -1;  // -1 is the introduction
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const fmt = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("en-GB",
+  {day: "numeric", month: "short", year: "numeric"});
+const addDays = (iso, n) => { const d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + n);
+  return d.toISOString().slice(0, 10); };
+const weekOf = (t, iso) => Math.floor((new Date(iso + "T00:00:00") - new Date(t.window_start + "T00:00:00")) / 864e5 / 7);
+const save = () => { if (canStore) localStorage.setItem(KEY, JSON.stringify(store)); };
+const MILESTONE = {contract_signed: "Contract signed", account_setup: "Account set up",
+  users_invited: "Users invited", training_completed: "Training completed",
+  integration_connected: "Integration connected", go_live: "Go-live"};
+
+function intro() {
+  const n = PACK.timelines.length;
+  $("main").innerHTML = `
+    <div class="intro">
+      <p class="label">${PACK.pack === "trial" ? "Trial: 5 timelines" : n + " timelines"}</p>
+      <p>Each page is one site, seen as the team could see it on its <b>cut-off date</b>.
+      Nothing after that date is shown. Data are synthetic.</p>
+      <ul>
+        <li>Mark <b>At risk</b> if you would chase this site now because you think it is
+        stalling or about to.</li>
+        <li>Give a confidence: 1 is a guess, 3 is sure. A note on what decided it helps.</li>
+        <li>Judge it as you would at work. Don't look at the repo's data or results folders
+        while marking.</li>
+        <li>Marks save in this browser as you go. When finished, press <b>Export marks</b>
+        and send the file back.</li>
+      </ul>
+      ${canStore ? "" : '<p><b>This browser is not saving marks.</b> Keep the page open and export before closing it, or open the file in Chrome, Edge or Firefox.</p>'}
+      <button id="start">Start</button>
+    </div>`;
+  $("start").onclick = () => go(0);
+}
+
+function bars(t) {
+  const W = 1000, H = 170, L = 36, R = 10, T = 10, B = 24;
+  const n = t.orders_by_week.length, bw = (W - L - R) / n;
+  const exp = t.expected_weekly_orders;
+  const max = Math.max(exp * 1.6, ...t.orders_by_week, 1);
+  const y = (v) => T + (H - T - B) * (1 - v / max);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Orders per week">`;
+  for (const v of [0, Math.round(max / 2), Math.round(max)]) {
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>
+          <text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  }
+  t.orders_by_week.forEach((v, i) => {
+    const last = i === n - 1 && t.last_week_days < 7;
+    s += `<rect x="${L + i * bw + 1}" width="${Math.max(bw - 2, 1)}" y="${y(v)}" height="${y(0) - y(v)}"
+          fill="var(--orders)" opacity="${last ? 0.4 : 0.85}"><title>${fmt(addDays(t.window_start, 7 * i))}: ${v} orders${last ? " (part week, " + t.last_week_days + " days)" : ""}</title></rect>`;
+  });
+  s += `<line x1="${L}" x2="${W - R}" y1="${y(exp)}" y2="${y(exp)}" stroke="var(--expected)" stroke-dasharray="5 4"/>`;
+  let path = "";
+  t.market_orders_vs_expected_by_week.forEach((m, i) => {
+    if (m === null) return;
+    path += `${path ? "L" : "M"}${L + i * bw + bw / 2},${y(m * exp)}`;
+  });
+  if (path) s += `<path d="${path}" fill="none" stroke="var(--market)" stroke-width="1.5"/>`;
+  s += axis(t, W, H, L, R, bw);
+  return s + "</svg>";
+}
+
+function axis(t, W, H, L, R, bw) {
+  let s = "", lastMonth = "";
+  t.orders_by_week.forEach((_, i) => {
+    const d = new Date(addDays(t.window_start, 7 * i) + "T00:00:00");
+    const m = d.toLocaleDateString("en-GB", {month: "short", year: "2-digit"});
+    if (m !== lastMonth) {
+      lastMonth = m;
+      s += `<text x="${L + i * bw}" y="${H - 6}">${m}</text>`;
+    }
+  });
+  return s;
+}
+
+function milestonesSvg(t) {
+  const W = 1000, L = 36, R = 10, n = t.orders_by_week.length, bw = (W - L - R) / n;
+  const rows = t.milestones.length + 1, H = 18 * rows + 26;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Milestones">`;
+  const x = (iso) => L + (weekOf(t, iso) + 0.5) * bw;
+  const plan = weekOf(t, t.planned_go_live);
+  if (plan < n) {
+    s += `<line x1="${x(t.planned_go_live)}" x2="${x(t.planned_go_live)}" y1="0" y2="${H - 20}"
+          stroke="var(--muted)" stroke-dasharray="3 3"/>
+          <text x="${x(t.planned_go_live) + 4}" y="${H - 22}">planned go-live</text>`;
+  }
+  t.milestones.forEach((m, i) => {
+    const yy = 14 + 18 * i;
+    s += `<circle cx="${x(m.date)}" cy="${yy - 4}" r="4" fill="var(--ink)"/>
+          <text x="${x(m.date) + 8}" y="${yy}" style="fill:var(--ink)">${esc(MILESTONE[m.name] || m.name)}, ${fmt(m.date)}</text>`;
+  });
+  s += axis(t, W, H, L, R, bw);
+  return s + "</svg>";
+}
+
+function usersSvg(t) {
+  const W = 1000, L = 110, R = 10, n = t.orders_by_week.length, bw = (W - L - R) / n;
+  const rh = 16, H = rh * t.users.length + 24;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Login days per user per week">`;
+  t.users.forEach((u, r) => {
+    s += `<text x="${L - 8}" y="${r * rh + 12}" text-anchor="end">${u.role === "admin" ? "Admin" : "User " + (r + 1)}</text>`;
+    const inv = weekOf(t, u.invited);
+    u.login_days.forEach((v, i) => {
+      if (i < inv) return;
+      const op = v === 0 ? 0.06 : 0.2 + 0.8 * Math.min(v, 5) / 5;
+      s += `<rect x="${L + i * bw + 0.5}" y="${r * rh + 2}" width="${Math.max(bw - 1, 1)}" height="${rh - 3}"
+            fill="var(--login)" opacity="${op}"><title>${fmt(addDays(t.window_start, 7 * i))}: ${v} login day${v === 1 ? "" : "s"}</title></rect>`;
+    });
+  });
+  s += axis(t, W, H, L, R, bw);
+  return s + "</svg>";
+}
+
+function ticketsHtml(t) {
+  if (!t.tickets.length) return `<p class="note">No tickets.</p>`;
+  const rows = t.tickets.map((k) => `<tr>
+    <td>${fmt(k.opened)}</td><td>${esc(k.category.replace("_", " "))}</td>
+    <td><span class="sev" style="background:var(--${k.severity})"></span>${esc(k.severity)}</td>
+    <td>${k.closed ? "closed " + fmt(k.closed) : "<b>open</b>"}</td></tr>`).join("");
+  return `<table><thead><tr><th>Opened</th><th>Category</th><th>Severity</th><th>Status at cut-off</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function last14(t) {
+  const n = t.orders_by_week.length;
+  const take = (arr) => arr.slice(Math.max(0, n - 2)).reduce((a, b) => a + b, 0);
+  const active = t.users.filter((u) => take(u.login_days) > 0).length;
+  return {orders: take(t.orders_by_week), active};
+}
+
+function show(t) {
+  const g = t.group, l = last14(t);
+  const groupText = g.sister_sites === 0 ? "Single site, no group." :
+    `${g.sister_sites} other site${g.sister_sites === 1 ? "" : "s"} in its group, ${g.sister_sites_live} ordering for a month or more.
+     ${g.sister_median_orders_vs_expected_28d === null ? "" :
+       `Over the last 4 weeks they ordered a median of ${Math.round(g.sister_median_orders_vs_expected_28d * 100)} in 100 of their expected orders.`}
+     Billing tickets at other group sites in the last 14 days: ${g.sister_billing_tickets_14d}
+     (at ${g.sister_sites_with_billing_tickets_14d} site${g.sister_sites_with_billing_tickets_14d === 1 ? "" : "s"}).`;
+  $("main").innerHTML = `
+    <div class="facts">
+      <div class="label">${esc(t.label)}</div>
+      <div><span>Cut-off</span> ${fmt(t.cutoff)}</div>
+      <div><span>Size</span> ${esc(t.size_band)}</div>
+      <div><span>Expected orders a week</span> ${t.expected_weekly_orders}</div>
+      <div><span>Planned go-live</span> ${fmt(t.planned_go_live)}</div>
+      <div><span>Last 2 weeks</span> ${l.orders} orders, ${l.active} of ${t.users.length} users logged in</div>
+    </div>
+    <section><h2>Milestones, as recorded by the cut-off</h2>${milestonesSvg(t)}</section>
+    <section><h2>Orders per week</h2>${bars(t)}
+      <div class="legend"><span><i style="background:var(--orders)"></i>orders (last bar may be a part week)</span>
+      <span><i style="background:var(--expected)"></i>expected for its size (dashed)</span>
+      <span><i style="background:var(--market)"></i>expected, adjusted by how all ordering sites did that week</span></div></section>
+    <section><h2>Logins: days each user logged in, per week</h2>${t.users.length ? usersSvg(t) : '<p class="note">No users invited yet.</p>'}
+      <p class="note">Darker means more days that week. Blank before the user was invited.</p></section>
+    <section><h2>Support tickets</h2>${ticketsHtml(t)}</section>
+    <section><h2>Group</h2><p>${groupText}</p></section>`;
+  const m = store[t.label] || {};
+  document.querySelectorAll("[data-risk]").forEach((b) =>
+    b.classList.toggle("on", m.at_risk !== undefined && String(m.at_risk) === b.dataset.risk));
+  document.querySelectorAll("[data-conf]").forEach((b) =>
+    b.classList.toggle("on", String(m.confidence) === b.dataset.conf));
+  $("note").value = m.note || "";
+}
+
+function go(i) {
+  pos = Math.max(-1, Math.min(i, PACK.timelines.length - 1));
+  $("footer").hidden = pos < 0;
+  if (pos < 0) intro(); else show(PACK.timelines[pos]);
+  refresh();
+  window.scrollTo(0, 0);
+}
+
+function refresh() {
+  const n = PACK.timelines.length;
+  const done = PACK.timelines.filter((t) => complete(store[t.label])).length;
+  $("progress").innerHTML = (pos >= 0 ? `${pos + 1} of ${n} · ` : "") +
+    `<span class="${done === n ? "done" : ""}">${done} of ${n} marked</span>`;
+  $("prev").disabled = pos < 0;
+  $("next").disabled = pos >= n - 1;
+}
+
+const complete = (m) => m && m.at_risk !== undefined && m.confidence;
+
+function mark(field, value) {
+  const t = PACK.timelines[pos];
+  store[t.label] = Object.assign(store[t.label] || {}, {[field]: value,
+    marked_at: new Date().toISOString()});
+  save();
+  show(t);
+  refresh();
+}
+
+function exportMarks() {
+  const missing = PACK.timelines.filter((t) => !complete(store[t.label])).map((t) => t.label);
+  if (missing.length && !confirm(`${missing.length} not marked yet (${missing.join(", ")}). Export anyway?`)) return;
+  const out = {pack: PACK.pack, marker: "owner", exported_at: new Date().toISOString(),
+    marks: PACK.timelines.map((t) => Object.assign({label: t.label}, store[t.label] || {}))};
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1) + "\n"], {type: "application/json"}));
+  a.download = `marks_${PACK.pack}.json`;
+  a.click();
+}
+
+if (!PACK) {
+  $("main").innerHTML = "<p>This is the template. Open a pack built by <code>rollout marking-pack</code> (heldout/marking/*.html).</p>";
+  ["prev", "next", "export"].forEach((id) => $(id).hidden = true);
+} else {
+  $("title").textContent = PACK.pack === "trial" ? "Blind marking · trial" : "Blind marking";
+  $("prev").onclick = () => go(pos - 1);
+  $("next").onclick = () => go(pos + 1);
+  $("export").onclick = exportMarks;
+  document.querySelectorAll("[data-risk]").forEach((b) => b.onclick = () => mark("at_risk", b.dataset.risk === "true"));
+  document.querySelectorAll("[data-conf]").forEach((b) => b.onclick = () => mark("confidence", Number(b.dataset.conf)));
+  $("note").oninput = (e) => { const t = PACK.timelines[pos];
+    store[t.label] = Object.assign(store[t.label] || {}, {note: e.target.value}); save(); };
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT") return;
+    if (e.key === "ArrowRight") go(pos + 1);
+    if (e.key === "ArrowLeft") go(pos - 1);
+  });
+  go(-1);
+}
+</script>
+</body>
+</html>

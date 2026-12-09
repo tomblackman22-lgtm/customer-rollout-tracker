@@ -166,6 +166,58 @@ def cmd_evaluate_dev(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_evaluate_heldout(_: argparse.Namespace) -> int:
+    from rollout.evaluation.heldout import RESULT, run
+
+    out = run()
+    a, v = out["across_seeds"], out["verdict"]
+
+    def fmt(m, pct=True):
+        if m["mean"] is None:
+            return "n/a"
+        f = (lambda x: f"{x:.0%}") if pct else (lambda x: f"{x:+.1f}")
+        return f"{f(m['mean'])} (range {f(m['min'])} to {f(m['max'])})"
+
+    print(f"Held-out seeds {out['seeds']}, run once.")
+    print(
+        f"Baseline {out['baseline_run']}: recall {fmt(a['baseline_recall'])}, "
+        f"precision {fmt(a['baseline_precision'])}"
+    )
+    print(
+        f"Detector {out['detector_run']}: recall {fmt(a['detector_recall'])}, "
+        f"precision {fmt(a['detector_precision'])}"
+    )
+    print(f"Extra warning over the baseline: {fmt(a['extra_warning_days'], pct=False)} days")
+    print(
+        f"H1 met: {v['h1_met']} (recall {v['h1_recall_met']}, precision "
+        f"{v['h1_precision_met']}); H2 met: {v['h2_met']}"
+    )
+    print(f"Wrote {RESULT}")
+    return 0
+
+
+def cmd_marking_pack(_: argparse.Namespace) -> int:
+    from rollout.evaluation.marking import OUT_DIR, build_packs
+
+    for name, n in build_packs().items():
+        print(f"{name}: {n} timelines -> {OUT_DIR}/{name}.html")
+    return 0
+
+
+def cmd_score_marks(args: argparse.Namespace) -> int:
+    from rollout.evaluation.marking import score_marks
+
+    out = score_marks(args.pack)
+    for who in (out["marked_by"], "detector", "baseline"):
+        r = out[who]
+        print(
+            f"{who}: {r['correct_at_risk']} of {out['truly_at_risk']} at-risk sites caught, "
+            f"{r['marked_at_risk']} marked at risk, accuracy {r['accuracy']:.0%}"
+        )
+    print(f"Wrote results/marking_{args.pack}.json")
+    return 0
+
+
 def summarise_seeds(summaries: list[dict]) -> dict:
     keys = ["sites", "groups", "live_at_end", "stalled", "stalled_onboarding", "stalled_live"]
     keys += ["undecided", "stall_scenarios", "stall_scenarios_meeting_definition"]
@@ -194,6 +246,12 @@ def main(argv: list[str] | None = None) -> int:
     ev = sub.add_parser("evaluate-dev", help="score detector runs on the dev seeds (default: last)")
     ev.add_argument("--run", nargs="*", help="run ids from runs/detector_runs.yaml")
     ev.add_argument("--all", action="store_true", help="rerun every logged run")
+    sub.add_parser(
+        "evaluate-heldout", help="the held-out test: frozen detector and baseline, once each"
+    )
+    sub.add_parser("marking-pack", help="build the blind-marking pages from the held-out seeds")
+    sm = sub.add_parser("score-marks", help="score the owner's blind marks for a pack")
+    sm.add_argument("pack", choices=["trial", "main"])
     args = ap.parse_args(argv)
     commands = {
         "preflight": cmd_preflight,
@@ -201,6 +259,9 @@ def main(argv: list[str] | None = None) -> int:
         "generate": cmd_generate,
         "models": cmd_models,
         "evaluate-dev": cmd_evaluate_dev,
+        "evaluate-heldout": cmd_evaluate_heldout,
+        "marking-pack": cmd_marking_pack,
+        "score-marks": cmd_score_marks,
     }
     return commands[args.command](args)
 

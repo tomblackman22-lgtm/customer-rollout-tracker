@@ -1,0 +1,81 @@
+{
+ "pack": "trial",
+ "marked_by": "owner",
+ "timelines": 5,
+ "marked": 5,
+ "truly_at_risk": 2,
+ "owner": {
+  "marked_at_risk": 3,
+  "correct_at_risk": 1,
+  "recall": 0.5,
+  "precision": 0.3333,
+  "accuracy": 0.4
+ },
+ "detector": {
+  "marked_at_risk": 0,
+  "correct_at_risk": 0,
+  "recall": 0.0,
+  "precision": null,
+  "accuracy": 0.6
+ },
+ "baseline": {
+  "marked_at_risk": 0,
+  "correct_at_risk": 0,
+  "recall": 0.0,
+  "precision": null,
+  "accuracy": 0.6
+ },
+ "owner_agrees_with_detector": 2,
+ "rows": [
+  {
+   "label": "3D4",
+   "cutoff": "2026-02-23",
+   "truly_at_risk": true,
+   "scenario": "ho_new_owner",
+   "owner_at_risk": false,
+   "owner_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "3VM",
+   "cutoff": "2025-09-16",
+   "truly_at_risk": true,
+   "scenario": "ho_integration_stuck",
+   "owner_at_risk": true,
+   "owner_confidence": 3,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "AFH",
+   "cutoff": "2026-04-22",
+   "truly_at_risk": false,
+   "scenario": "healthy",
+   "owner_at_risk": false,
+   "owner_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "MWV",
+   "cutoff": "2025-09-28",
+   "truly_at_risk": false,
+   "scenario": "ho_shared_login",
+   "owner_at_risk": true,
+   "owner_confidence": 2,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  },
+  {
+   "label": "WVK",
+   "cutoff": "2025-12-27",
+   "truly_at_risk": false,
+   "scenario": "ho_shared_login",
+   "owner_at_risk": true,
+   "owner_confidence": 3,
+   "baseline_at_risk": false,
+   "detector_at_risk": false
+  }
+ ]
+}
