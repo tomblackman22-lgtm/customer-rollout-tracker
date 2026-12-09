@@ -10,6 +10,33 @@ hypotheses:
   h3:
     unsupported_numbers_max: 0
 
+generator:
+  start_date: 2025-01-06     # a Monday; day 0 of the data
+  days: 546                  # about 18 months, to 2026-07-05
+  dev_seeds: [1, 2, 3, 4, 5]
+  # Held-out seeds are chosen in Phase 4, after the detector is tagged.
+  # Design settings quoted in docs/DATA.md. Changing any of them changes the data.
+  params:
+    true_rate_range: [0.75, 1.20]   # true ordering rate as a share of the contracted rate
+    season: {christmas: 0.45, august: 0.75, april: 0.85}
+    drift_gap_growth: 0.60          # onboarding_drift: each gap this much longer than the last
+    champion_order_floor: 0.08      # champion_leaves: orders fall to this share
+    fade_login_floor: 0.15          # slow_fade: logins fall to this share
+    fade_order_floor: 0.10          # slow_fade: orders fall to this share
+    dip_order_level: 0.30           # temporary_dip: orders during the dip
+    mess:
+      milestone_late_share: 0.10    # recorded 4 to 12 days late
+      milestone_lag_share: 0.20     # recorded 1 to 3 days late
+      milestone_missing: 0.04
+      go_live_missing: 0.02
+      milestone_duplicate: 0.03
+      order_duplicate: 0.005
+
+paths_data:
+  raw: data/raw              # data/raw/seed_<n>/*.csv, read by the tracker
+  truth: data/truth          # data/truth/seed_<n>/truth.json, read only by the evaluation
+  summary: results/data_summary.json
+
 baseline:
   no_orders_days: 14
 

@@ -1,0 +1,12 @@
+{
+ "raw/seed_11/groups.csv": "efa98979aef201e0c314ce50774106591e721f976dddddf77035403d9a0afb4c",
+ "raw/seed_11/logins.csv": "2faf39f3f24c3c4809151b6fe17ee7e3f8256fe9064c11bd7d76c98586ac3fcb",
+ "raw/seed_11/manifest.json": "13481a3d554f4894f8d9ec264be05241b8fb4f53049aaebff22c31d961fed2be",
+ "raw/seed_11/milestones.csv": "48fc4f6b766a051d3a9e3aa8a35f85f6044fbfd1de92cb69df75b6480b5fa3d2",
+ "raw/seed_11/orders.csv": "ccadaf59756ea939485ac9c25c8d1a006ee2b9d2e6b3f5c7b8f773e0c4bbfd99",
+ "raw/seed_11/owners.csv": "a60794219d36c6e6085d581587d5d406745d58d680e3d5bf69bf232897350433",
+ "raw/seed_11/sites.csv": "b8af63bdb775a3ed64fc4f268f5292acfd2d1cef2e01d03286866873d9889454",
+ "raw/seed_11/tickets.csv": "5bbb5c8a54ec823d12f96b9b45c969b064b0367e8090f76560d70313f7b824fc",
+ "raw/seed_11/users.csv": "ca056cebfe755e4222b7ce8b63804fffe72156a1a7f9e16a93148715aad8ebe1",
+ "truth/seed_11/truth.json": "86a2ddb63198e757e6499b2718a2db02da9d072474feb444a3266a70fc5b5dde"
+}

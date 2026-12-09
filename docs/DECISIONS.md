@@ -66,3 +66,51 @@ design parameters, not results; any that are results will be tagged when written
 model, metric definitions, the definition of "stalled", scoring of flags, detector signals)
 and the blind-marking method: a one-file local page that shows one timeline at a time and
 exports the marks as a file.
+
+## Phase 1: synthetic data
+
+**Determinism.** Every random choice comes from a `random.Random` seeded with a string
+such as `"3:simulate:142"`. Python hashes string seeds with SHA-512, so results do not
+depend on the platform or on `PYTHONHASHSEED`. Each site has its own stream, so changing
+one site's scenario does not reshuffle every other site. CSVs are written with LF endings
+and fixed column order. A test generates the same seed twice and compares every byte,
+ground truth included.
+
+**Data files are not committed.** One seed is about 20 MB and rebuilds in about a second,
+so the repo holds the generator and a summary (`results/data_summary.json`), not the data.
+
+**Labels come from the definition, not the scenario.** The generator plants scenarios,
+then applies the approved definition of "stalled" to each site's clean event stream. On
+seed 11 a `temporary_dip` site meets the definition because its slow start ran into the
+Christmas dip; it stays labelled stalled. Forcing labels to match the plan would hide
+exactly the kind of case a real team gets wrong. A test requires every planned stall to
+meet the definition and allows at most three unplanned stalls per seed.
+
+**A stall needs at least 14 days of recovery check.** The definition says a stall does not
+recover in the 28 days after the low window. Near the end of the data fewer than 28 days
+remain. With 14 or more days left, the label uses the days available; with fewer, the site
+is undecided and is left out of scoring. Without this, every stall in the last eight weeks
+of data would be undecided. Onboarding sites still waiting at the end, for at least 15 of
+the 30 days, are also undecided.
+
+**Generator settings live in `config.yaml`.** The figure-tracing check failed on the first
+draft of `docs/DATA.md` because rates such as "orders fall to 30%" were constants in the
+code, not in a file a figure can point to. They moved to `generator.params`; regenerating
+all five seeds afterwards gave byte-identical files.
+
+**The tracker's isolation from ground truth is tested two ways.** A static check parses
+every tracker module and fails on an import of the generator, ground-truth or evaluation
+modules, or the word "truth" in any string other than a docstring. A runtime check loads
+the tracker's data with the truth folder deleted. Planting a forbidden import and a truth
+path in `tracker/load.py` made the static check fail with three findings, as it should.
+
+**Planted stalls are clear-cut.** Every planned stall ends well below a quarter of the
+contracted rate, so the development data tests timing and false alarms more than
+borderline judgement. Borderline cases are left for the owner's held-out stories, so the
+detector is not tuned on them.
+
+**Same seed, same bytes, on every platform.** The first commit of the generator wrote its
+JSON files with the platform's line endings, so a seed gave different bytes on Windows and
+Linux; git's line-ending warning caught it before review. All writes now force LF, a test
+fails on any carriage return in generated files, and `tests/expected_seed11_sha256.json`
+holds the hashes of seed 11 made on Windows, which CI must reproduce on Linux.
