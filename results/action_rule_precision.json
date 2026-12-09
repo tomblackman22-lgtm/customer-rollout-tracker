@@ -1,0 +1,42 @@
+{
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "run": "r21",
+ "rules": {
+  "champion_gone": {
+   "right_flag_days": 811,
+   "flag_days": 830,
+   "precision": 0.9771
+  },
+  "group_billing": {
+   "right_flag_days": 850,
+   "flag_days": 850,
+   "precision": 1.0
+  },
+  "login_drop": {
+   "right_flag_days": 1381,
+   "flag_days": 1415,
+   "precision": 0.976
+  },
+  "low_rate": {
+   "right_flag_days": 9298,
+   "flag_days": 9480,
+   "precision": 0.9808
+  },
+  "onboarding_stuck": {
+   "right_flag_days": 21492,
+   "flag_days": 21566,
+   "precision": 0.9966
+  },
+  "ticket_burst": {
+   "right_flag_days": 448,
+   "flag_days": 460,
+   "precision": 0.9739
+  }
+ }
+}

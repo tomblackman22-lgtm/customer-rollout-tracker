@@ -4,7 +4,7 @@ A tracker for a product rolled out across hundreds of customer sites: which site
 which are about to stall, and what each owner should do today. It also writes the weekly
 review from the data.
 
-**Status: in development (Phase 4, held-out test).** All data in this project is synthetic.
+**Status: in development (Phase 5, daily action list).** All data in this project is synthetic.
 The plan is in [docs/PLAN.md](docs/PLAN.md) and decisions are logged in
 [docs/DECISIONS.md](docs/DECISIONS.md).
 
@@ -16,6 +16,12 @@ records or figures ([heldout/STORIES.md](heldout/STORIES.md)). Claude turned the
 data and ran the test. Results, including what was missed and why, are in
 [docs/HELDOUT.md](docs/HELDOUT.md); who marked the blind sample is in
 [heldout/MARKING.md](heldout/MARKING.md).
+
+## Daily action list
+
+For each owner and day, the flagged sites ranked, with a one-line reason and a next step:
+`rollout actions --seed 101 --day 2026-03-02`. How it ranks and how it was measured:
+[docs/ACTIONS.md](docs/ACTIONS.md).
 
 ## Checks
 

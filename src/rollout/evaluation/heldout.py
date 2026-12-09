@@ -36,9 +36,20 @@ def detector_unchanged(tag: str = "detector-v1") -> bool | None:
             cwd=repo_path("."),
             capture_output=True,
         )
+        # `git diff` ignores untracked files, so a new file in a frozen folder needs its own
+        # check.
+        extra = subprocess.run(
+            ["git", "ls-files", "--others", "--exclude-standard", "--", *FROZEN_PATHS],
+            cwd=repo_path("."),
+            capture_output=True,
+            text=True,
+        )
     except OSError:
         return None
-    return {0: True, 1: False}.get(out.returncode)
+    same = {0: True, 1: False}.get(out.returncode)
+    if same is None or extra.returncode != 0:
+        return None
+    return same and not extra.stdout.strip()
 
 
 def build(seed: int) -> None:
