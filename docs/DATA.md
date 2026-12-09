@@ -111,8 +111,8 @@ These look like stalls on some signals but are not stalls by the definition belo
 | `small_steady` | 15 | A small site contracted at 2 orders a week that orders about once a week, every week. |
 | `slow_onboarding` | 20 | Every onboarding step takes 1.6 to 2.2 times as long as usual, but never more than 24 days, and the site goes live late but healthy. |
 
-The held-out scenarios for Phase 4 are not in this list. They will come from the owner's
-own stories, written after the detector is frozen.
+The held-out scenarios are not in this list. They were built from the owner's own stories,
+written after the detector was frozen; see [HELDOUT.md](HELDOUT.md).
 
 ## Mess
 
