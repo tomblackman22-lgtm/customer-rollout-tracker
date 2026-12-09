@@ -208,7 +208,7 @@ def cmd_score_marks(args: argparse.Namespace) -> int:
     from rollout.evaluation.marking import score_marks
 
     out = score_marks(args.pack)
-    for who in ("owner", "detector", "baseline"):
+    for who in (out["marked_by"], "detector", "baseline"):
         r = out[who]
         print(
             f"{who}: {r['correct_at_risk']} of {out['truly_at_risk']} at-risk sites caught, "

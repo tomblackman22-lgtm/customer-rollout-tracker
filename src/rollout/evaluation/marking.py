@@ -357,12 +357,18 @@ def _rates(says: list[bool], truth: list[bool]) -> dict:
     }
 
 
+# Who made each pack's marks, as recorded in heldout/MARKING.md. The trial was marked by
+# the owner; the main pack by an AI assistant from screenshots, reviewed by the owner.
+MARKED_BY = {"trial": "owner", "main": "assistant"}
+
+
 def score_marks(pack: str) -> dict:
     """Score `heldout/marking/marks_<pack>.json` and write `results/marking_<pack>.json`."""
     from rollout.evaluation.devruns import features_con, frozen_params
     from rollout.tracker.detect import run_detector
 
     cfg = load_config()
+    marker = MARKED_BY[pack]
     folder = repo_path(OUT_DIR)
     marks = json.loads((folder / f"marks_{pack}.json").read_text(encoding="utf-8"))
     key = json.loads((folder / "key.json").read_text(encoding="utf-8"))
@@ -392,24 +398,25 @@ def score_marks(pack: str) -> dict:
             "cutoff": cutoff.isoformat(),
             "truly_at_risk": truly_at_risk(site, cutoff),
             "scenario": site["scenario"],
-            "owner_at_risk": m.get("at_risk"),
-            "owner_confidence": m.get("confidence"),
+            f"{marker}_at_risk": m.get("at_risk"),
+            f"{marker}_confidence": m.get("confidence"),
         }
         for who in runs:
             row[f"{who}_at_risk"] = any((sid, d) in flags[(who, seed)] for d in window)
         rows.append(row)
-    marked = [r for r in rows if r["owner_at_risk"] is not None]
+    marked = [r for r in rows if r[f"{marker}_at_risk"] is not None]
     truth = [r["truly_at_risk"] for r in marked]
     out = {
         "pack": pack,
+        "marked_by": marker,
         "timelines": len(rows),
         "marked": len(marked),
         "truly_at_risk": sum(truth),
-        "owner": _rates([r["owner_at_risk"] for r in marked], truth),
+        marker: _rates([r[f"{marker}_at_risk"] for r in marked], truth),
         "detector": _rates([r["detector_at_risk"] for r in marked], truth),
         "baseline": _rates([r["baseline_at_risk"] for r in marked], truth),
-        "owner_agrees_with_detector": sum(
-            r["owner_at_risk"] == r["detector_at_risk"] for r in marked
+        f"{marker}_agrees_with_detector": sum(
+            r[f"{marker}_at_risk"] == r["detector_at_risk"] for r in marked
         ),
         "rows": rows,
     }
